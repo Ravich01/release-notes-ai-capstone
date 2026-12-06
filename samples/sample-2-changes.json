@@ -1,0 +1,11 @@
+{
+  "product": "Northwind App",
+  "version": "2.5",
+  "date": "2026-12-02",
+  "changes": [
+    {"id": "C1", "type": "breaking", "summary": "Removed legacy v1 export API; use the v2 export endpoint instead", "audience": "Integration developers", "action_required": "Migrate to v2 export endpoint before upgrading"},
+    {"id": "C2", "type": "feature", "summary": "Added scheduled exports (NW-1101)", "audience": "Team admins", "action_required": "None"},
+    {"id": "C3", "type": "fix", "summary": "Fixed incorrect time zone on weekly reports", "audience": "Analysts", "action_required": "None"},
+    {"id": "C4", "type": "improvement", "summary": "Sign in now remembers device for 30 days", "audience": "All users", "action_required": "None"}
+  ]
+}
