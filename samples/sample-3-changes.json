@@ -1,0 +1,22 @@
+{
+  "product": "Qualitia Automation Studio",
+  "version": "8.3.0",
+  "date": null,
+  "changes": [
+    {"id": "C1", "type": "feature", "summary": "SFDC:Label locator type learns native SFDC objects using Salesforce labels, which supports UI changes more reliably. Applies to the recorder and Chrome Object Spy", "audience": "Not stated", "action_required": "None"},
+    {"id": "C2", "type": "feature", "summary": "New set of SFDC actions for different SFDC objects", "audience": "Not stated", "action_required": "None"},
+    {"id": "C3", "type": "feature", "summary": "Web Recorder supports OpenURL, NavigateBack, NavigateForward, Refresh, and Delete Cookies browser actions", "audience": "Not stated", "action_required": "None"},
+    {"id": "C4", "type": "improvement", "summary": "Chrome Object Spy UI can be detached from the application under test page and can learn child-window objects, either in a separate Object Spy instance or by switching between parent and child windows in one UI", "audience": "Not stated", "action_required": "None"},
+    {"id": "C5", "type": "improvement", "summary": "Locator preference is saved locally and kept across all Object Spy sessions for a user", "audience": "Not stated", "action_required": "None"},
+    {"id": "C6", "type": "improvement", "summary": "Mandatory status of custom action parameters can be edited even after the action is added to a task or test case", "audience": "Not stated", "action_required": "None"},
+    {"id": "C7", "type": "improvement", "summary": "Database query timeout can be raised above 30 seconds by setting DatabaseQueryTimeout in the Qualitia Server Settings file", "audience": "Not stated", "action_required": "Edit the Qualitia Server Settings file to set DatabaseQueryTimeout"},
+    {"id": "C8", "type": "improvement", "summary": "Chrome Object Spy shows a message explaining how to restore the database connection when an MS SQL connection fails", "audience": "Not stated", "action_required": "None"},
+    {"id": "C9", "type": "improvement", "summary": "Git integration workflow updated to stop repeated incorrect Task modification notifications", "audience": "Not stated", "action_required": "None"},
+    {"id": "C10", "type": "fix", "summary": "Saving test cases with large test data attached with filters", "audience": "Not stated", "action_required": "None"},
+    {"id": "C11", "type": "fix", "summary": "Aborted scheduler executions show the correct execution time and end after a set period if no progress response arrives", "audience": "Not stated", "action_required": "None"},
+    {"id": "C12", "type": "fix", "summary": "Qualitia Server refreshes the database connection when it goes stale after a temporary connectivity issue", "audience": "Not stated", "action_required": "None"},
+    {"id": "C13", "type": "fix", "summary": "Reports and Dashboard access failed when the Qualitia Server URL contained blank spaces", "audience": "Not stated", "action_required": "None"},
+    {"id": "C14", "type": "fix", "summary": "Reports and Dashboard login failed when the Active Directory domain differed from the email domain", "audience": "Not stated", "action_required": "None"},
+    {"id": "C15", "type": "fix", "summary": "Work was lost when a Remote Desktop Connection reset triggered an automatic reload", "audience": "Not stated", "action_required": "None"}
+  ]
+}
