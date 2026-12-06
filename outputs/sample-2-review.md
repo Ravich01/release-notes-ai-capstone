@@ -23,4 +23,4 @@
 - [x] no_placeholders
 - [x] has_sections
 
-**Status:** Awaiting human approval.
+**Status:** Approved by human reviewer (draft checked against samples/sample-2-changes.json; no edits needed).

@@ -10,7 +10,7 @@
 
 ## Fixed
 - Fixed crash when exporting empty reports (Analysts). Action: None.
-- Fixed dashboard not saving preferences (All users). Action: None.
+- Fixed control panel not saving preferences (All users). Action: None.
 
 ## Known Issues
 - Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.
