@@ -17,7 +17,7 @@ Pipeline: extract → draft → review → fix → review → **awaiting human a
 ## Setup
 
 ```bash
-python3 --version   # 3.9+
+python --version   # 3.9+
 git clone https://github.com/Ravich01/release-notes-ai-capstone.git
 cd release-notes-ai-capstone
 ```
@@ -29,8 +29,8 @@ Validator (optional): `mcp-server/src/validate.ts` runs under Node.js with `npx 
 ## How to run
 
 ```bash
-python3 src/run-pipeline.py --input samples/sample-1-changes.json
-python3 src/run-pipeline.py --input samples/sample-2-changes.json
+python src/run-pipeline.py --input samples/sample-1-changes.json
+python src/run-pipeline.py --input samples/sample-2-changes.json
 ```
 
 Outputs go to `outputs/`: a draft and a review report for each sample.
