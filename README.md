@@ -12,15 +12,19 @@ Orchestrator (Claude Code) coordinates sub-agents (Extractor, Drafter, Reviewer,
 
 Pattern: Prompt chaining + Orchestrator-Workers + Evaluator-Optimizer. Human is the final approver.
 
+Pipeline: extract → draft → review → fix → review → **awaiting human approval**.
+
 ## Setup
 
 ```bash
 python3 --version   # 3.9+
-git clone <this-repo>
+git clone https://github.com/Ravich01/release-notes-ai-capstone.git
 cd release-notes-ai-capstone
 ```
 
 No external Python packages are required.
+
+Validator (optional): `mcp-server/src/validate.ts` runs under Node.js with `npx tsx` or after compilation with `tsc`. Its breaking-change flag must be set per sample.
 
 ## How to run
 
@@ -31,13 +35,22 @@ python3 src/run-pipeline.py --input samples/sample-2-changes.json
 
 Outputs go to `outputs/`: a draft and a review report for each sample.
 
+## Results
+
+| Sample | Release | Quality Score (draft) | Quality Score (after fix) | Notes |
+|---|---|---|---|---|
+| sample-1 | v2.4 | 62 | 100 | Banned term, two ticket IDs, and an internal URL removed. Duplicate dark-mode change merged: 8 inputs became 7 bullets. |
+| sample-2 | v2.5 | 88 | 100 | Ticket ID removed. Breaking change flagged under "Breaking Changes" at the top. |
+
+The Quality Score measures **structure and terminology only**. It does not check factual accuracy. A score of 100 means the note passes the checklist, not that a human has verified it.
+
 ## Demo flow (2 minutes)
 
 1. Show `samples/sample-1-changes.json` (8 messy changes, one duplicate, ticket IDs, banned term).
 2. Run the pipeline.
 3. Show the before/after: raw draft with a low score, fixed draft with the final score and checklist.
 4. Run sample 2 and show the breaking change flagged at the top.
-5. Show the "Human Approved" step.
+5. Show the "Awaiting human approval" step.
 
 ## Repo map
 
@@ -45,13 +58,53 @@ Outputs go to `outputs/`: a draft and a review report for each sample.
 - `docs/`: decisions, validation notes, recommendation
 - `samples/`: synthetic inputs only
 - `expected-outputs/`: reference outputs
+- `outputs/`: drafts and review reports from the latest run
 - `.claude/skills/`: style, terminology, checklist skills
-- `.claude/agents/`: sub-agent definitions
+- `.claude/agents/`: sub-agent definitions (extractor and fixer use claude-haiku-5-5; drafter and reviewer use claude-sonnet-5-5)
 - `mcp-server/src/validate.ts`: validator tool exposed over MCP
 - `src/run-pipeline.py`: orchestrator script (extract, draft, review, fix)
+- `deck/`: Day 8 slide outline (`slide-outline.md`) and the 3-slide deck (`capstone-3-slides.pdf`, pending)
+- `demo/`: demo video link (pending)
 
-## Learnings applied
+## Scope
 
-- Charter written before code.
-- Deterministic checks sit beside LLM judgment.
-- Synthetic data only: no real names, tickets, or URLs.
+**In scope:** Extracting and classifying changes from a structured change file, drafting a release note, checking it for structure and terminology, and applying fixes that add no new facts.
+
+**Out of scope:** Publishing notes, changing source systems, and inventing facts. Other documentation output types are not covered.
+
+## What is automated and what needs human review
+
+| Step | Automated | Human review required |
+|---|---|---|
+| Deduplicate and classify changes | Yes, from the `type` field | Yes, for free-text-only changes the pipeline does not classify |
+| Draft the note | Yes (rule-based in the script) | Yes, for tone and accuracy |
+| Check structure and terminology | Yes (validator, 8 checks) | Yes, the score does not measure factual accuracy |
+| Apply fixes | Yes, with no new facts | Yes |
+| Approve the note for release | No | **Always.** Every review ends with "Awaiting human approval." |
+
+## Where it can fail
+
+- A change without a usable `type` field is not classified.
+- The Quality Score passes a note that is structurally correct but factually wrong.
+- The terminology list is small, so other jargon will pass.
+- The rule-based drafter writes plainer prose than an LLM drafter would.
+- The `breaking_change_flagged` check depends on the caller passing the correct `hasBreaking` value for each sample.
+
+## Workshop learnings applied
+
+| Technique | Where it is used |
+|---|---|
+| Prompt chaining | `src/run-pipeline.py`: extract → draft → review → fix → review. Chosen over a single prompt because it is easier to debug (`docs/decisions.md`). |
+| Orchestrator-workers | The orchestrator in `src/run-pipeline.py` coordinates the sub-agents defined in `.claude/agents/`. |
+| Evaluator-optimizer | The reviewer scores each draft, the fixer applies the requested changes, and the reviewer re-scores. |
+| Skills | `.claude/skills/release-notes-style`, `terminology-guard` (with `terms.csv`), and `release-notes-checklist`. |
+| MCP server | `mcp-server/src/validate.ts` exposes the deterministic validator as a tool. |
+| Deterministic checks beside LLM judgment | Structure and terminology are checked in code so scores are reproducible (`docs/decisions.md`). |
+
+Other decisions and their rationale are in `docs/decisions.md`. Charter written before code.
+
+## Public-safe data
+
+All samples are synthetic ("Northwind App"). Ticket IDs and URLs in the samples are fictional, and the URL domain is a reserved `.example` name. No real names, tickets, or customer data are used.
+
+See `docs/validation-notes.md` for details on the limits above.
