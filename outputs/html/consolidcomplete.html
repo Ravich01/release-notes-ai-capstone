@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northwind App - Northwind Admin staff App 2.4 Release Notes (2026-11-18)</title>
+<title>Northwind App - Northwind Admin Staff Module 26.12 Release Notes</title>
 <style>
   :root { --brand: #1d4ed8; --brand-dark: #1e3a8a; --ink: #0f172a; --muted: #64748b;
           --card: #ffffff; --page: #eef2ff; --accent: #e0e7ff; }
@@ -12,6 +12,8 @@
   header { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 1.5rem 2rem; }
   header .app { font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; }
   header .sub { opacity: .85; font-size: .9rem; margin-top: .2rem; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  header .status { font-size: 1.3rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
   main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
   .card { background: var(--card); border-radius: 12px; box-shadow: 0 4px 18px rgba(15,23,42,.08); padding: 1.75rem 2rem; }
   h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
@@ -34,8 +36,10 @@
 </head>
 <body>
 <header>
-  <div class="app">Northwind App</div>
-  <div class="sub">Release notes</div>
+  <div>
+    <div class="app">Northwind App</div>
+    <div class="sub">Release notes</div>
+  </div>
 </header>
 <main>
   <div class="toolbar">
@@ -44,7 +48,7 @@
   </div>
   <div class="card">
 <details>
-<summary>Northwind Admin staff App 2.4 Release Notes (2026-11-18)</summary>
+<summary>Northwind Admin Staff Module 26.12 Release Notes</summary>
 <h2>What&#x27;s New</h2>
 <ul>
   <li>Added dark mode option in admin system settings (All users). Action: None.</li>
@@ -54,7 +58,7 @@
   <li>Faster sign in on slow networks (Mobile users). Action: None.</li>
   <li>Improved search relevance (All users). Action: None.</li>
 </ul>
-<h2>Fixed</h2>
+<h2>Fixed Issues</h2>
 <ul>
   <li>Fixed dashboard not saving preferences (All users). Action: None.</li>
 </ul>
@@ -64,7 +68,7 @@
 </ul>
 </details>
 <details>
-<summary>Northwind Retail App 2.5 Release Notes (2026-12-02)</summary>
+<summary>Northwind Retail Module 26.12 Release Notes</summary>
 <h2>Breaking Changes</h2>
 <ul>
   <li>Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.</li>
@@ -77,35 +81,36 @@
 <ul>
   <li>Sign in now remembers device for 30 days (All users). Action: None.</li>
 </ul>
-<h2>Fixed</h2>
+<h2>Fixed Issues</h2>
 <ul>
   <li>Fixed incorrect time zone on weekly reports (Analysts). Action: None.</li>
 </ul>
 </details>
 <details>
-<summary>Northwind Finance App 8.3.0 Release Notes (None)</summary>
+<summary>Northwind Finance Module 26.12 Release Notes</summary>
 <h2>Improvements</h2>
 <ul>
   <li>Locator preference is saved locally and kept across all Object Spy sessions for a user (Automation testers). Action: None.</li>
   <li>Git integration workflow updated to stop repeated incorrect Task modification notifications (Automation testers). Action: None.</li>
 </ul>
-<h2>Fixed</h2>
+<h2>Fixed Issues</h2>
 <ul>
   <li>Reports and Dashboard access failed when the Northwind Server URL contained blank spaces (Automation testers). Action: None.</li>
 </ul>
 </details>
 <details>
-<summary>Northwind App - Customer Support 8.3.0 Release Notes (None)</summary>
+<summary>Northwind Customer Support Module 26.12 Release Notes</summary>
 <h2>What&#x27;s New</h2>
 <ul>
   <li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.</li>
   <li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.</li>
+  <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.</li>
 </ul>
-<h2>Fixed</h2>
+<h2>Fixed Issues</h2>
 <ul>
   <li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.</li>
   <li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.</li>
@@ -113,17 +118,18 @@
 </ul>
 </details>
 <details>
-<summary>Northwind App - Supply Chain Support 8.3.0 Release Notes (None)</summary>
+<summary>Northwind Supply Chain Module 26.12 Release Notes</summary>
 <h2>What&#x27;s New</h2>
 <ul>
+  <li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.</li>
+  <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours (Logistics coordinators). Action: None.</li>
   <li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (Warehouse operators). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
-  <li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.</li>
   <li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.</li>
 </ul>
-<h2>Fixed</h2>
+<h2>Fixed Issues</h2>
 <ul>
   <li>Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None.</li>
   <li>Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None.</li>

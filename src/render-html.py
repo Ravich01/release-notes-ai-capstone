@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER_TEXT = "Northwind App"
+# Section headings as shown in the HTML. The markdown keeps its own wording.
+HTML_HEADINGS = {"Fixed": "Fixed Issues"}
 
 STYLE = """
   :root { --brand: #1d4ed8; --brand-dark: #1e3a8a; --ink: #0f172a; --muted: #64748b;
@@ -20,6 +22,8 @@ STYLE = """
   header { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 1.5rem 2rem; }
   header .app { font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; }
   header .sub { opacity: .85; font-size: .9rem; margin-top: .2rem; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  header .status { font-size: 1.3rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
   main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
   .card { background: var(--card); border-radius: 12px; box-shadow: 0 4px 18px rgba(15,23,42,.08); padding: 1.75rem 2rem; }
   h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
@@ -55,7 +59,8 @@ def md_to_body(md):
             out.append("</ul>")
             in_list = False
         if line.startswith("## "):
-            out.append(f"<h2>{html.escape(line[3:])}</h2>")
+            heading = HTML_HEADINGS.get(line[3:].strip(), line[3:])
+            out.append(f"<h2>{html.escape(heading)}</h2>")
         elif line.startswith("# "):
             out.append(f"<h1>{html.escape(line[2:])}</h1>")
         elif line.strip():
@@ -93,6 +98,8 @@ def render(md_path):
         )
     else:
         content = '<p class="empty">No completed changes.</p>'
+    status = STATUS_LABELS.get(md_path.stem)
+    status_line = f'  <div class="status">{html.escape(status)}</div>\n' if status else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,9 +110,11 @@ def render(md_path):
 </head>
 <body>
 <header>
-  <div class="app">{html.escape(HEADER_TEXT)}</div>
-  <div class="sub">Release notes</div>
-</header>
+  <div>
+    <div class="app">{html.escape(HEADER_TEXT)}</div>
+    <div class="sub">Release notes</div>
+  </div>
+{status_line}</header>
 <main>
   <div class="toolbar">
     <button onclick="setAll(true)">Expand all</button>
@@ -127,6 +136,8 @@ function setAll(open) {{
 
 
 CONSOLIDATED_MD = ["consolidcomplete", "consolidreview", "consoliddraft", "consoliprogress"]
+# Status shown in bold under the header. Complete pages have no label.
+STATUS_LABELS = {"consolidreview": "In Review", "consoliddraft": "In Draft", "consoliprogress": "In Progress"}
 
 
 def main():

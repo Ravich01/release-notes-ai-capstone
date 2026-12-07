@@ -1,4 +1,4 @@
-# Northwind Finance App 8.3.0 Release Notes (None)
+# Northwind Finance Module 26.12 Release Notes
 
 ## Improvements
 - Locator preference is saved locally and kept across all Object Spy sessions for a user (Automation testers). Action: None.

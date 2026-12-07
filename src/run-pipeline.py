@@ -38,7 +38,7 @@ def extract(data):
 
 def draft(data, changes):
     """Rule-based drafter. Writes raw input wording on purpose so the review step has work to do."""
-    lines = [f"# {data['product']} {data['version']} Release Notes ({data['date']})", ""]
+    lines = [f"# {data['product']} {data['version']} Release Notes", ""]
     breaking = [c for c in changes if c["type"] == "breaking"]
     if breaking:
         lines += ["## Breaking Changes"]

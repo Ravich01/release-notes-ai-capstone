@@ -60,7 +60,8 @@
         "C8": "KAN-44",
         "C9": "KAN-45",
         "C10": "KAN-46",
-        "C11": "KAN-73"
+        "C11": "KAN-73",
+        "C12": "KAN-74"
       },
       "unmapped": []
     },
@@ -91,12 +92,13 @@
         "C21": "KAN-68",
         "C22": "KAN-69",
         "C23": "KAN-70",
-        "C24": "KAN-71"
+        "C24": "KAN-71",
+        "C26": "KAN-75"
       },
       "unmapped": []
     }
   },
-  "lastChecked": "2026-12-07T10:17:32Z",
+  "lastChecked": "2026-12-07T12:10:16Z",
   "missing": [],
   "statuses": {
     "KAN-7": "To Do",
@@ -136,18 +138,18 @@
     "KAN-44": "Completed",
     "KAN-45": "Completed",
     "KAN-46": "Completed",
-    "KAN-47": "Review",
+    "KAN-47": "Completed",
     "KAN-48": "Review",
     "KAN-49": "Review",
     "KAN-50": "Review",
-    "KAN-51": "Completed",
+    "KAN-51": "Review",
     "KAN-52": "Completed",
     "KAN-53": "Review",
     "KAN-54": "Completed",
     "KAN-55": "Completed",
     "KAN-56": "Completed",
     "KAN-57": "Completed",
-    "KAN-58": "To Do",
+    "KAN-58": "Completed",
     "KAN-59": "To Do",
     "KAN-60": "To Do",
     "KAN-61": "To Do",
@@ -161,6 +163,8 @@
     "KAN-69": "To Do",
     "KAN-70": "To Do",
     "KAN-71": "To Do",
-    "KAN-73": "To Do"
+    "KAN-73": "Completed",
+    "KAN-74": "To Do",
+    "KAN-75": "To Do"
   }
 }

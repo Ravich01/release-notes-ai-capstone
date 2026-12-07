@@ -1,4 +1,4 @@
-# Northwind App 2.4 Release Notes (2026-11-18)
+# Northwind App 2.4 Release Notes 
 
 ## What's New
 - Dark mode is available in Settings (All users). Action: None.

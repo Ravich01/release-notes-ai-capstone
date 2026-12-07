@@ -202,6 +202,14 @@
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-57"
+    },
+    {
+      "id": "C26",
+      "type": "improvement",
+      "summary": "Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-75"
     }
   ]
 }

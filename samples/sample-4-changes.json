@@ -90,6 +90,14 @@
       "audience": "Support agents",
       "action_required": "None",
       "jira": "KAN-73"
+    },
+    {
+      "id": "C12",
+      "type": "improvement",
+      "summary": "Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-74"
     }
   ]
 }

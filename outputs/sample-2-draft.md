@@ -1,4 +1,4 @@
-# Northwind Retail App 2.5 Release Notes (2026-12-02)
+# Northwind Retail Module 26.12 Release Notes
 
 ## Breaking Changes
 - Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.

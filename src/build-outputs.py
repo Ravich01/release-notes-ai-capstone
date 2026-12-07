@@ -208,8 +208,21 @@ def bullets(items):
     return "\n".join(items) if items else "None."
 
 
+DISPLAY_VERSION = "26.12"
+
+
+def display_product(name):
+    """Module instead of App, and Staff capitalised. The source files keep their names."""
+    # "Northwind App - Customer Support" -> "Northwind Customer Support Module"
+    name = re.sub(r"^Northwind App - (.+)$", r"Northwind \1 Module", name)
+    name = name.replace("Supply Chain Support Module", "Supply Chain Module")
+    name = re.sub(r"\bApp\b", "Module", name)
+    return re.sub(r"\bstaff\b", "Staff", name)
+
+
 def build_sample(sample, info, statuses):
     data = load_json(changes_path(sample))
+    data = dict(data, product=display_product(data["product"]), version=DISPLAY_VERSION)
     stories = info["stories"]
     status_of = {c["id"]: statuses.get(stories[c["id"]]) for c in data["changes"] if c["id"] in stories}
     mapped = [c for c in data["changes"] if c["id"] in stories]
@@ -227,17 +240,28 @@ def build_sample(sample, info, statuses):
 
     # Draft: every change in the input, then the To Do section.
     draft_text, review_text, _ = pipeline(sample, data, data["changes"])
-    draft_items = [
-        f"- {c['summary']} ({c['id']}, {stories[c['id']]}, To Do). Action: {action(c)}"
-        for c in to_do
-    ]
-    draft_text = draft_text.rstrip() + f"\n\n## Changes in Draft (Jira status: To Do)\n{bullets(draft_items)}\n"
+    # Grouped by change type, the same way as the in-progress section.
+    draft_lines = []
+    for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
+        items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}, To Do). Action: {action(c)}"
+                 for c in to_do if c["type"] == kind]
+        if items:
+            draft_lines += [f"## {heading}", *items, ""]
+    draft_body = "\n".join(draft_lines).rstrip() if draft_lines else "None."
+    draft_text = draft_text.rstrip() + f"\n\n## Changes in Draft (Jira status: To Do)\n{draft_body}\n"
     (OUT / f"{sample}-draft.md").write_text(draft_text, encoding="utf-8")
 
     # In progress.
-    progress_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_progress]
+    # Grouped by change type, with the same headings as the other files.
+    progress_lines = []
+    for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
+        items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}"
+                 for c in in_progress if c["type"] == kind]
+        if items:
+            progress_lines += [f"## {heading}", *items, ""]
+    progress_body = "\n".join(progress_lines).rstrip() if progress_lines else "None."
     (OUT / f"{sample}-inprogress.md").write_text(
-        f"# {sample} In Progress\n\n{bullets(progress_items)}\n", encoding="utf-8")
+        f"# {sample} In Progress\n\n{progress_body}\n", encoding="utf-8")
 
     # Review: the checklist report, then the Review section.
     review_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]
@@ -252,8 +276,13 @@ def build_sample(sample, info, statuses):
     }
 
 
-def combine(kind, sample_names):
-    parts = [(OUT / f"{s}-{kind}.md").read_text(encoding="utf-8").rstrip() for s in sample_names]
+def combine(kind, sample_names, release_suffix=""):
+    parts = []
+    for s in sample_names:
+        text = (OUT / f"{s}-{kind}.md").read_text(encoding="utf-8").rstrip()
+        if release_suffix:
+            text = re.sub(r"^(# .* Release Notes)$", rf"\1 ({release_suffix})", text, count=1, flags=re.M)
+        parts.append(text)
     return "\n\n".join(parts) + "\n"
 
 
@@ -273,7 +302,8 @@ def main():
         summary[sample] = build_sample(sample, info, m.get("statuses", {}))
 
     for target, kind in CONSOLIDATED.items():
-        (OUT / f"{target}.md").write_text(combine(kind, names), encoding="utf-8")
+        suffix = "In Draft" if target == "consoliddraft" else ""
+        (OUT / f"{target}.md").write_text(combine(kind, names, suffix), encoding="utf-8")
 
     for sample in names:
         s = summary[sample]

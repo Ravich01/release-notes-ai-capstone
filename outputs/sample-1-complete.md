@@ -1,4 +1,4 @@
-# Northwind Admin staff App 2.4 Release Notes (2026-11-18)
+# Northwind Admin Staff Module 26.12 Release Notes
 
 ## What's New
 - Added dark mode option in admin system settings (All users). Action: None.

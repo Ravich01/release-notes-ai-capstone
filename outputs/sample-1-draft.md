@@ -1,4 +1,4 @@
-# Northwind Admin staff App 2.4 Release Notes (2026-11-18)
+# Northwind Admin staff App 2.4 Release Notes
 
 ## What's New
 - Added dark mode option in Settings (All users). Action: None.
@@ -15,7 +15,3 @@
 
 ## Known Issues
 - Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.
-
-## Changes in Draft (Jira status: To Do)
-- Added dark mode option in Settings (NW-1042) (C1, KAN-7, To Do). Action: None.
-- Dashboard loads 40% faster for large teams (C4, KAN-10, To Do). Action: None.
