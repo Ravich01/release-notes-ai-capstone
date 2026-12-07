@@ -82,6 +82,14 @@
       "audience": "Support agents",
       "action_required": "None",
       "jira": "KAN-46"
+    },
+    {
+      "id": "C11",
+      "type": "feature",
+      "summary": "Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-73"
     }
   ]
 }

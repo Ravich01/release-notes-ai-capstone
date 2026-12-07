@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Rebuild every outputs/*.md file from samples/ and samples/jira-map.json.
+
+No Jira calls happen here. The Jira sync step (release-notes-updater agent)
+writes build-tmp/jira-state.json. If that file exists, this script applies it
+to samples/jira-map.json and the changes files, then deletes it. If it does
+not exist, the statuses already stored in jira-map.json are used.
+
+Outputs (all in outputs/):
+  sample-N-complete.md, sample-N-draft.md, sample-N-review.md, sample-N-inprogress.md
+  consolidcomplete.md, consolidreview.md, consoliddraft.md, consoliprogress.md
+"""
+import importlib.util
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SAMPLES = ROOT / "samples"
+OUT = ROOT / "outputs"
+MAP = SAMPLES / "jira-map.json"
+STATE = ROOT / "build-tmp" / "jira-state.json"
+
+# Reuse the deterministic drafter, fixer, checklist and review report.
+_spec = importlib.util.spec_from_file_location("run_pipeline", ROOT / "src" / "run-pipeline.py")
+rp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(rp)
+
+CONSOLIDATED = {
+    "consolidcomplete": "complete",
+    "consolidreview": "review",
+    "consoliddraft": "draft",
+    "consoliprogress": "inprogress",
+}
+
+
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def dump_json(path, data):
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def norm(text):
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def changes_path(sample):
+    return SAMPLES / f"{sample}-changes.json"
+
+
+def set_change_jira(sample, change_id, key):
+    """Write the jira field into the changes file, leaving everything else as it was."""
+    path = changes_path(sample)
+    data = load_json(path)
+    for change in data["changes"]:
+        if change["id"] == change_id:
+            change["jira"] = key
+            dump_json(path, data)
+            return
+
+
+CHANGE_FIELDS = ["type", "summary", "audience", "action_required"]
+CHANGE_TYPES = {"feature", "improvement", "fix", "known_issue", "breaking"}
+
+
+def parse_change_json(description):
+    """Read the change fields a person pasted into a Jira description.
+
+    Accepts a JSON object (with or without a code fence), or bare
+    "key": value lines with no braces. Returns (fields, problem).
+    """
+    text = description or ""
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"\{", text):
+        try:
+            obj, _ = decoder.raw_decode(text[match.start():])
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and "summary" in obj:
+            return obj, None
+
+    # Bare "key": value pairs, separated by commas and/or newlines, with no braces.
+    try:
+        obj = json.loads("{" + text.strip().strip(",") + "}")
+        if isinstance(obj, dict) and "summary" in obj:
+            return obj, None
+    except ValueError:
+        pass
+
+    fields = {}
+    for line in text.splitlines():
+        m = re.match(r'^\s*"(\w+)"\s*:\s*(.+?),?\s*$', line)
+        if not m:
+            continue
+        try:
+            fields[m.group(1)] = json.loads(m.group(2))
+        except ValueError:
+            fields[m.group(1)] = m.group(2).strip().strip('"')
+    if "summary" in fields:
+        return fields, None
+    return None, "description has no change JSON (needs at least type, summary, audience, action_required)"
+
+
+def validate_change(fields):
+    missing = [f for f in CHANGE_FIELDS if not str(fields.get(f, "")).strip()]
+    if missing:
+        return f"JSON is missing: {', '.join(missing)}"
+    if fields["type"] not in CHANGE_TYPES:
+        return f"type '{fields['type']}' is not one of {', '.join(sorted(CHANGE_TYPES))}"
+    return None
+
+
+def next_change_id(sample):
+    ids = [int(c["id"][1:]) for c in load_json(changes_path(sample))["changes"]
+           if re.fullmatch(r"C\d+", c["id"])]
+    return f"C{max(ids, default=0) + 1}"
+
+
+def add_change(sample, change):
+    path = changes_path(sample)
+    data = load_json(path)
+    data["changes"].append(change)
+    dump_json(path, data)
+
+
+def apply_state(m, state):
+    """Merge the Jira sync result into the map and the changes files."""
+    samples = m["samples"]
+
+    # 1. Tickets the agent created this run.
+    for sample, found in state.get("created", {}).items():
+        for change_id, key in found.items():
+            samples[sample]["stories"][change_id] = key
+            set_change_jira(sample, change_id, key)
+
+    statuses = dict(state.get("statuses", {}))
+    epic_children = state.get("epic_children", {})
+
+    # 2. Tickets that someone created by hand under an epic.
+    #    A child whose summary matches an unmapped change is mapped to it.
+    #    Any other child is listed under "unmapped" for review.
+    for sample, info in samples.items():
+        if sample not in epic_children:
+            continue  # the agent did not list this epic; keep what we had
+        stories = info["stories"]
+        unmapped = []
+        for child in epic_children[sample]:
+            key, summary, status = child["key"], child["summary"], child["status"]
+            if key in stories.values():
+                continue
+            change_id = None
+            for change in load_json(changes_path(sample))["changes"]:
+                if change["id"] not in stories and norm(change["summary"]) == norm(summary):
+                    change_id = change["id"]
+                    break
+            if change_id:
+                stories[change_id] = key
+                set_change_jira(sample, change_id, key)
+                statuses.setdefault(key, status)
+            else:
+                # A new ticket with change JSON in its description becomes a new change.
+                fields, problem = parse_change_json(child.get("description", ""))
+                if fields is not None:
+                    problem = validate_change(fields)
+                if problem is None:
+                    duplicate = next((c["id"] for c in load_json(changes_path(sample))["changes"]
+                                      if norm(c["summary"]) == norm(fields["summary"])), None)
+                    if duplicate:
+                        problem = f"summary matches existing change {duplicate}"
+                if problem is None:
+                    new_id = next_change_id(sample)
+                    add_change(sample, {
+                        "id": new_id,
+                        "type": fields["type"],
+                        "summary": fields["summary"],
+                        "audience": fields["audience"],
+                        "action_required": fields["action_required"],
+                        "jira": key,
+                    })
+                    stories[new_id] = key
+                    statuses.setdefault(key, status)
+                    print(f"[{sample}] added {new_id} from {key}")
+                else:
+                    unmapped.append({"key": key, "summary": summary, "status": status, "problem": problem})
+        info["unmapped"] = unmapped
+
+    m["statuses"] = statuses
+    m["missing"] = state.get("missing", m.get("missing", []))
+    m["lastChecked"] = state.get("checked", m.get("lastChecked"))
+
+
+def pipeline(name, data, changes):
+    """Draft and review for one set of changes, the same way run-pipeline.py does it."""
+    deduped = rp.extract({"changes": changes})
+    has_breaking = any(c["type"] == "breaking" for c in deduped)
+    raw = rp.draft(dict(data, changes=deduped), deduped)
+    before, before_checks = rp.check(raw, has_breaking)
+    fixed = rp.fix(raw)
+    after, after_checks = rp.check(fixed, has_breaking)
+    review = rp.review_report(name, before, after, before_checks, after_checks)
+    return fixed, review, after
+
+
+def bullets(items):
+    return "\n".join(items) if items else "None."
+
+
+def build_sample(sample, info, statuses):
+    data = load_json(changes_path(sample))
+    stories = info["stories"]
+    status_of = {c["id"]: statuses.get(stories[c["id"]]) for c in data["changes"] if c["id"] in stories}
+    mapped = [c for c in data["changes"] if c["id"] in stories]
+    completed = [c for c in mapped if status_of[c["id"]] == "Completed"]
+    to_do = [c for c in mapped if status_of[c["id"]] == "To Do"]
+    in_progress = [c for c in mapped if status_of[c["id"]] == "In Progress"]
+    in_review = [c for c in mapped if status_of[c["id"]] == "Review"]
+
+    def action(c):
+        return c["action_required"].rstrip(".") + "."
+
+    # Complete: completed changes only.
+    complete_text, _, _ = pipeline(sample, data, completed)
+    (OUT / f"{sample}-complete.md").write_text(complete_text, encoding="utf-8")
+
+    # Draft: every change in the input, then the To Do section.
+    draft_text, review_text, _ = pipeline(sample, data, data["changes"])
+    draft_items = [
+        f"- {c['summary']} ({c['id']}, {stories[c['id']]}, To Do). Action: {action(c)}"
+        for c in to_do
+    ]
+    draft_text = draft_text.rstrip() + f"\n\n## Changes in Draft (Jira status: To Do)\n{bullets(draft_items)}\n"
+    (OUT / f"{sample}-draft.md").write_text(draft_text, encoding="utf-8")
+
+    # In progress.
+    progress_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_progress]
+    (OUT / f"{sample}-inprogress.md").write_text(
+        f"# {sample} In Progress\n\n{bullets(progress_items)}\n", encoding="utf-8")
+
+    # Review: the checklist report, then the Review section.
+    review_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]
+    review_text = review_text.rstrip() + f"\n\n## Changes in Review (Jira status: Review)\n{bullets(review_items)}\n"
+    (OUT / f"{sample}-review.md").write_text(review_text, encoding="utf-8")
+
+    return {
+        "completed": len(completed),
+        "total": len(mapped),
+        "unmapped_changes": len(data["changes"]) - len(mapped),
+        "unmapped_tickets": len(info.get("unmapped", [])),
+    }
+
+
+def combine(kind, sample_names):
+    parts = [(OUT / f"{s}-{kind}.md").read_text(encoding="utf-8").rstrip() for s in sample_names]
+    return "\n\n".join(parts) + "\n"
+
+
+def main():
+    m = load_json(MAP)
+    if STATE.exists():
+        apply_state(m, load_json(STATE))
+        STATE.unlink()
+    else:
+        print("No build-tmp/jira-state.json found; using statuses already in jira-map.json.")
+    dump_json(MAP, m)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    names = list(m["samples"].keys())
+    summary = {}
+    for sample, info in m["samples"].items():
+        summary[sample] = build_sample(sample, info, m.get("statuses", {}))
+
+    for target, kind in CONSOLIDATED.items():
+        (OUT / f"{target}.md").write_text(combine(kind, names), encoding="utf-8")
+
+    for sample in names:
+        s = summary[sample]
+        print(f"[{sample}] completed {s['completed']}/{s['total']}; "
+              f"changes with no ticket: {s['unmapped_changes']}; unmapped tickets: {s['unmapped_tickets']}")
+    if m.get("missing"):
+        print(f"WARNING: keys in jira-map.json not returned by Jira: {', '.join(m['missing'])}")
+    print("Wrote outputs/sample-N-{complete,draft,review,inprogress}.md and outputs/consolid*.md")
+
+
+if __name__ == "__main__":
+    main()

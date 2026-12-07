@@ -1,40 +1,36 @@
 #!/usr/bin/env bash
 # Update every release-notes output in one command.
 #
-#   1. Runs the pipeline for the given change files (drafts and reviews).
-#   2. Runs the release-notes-updater agent, which reads Jira status and
-#      rebuilds the complete files, the in-progress and review sections,
-#      consolidcomplete.md, and all HTML.
+#   1. Runs the release-notes-updater agent. It reads Jira, lists every ticket
+#      under each sample's epic, and creates a Story for every change that has
+#      none. It writes build-tmp/jira-state.json and nothing else.
+#   2. Runs src/build-outputs.py. This applies the Jira state to
+#      samples/jira-map.json and the changes files, then rebuilds every
+#      outputs/*.md file.
+#   3. Runs src/render-html.py. This writes the four consolidated HTML files.
 #
 # Usage (from the repo root, in Git Bash):
-#   bash src/update-outputs.sh                                  # all samples
-#   bash src/update-outputs.sh samples/sample-1-changes.json    # some samples
-set -euo pipefail
+#   bash src/update-outputs.sh
+#
+# Step 2 and 3 always run, even if the agent fails. If the agent fails, the
+# build uses the statuses already stored in samples/jira-map.json.
+set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
-if [ "$#" -eq 0 ]; then
-  set -- samples/*-changes.json
-fi
-
-for input in "$@"; do
-  python src/run-pipeline.py --input "$input"
-done
-
 # Headless (-p) runs deny any tool that is not pre-approved, so the agent needs
-# an explicit allowlist. Without it, the Jira lookup and file writes fail and
-# the complete files are never refreshed.
-# The prompt comes first: --allowedTools is variadic and would swallow it.
+# an explicit allowlist. The prompt comes first: --allowedTools is variadic and
+# would swallow it.
 status=0
-claude -p "Run your full procedure now for every sample listed in samples/jira-map.json, including sample-4 and sample-5. Rebuild the complete files, the review and in-progress sections, outputs/consolidcomplete.md, and all HTML." \
+claude -p "Run the Jira sync procedure now. Create missing tickets: yes. Write build-tmp/jira-state.json and stop. Do not write any other file." \
   --agent release-notes-updater \
-  --allowedTools "Read,Write,Glob,Grep,mcp__atlassian__executeRead,Bash(python:*),Bash(date:*),Bash(rm:*),Bash(mkdir:*),Bash(cp:*)" \
+  --allowedTools "Read,Write,Glob,Grep,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,Bash(date:*),Bash(mkdir:*)" \
   || status=$?
 
-# Always rebuild the HTML and consolidcomplete.md, even if the agent failed.
-python src/render-html.py
+python src/build-outputs.py || exit 1
+python src/render-html.py || exit 1
 
 if [ "$status" -ne 0 ]; then
-  echo "WARNING: release-notes-updater exited with status $status. Complete files may be stale." >&2
+  echo "WARNING: release-notes-updater exited with status $status. Outputs were rebuilt from the last known Jira state." >&2
   exit "$status"
 fi

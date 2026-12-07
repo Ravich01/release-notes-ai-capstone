@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind App - Northwind Admin staff App 2.4 Release Notes (2026-11-18)</title>
+<style>
+  :root { --brand: #1d4ed8; --brand-dark: #1e3a8a; --ink: #0f172a; --muted: #64748b;
+          --card: #ffffff; --page: #eef2ff; --accent: #e0e7ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--page); }
+  header { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 1.5rem 2rem; }
+  header .app { font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; }
+  header .sub { opacity: .85; font-size: .9rem; margin-top: .2rem; }
+  main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
+  .card { background: var(--card); border-radius: 12px; box-shadow: 0 4px 18px rgba(15,23,42,.08); padding: 1.75rem 2rem; }
+  h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
+  h2 { font-size: 1.05rem; color: #fff; background: var(--brand); display: inline-block;
+       padding: .25rem .75rem; border-radius: 999px; margin: 1.5rem 0 .6rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
+  p.empty { color: var(--muted); font-style: italic; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 2rem 0; }
+  .toolbar { max-width: 820px; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; justify-content: flex-end; }
+  .toolbar button { background: var(--brand); color: #fff; border: 0; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; font: inherit; }
+  .toolbar button:hover { background: var(--brand-dark); }
+  details { margin-bottom: 1rem; }
+  details + details { border-top: 1px solid #dbe3f5; padding-top: 1rem; }
+  summary { cursor: pointer; font-size: 1.2rem; font-weight: 700; color: var(--brand-dark); list-style: none; padding: .25rem 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "\25B8"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+</style>
+</head>
+<body>
+<header>
+  <div class="app">Northwind App</div>
+  <div class="sub">Release notes</div>
+</header>
+<main>
+  <div class="toolbar">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+  <div class="card">
+<details>
+<summary>Northwind Admin staff App 2.4 Release Notes (2026-11-18)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>Added dark mode option in Settings (All users). Action: None.</li>
+  <li>Added dark mode option in admin system settings (All users). Action: None.</li>
+</ul>
+<h2>Improvements</h2>
+<ul>
+  <li>Faster sign in on slow networks (Mobile users). Action: None.</li>
+  <li>Dashboard loads 40% faster for large teams (Team admins). Action: None.</li>
+  <li>Improved search relevance (All users). Action: None.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed crash when exporting empty reports (Analysts). Action: None.</li>
+  <li>Fixed dashboard not saving preferences (All users). Action: None.</li>
+</ul>
+<h2>Known Issues</h2>
+<ul>
+  <li>Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.</li>
+</ul>
+<h2>Changes in Draft (Jira status: To Do)</h2>
+<ul>
+  <li>Added dark mode option in Settings (NW-1042) (C1, KAN-7, To Do). Action: None.</li>
+  <li>Dashboard loads 40% faster for large teams (C4, KAN-10, To Do). Action: None.</li>
+</ul>
+</details>
+<details>
+<summary>Northwind Retail App 2.5 Release Notes (2026-12-02)</summary>
+<h2>Breaking Changes</h2>
+<ul>
+  <li>Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.</li>
+</ul>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>Added scheduled exports (Team admins). Action: None.</li>
+</ul>
+<h2>Improvements</h2>
+<ul>
+  <li>Sign in now remembers device for 30 days (All users). Action: None.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed incorrect time zone on weekly reports (Analysts). Action: None.</li>
+</ul>
+<h2>Changes in Draft (Jira status: To Do)</h2>
+<p>None.</p>
+</details>
+<details>
+<summary>Northwind Finance App 8.3.0 Release Notes (None)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>SFDC:Label locator type learns native SFDC objects using Salesforce labels, which supports UI changes more reliably. Applies to the recorder and Chrome Object Spy (Automation testers). Action: None.</li>
+  <li>New set of SFDC actions for different SFDC objects (Automation testers). Action: None.</li>
+  <li>Web Recorder supports OpenURL, NavigateBack, NavigateForward, Refresh, and Delete Cookies browser actions (Automation testers). Action: None.</li>
+</ul>
+<h2>Improvements</h2>
+<ul>
+  <li>Chrome Object Spy UI can be detached from the application under test page and can learn child-window objects, either in a separate Object Spy instance or by switching between parent and child windows in one UI (Automation testers). Action: None.</li>
+  <li>Locator preference is saved locally and kept across all Object Spy sessions for a user (Automation testers). Action: None.</li>
+  <li>Mandatory status of custom action parameters can be edited even after the action is added to a task or test case (Automation testers). Action: None.</li>
+  <li>Database query timeout can be raised above 30 seconds by setting DatabaseQueryTimeout in the Northwind Server Settings file (Automation testers). Action: Edit the Northwind Server Settings file to set DatabaseQueryTimeout.</li>
+  <li>Chrome Object Spy shows a message explaining how to restore the database connection when an MS SQL connection fails (Automation testers). Action: None.</li>
+  <li>Git integration workflow updated to stop repeated incorrect Task modification notifications (Automation testers). Action: None.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Saving test cases with large test data attached with filters (Automation testers). Action: None.</li>
+  <li>Aborted scheduler executions show the correct execution time and end after a set period if no progress response arrives (Automation testers). Action: None.</li>
+  <li>Northwind Server refreshes the database connection when it goes stale after a temporary connectivity issue (Automation testers). Action: None.</li>
+  <li>Reports and Dashboard access failed when the Northwind Server URL contained blank spaces (Automation testers). Action: None.</li>
+  <li>Reports and Dashboard sign in failed when the Active Directory domain differed from the email domain (Automation testers). Action: None.</li>
+  <li>Work was lost when a Remote Desktop Connection reset triggered an automatic reload (Automation testers). Action: None.</li>
+</ul>
+<h2>Changes in Draft (Jira status: To Do)</h2>
+<ul>
+  <li>SFDC:Label locator type learns native SFDC objects using Salesforce labels, which supports UI changes more reliably. Applies to the recorder and Chrome Object Spy (C1, KAN-19, To Do). Action: None.</li>
+  <li>New set of SFDC actions for different SFDC objects (C2, KAN-20, To Do). Action: None.</li>
+  <li>Web Recorder supports OpenURL, NavigateBack, NavigateForward, Refresh, and Delete Cookies browser actions (C3, KAN-21, To Do). Action: None.</li>
+  <li>Chrome Object Spy UI can be detached from the application under test page and can learn child-window objects, either in a separate Object Spy instance or by switching between parent and child windows in one UI (C4, KAN-22, To Do). Action: None.</li>
+  <li>Database query timeout can be raised above 30 seconds by setting DatabaseQueryTimeout in the Northwind Server Settings file (C7, KAN-25, To Do). Action: Edit the Northwind Server Settings file to set DatabaseQueryTimeout.</li>
+  <li>Saving test cases with large test data attached with filters (C10, KAN-28, To Do). Action: None.</li>
+  <li>Aborted scheduler executions show the correct execution time and end after a set period if no progress response arrives (C11, KAN-29, To Do). Action: None.</li>
+  <li>Northwind Server refreshes the database connection when it goes stale after a temporary connectivity issue (C12, KAN-30, To Do). Action: None.</li>
+  <li>Reports and Dashboard login failed when the Active Directory domain differed from the email domain (C14, KAN-32, To Do). Action: None.</li>
+</ul>
+</details>
+<details>
+<summary>Northwind App - Customer Support 8.3.0 Release Notes (None)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.</li>
+  <li>Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None.</li>
+  <li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.</li>
+  <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.</li>
+</ul>
+<h2>Improvements</h2>
+<ul>
+  <li>SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (Support agents). Action: None.</li>
+  <li>Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours (Support agents). Action: None.</li>
+  <li>CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.</li>
+  <li>Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously (Support agents). Action: None.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.</li>
+  <li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.</li>
+  <li>Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.</li>
+</ul>
+<h2>Changes in Draft (Jira status: To Do)</h2>
+<ul>
+  <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (C11, KAN-73, To Do). Action: None.</li>
+</ul>
+</details>
+<details>
+<summary>Northwind App - Supply Chain Support 8.3.0 Release Notes (None)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.</li>
+  <li>Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.</li>
+  <li>Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.</li>
+  <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours (Logistics coordinators). Action: None.</li>
+  <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies (Procurement specialists). Action: None.</li>
+  <li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings.</li>
+  <li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (Warehouse operators). Action: None.</li>
+</ul>
+<h2>Improvements</h2>
+<ul>
+  <li>Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs (Warehouse operators). Action: None.</li>
+  <li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.</li>
+  <li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.</li>
+  <li>Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints (Logistics coordinators). Action: None.</li>
+  <li>Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (Quality assurance teams). Action: None.</li>
+  <li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags (Warehouse operators). Action: None.</li>
+  <li>Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (Logistics coordinators). Action: Configure carrier free-time thresholds in Freight Rules.</li>
+  <li>Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (Inventory planners). Action: None.</li>
+  <li>Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (Supply chain administrators). Action: Update ERP webhook mapping if consuming batch metadata.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None.</li>
+  <li>Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None.</li>
+  <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None.</li>
+  <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (Warehouse operators). Action: None.</li>
+  <li>Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (Procurement specialists). Action: None.</li>
+  <li>Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (Logistics coordinators). Action: None.</li>
+  <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (Supply chain administrators). Action: None.</li>
+  <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None.</li>
+  <li>Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.</li>
+</ul>
+<h2>Changes in Draft (Jira status: To Do)</h2>
+<ul>
+  <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours (C11, KAN-58, To Do). Action: None.</li>
+  <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies (C12, KAN-59, To Do). Action: None.</li>
+  <li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (C13, KAN-60, To Do). Action: Enable HS Code Pre-Check in Compliance Settings.</li>
+  <li>Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (C14, KAN-61, To Do). Action: None.</li>
+  <li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags (C15, KAN-62, To Do). Action: None.</li>
+  <li>Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (C16, KAN-63, To Do). Action: Configure carrier free-time thresholds in Freight Rules.</li>
+  <li>Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (C17, KAN-64, To Do). Action: None.</li>
+  <li>Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (C18, KAN-65, To Do). Action: Update ERP webhook mapping if consuming batch metadata.</li>
+  <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (C19, KAN-66, To Do). Action: None.</li>
+  <li>Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (C20, KAN-67, To Do). Action: None.</li>
+  <li>Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (C21, KAN-68, To Do). Action: None.</li>
+  <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (C22, KAN-69, To Do). Action: None.</li>
+  <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (C23, KAN-70, To Do). Action: None.</li>
+  <li>Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations (C24, KAN-71, To Do). Action: None.</li>
+</ul>
+</details>
+  </div>
+  <footer>Northwind App release notes</footer>
+</main>
+<script>
+function setAll(open) {
+  document.querySelectorAll('details').forEach(d => d.open = open);
+}
+</script>
+</body>
+</html>

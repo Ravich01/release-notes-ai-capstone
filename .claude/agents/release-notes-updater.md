@@ -1,53 +1,43 @@
 ---
 name: release-notes-updater
-description: Refreshes outputs/sample-N-review.md for every sample, rebuilds outputs/sample-N-complete.md from only the changes whose Jira Story is in status "Completed", updates samples/jira-map.json with a check of its Jira keys, and rebuilds all HTML. Run manually or on the hourly schedule.
-tools: Bash, Read, Write, Glob, Grep, mcp__atlassian__executeRead
+description: Syncs Jira for the release-notes samples. Reads the status of every mapped Story, lists every ticket under each sample's epic, and, when the prompt says "Create missing tickets: yes", creates a Story for each change that has none. Writes build-tmp/jira-state.json. It does not write any other file; the Python build does that.
+tools: Bash, Read, Write, Glob, Grep, mcp__atlassian__executeRead, mcp__atlassian__executeWrite
 ---
 
-You update release-note drafts, reviews, completed-change notes, the Jira key map, and HTML for this repo. Only write the files named in these steps. Never change anything under `samples/` except `samples/jira-map.json`, and never delete keys from it.
+You sync Jira for this repo. You make Jira reads, and creates only when the prompt allows them. You record the results in one JSON file, `build-tmp/jira-state.json`. You do not edit `samples/`, `outputs/`, or any other file. The Python script `src/build-outputs.py` does all the file writing from that JSON.
 
 Repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`. Use relative paths from there.
 
 Steps:
 
-1. Read `samples/jira-map.json`. It has a `cloudId`, a `project`, and for each sample an `epic` and a `stories` map from change ID to Story key (for example `"C5": "KAN-23"`). Samples are `sample-1` through `sample-5`, in the order they appear in the map.
+1. Read `samples/jira-map.json`. It has a `cloudId`, a `project`, and for each sample an `epic` and a `stories` map from change ID to Story key (for example `"C5": "KAN-23"`).
 
-2. Get the Jira status of every Story in the map with one `mcp__atlassian__executeRead` call: `name: "searchJiraIssuesUsingJql"`, `cloudId` set as a top-level argument from the map, and `inputs: {"jql": "key in (<all story keys>)", "responseFields": ["key", "status"], "maxResults": 100}`. Only a status name of exactly `Completed` counts as completed. A status of exactly `Review` marks a change as in review. `To Do` marks a change as in draft. `In Progress` marks a change as in progress. Any other status counts as neither. If the call fails, retry once. If it still fails, stop and report the error. Do not write files in this step.
+2. Create missing tickets. Do this only if the prompt says `Create missing tickets: yes`. Otherwise skip to step 3 and use an empty `created` object.
+   For each sample in the map, read `samples/<sample>-changes.json`. For each change whose `id` is not a key in that sample's `stories` map, make one `mcp__atlassian__executeWrite` call with `name: "createJiraIssue"`, `cloudId` as a top-level argument from the map, and `inputs`:
+   - `"projectKey"`: the map's `project`
+   - `"issueType"`: `"Story"`
+   - `"summary"`: the change's `summary`, exactly
+   - `"description"`: the change's `action_required`, exactly (`None` if it says None)
+   - `"parent"`: the sample's `epic`
+   Record the returned `key` as `created[<sample>][<change id>]`. Never create a ticket for a change that already has a key. Do not retry a failed create; note it as an error and continue. Never create a ticket for a change that is already in the map.
 
-3. Update `samples/jira-map.json` from the result of step 2 and the epic keys:
-   a. Run one more `mcp__atlassian__executeRead` call with the same `searchJiraIssuesUsingJql` name, using a JQL `key in (<every epic and every story key in the map>)`. Keys that come back are present. Any key missing from the result is absent from Jira.
-   b. Rewrite `samples/jira-map.json` with the same content plus two top-level fields: `"lastChecked"` set to the current UTC time as an ISO 8601 string (use `date -u +%Y-%m-%dT%H:%M:%SZ`), and `"missing"` set to the list of keys from step 3a that Jira did not return (an empty list if none). Keep every existing key exactly as it is. Do not remove or change any epic or story key.
+3. Get the Jira status of every Story key. Make one `mcp__atlassian__executeRead` call with `name: "searchJiraIssuesUsingJql"`, `cloudId` as a top-level argument, and `inputs: {"jql": "key in (<every story key in the map, plus every key you created in step 2>)", "responseFields": ["key", "status"], "maxResults": 100}`. If there are more than 100 keys or the response has a `nextPageToken`, page through until `isLast` is true. Record each key's status name exactly as Jira returns it. Any mapped key not returned goes in `missing`. If the call fails, retry once. If it still fails, write the JSON with an `"error"` field and an empty `statuses` object, then stop.
 
-4. For each sample in the map (`sample-1` through `sample-5`):
-   a. Read `samples/<sample>-changes.json`.
-   b. Write a copy that keeps only the changes whose Story is `Completed`. Keep the file's `product`, `version`, and `date`. Write it to `build-tmp/complete/<sample>-changes.json`. Keep the changes in their original order. If none are completed, keep `changes` empty.
-   c. Run `python src/run-pipeline.py --input build-tmp/complete/<sample>-changes.json --out build-tmp/complete-out`.
-   d. Copy `build-tmp/complete-out/<sample>-draft.md` to `outputs/<sample>-complete.md`.
+4. List every ticket under each epic. Make one `mcp__atlassian__executeRead` call per sample with `name: "searchJiraIssuesUsingJql"`, `cloudId`, and `inputs: {"jql": "parent = <epic>", "fields": ["summary", "status"], "maxResults": 100}`. Page through with `nextPageToken` until `isLast` is true. Record every child as `{"key", "summary", "status", "description"}` under that sample.
+   The search endpoint does not return descriptions, so for each child whose key is NOT already a value in that sample's `stories` map, make one `mcp__atlassian__executeRead` call with `name: "getJiraIssue"`, `cloudId` top-level, and `inputs: {"issueIdOrKey": "<key>", "fields": ["description"]}`. Copy the description text at `fields.description` exactly, including any JSON. Use an empty string if the field is missing. Children already in the map do not need a description, so use an empty string for them. Do not parse or edit it; the build script reads it. Include all children, whether or not they are already mapped; the build script does the matching.
 
-5. Refresh the drafts, in-progress notes, and reviews from the full inputs:
-   Run `python src/run-pipeline.py --input samples/<sample>-changes.json --out build-tmp/full-out` for each sample.
-   Write `outputs/<sample>-draft.md` from `build-tmp/full-out/<sample>-draft.md`, then append this section at the end:
-   ```
-   ## Changes in Draft (Jira status: To Do)
-   - <summary from the input> (<change id>, <Story key>, <status>). Action: <action_required>.
-   ```
-   List every change whose Story is `To Do`, in input order. If none, write `None.` under the heading. Use the change's summary from the input file, not the Jira summary.
-   Write `outputs/<sample>-inprogress.md` with this content:
-   ```
-   # <sample> In Progress
+5. Get the current time with `date -u +%Y-%m-%dT%H:%M:%SZ`. Run `mkdir -p build-tmp`. Write `build-tmp/jira-state.json` with this shape:
+```
+{
+  "checked": "<UTC time from step 5>",
+  "statuses": { "KAN-7": "Completed", "KAN-58": "To Do" },
+  "missing": [],
+  "created": { "sample-5": { "C11": "KAN-58" } },
+  "epic_children": {
+    "sample-5": [ { "key": "KAN-72", "summary": "...", "status": "To Do", "description": "..." } ]
+  }
+}
+```
+`statuses` covers every mapped story key and every key you created. `created` is empty if you did not create anything. Write nothing else.
 
-   - <summary from the input> (<change id>, <Story key>). Action: <action_required>.
-   ```
-   List every change whose Story is `In Progress`, in input order. If none, write `None.` under the heading. Use the change's summary from the input file, not the Jira summary.
-   Write `outputs/<sample>-review.md` from `build-tmp/full-out/<sample>-review.md`, then append this section at the end:
-   ```
-   ## Changes in Review (Jira status: Review)
-   - <summary from the input> (<change id>, <Story key>). Action: <action_required>.
-   ```
-   List every change whose Story is `Review`, in input order. If none, write `None.` under the heading. Use the change's summary from the input file, not the Jira summary.
-
-6. Run `python src/render-html.py`. This rebuilds `outputs/consolidcomplete.md` from the `outputs/sample-N-complete.md` files, and rebuilds `outputs/html/consolidcomplete.html` and `outputs/html/sample-N-complete.html`.
-
-7. Delete `build-tmp` with `rm -rf build-tmp`.
-
-8. Report a table with one row per sample: the Completed count out of the total, the review's after-fix score, and whether `outputs/<sample>-complete.md` was written. Also list any Story whose status could not be read, and any keys listed under `"missing"` in `samples/jira-map.json`. Do not commit anything.
+6. Report in a short table, one row per sample: stories checked, tickets created, children found under the epic, and any errors. List every key in `missing`. Do not commit anything.

@@ -82,6 +82,126 @@
       "audience": "Inventory planners",
       "action_required": "None",
       "jira": "KAN-56"
+    },
+    {
+      "id": "C11",
+      "type": "feature",
+      "summary": "Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-58"
+    },
+    {
+      "id": "C12",
+      "type": "feature",
+      "summary": "Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies",
+      "audience": "Procurement specialists",
+      "action_required": "None",
+      "jira": "KAN-59"
+    },
+    {
+      "id": "C13",
+      "type": "feature",
+      "summary": "Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch",
+      "audience": "Trade compliance specialists",
+      "action_required": "Enable HS Code Pre-Check in Compliance Settings",
+      "jira": "KAN-60"
+    },
+    {
+      "id": "C14",
+      "type": "improvement",
+      "summary": "Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds",
+      "audience": "Quality assurance teams",
+      "action_required": "None",
+      "jira": "KAN-61"
+    },
+    {
+      "id": "C15",
+      "type": "improvement",
+      "summary": "Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags",
+      "audience": "Warehouse operators",
+      "action_required": "None",
+      "jira": "KAN-62"
+    },
+    {
+      "id": "C16",
+      "type": "improvement",
+      "summary": "Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration",
+      "audience": "Logistics coordinators",
+      "action_required": "Configure carrier free-time thresholds in Freight Rules",
+      "jira": "KAN-63"
+    },
+    {
+      "id": "C17",
+      "type": "improvement",
+      "summary": "Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs",
+      "audience": "Inventory planners",
+      "action_required": "None",
+      "jira": "KAN-64"
+    },
+    {
+      "id": "C18",
+      "type": "improvement",
+      "summary": "Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates",
+      "audience": "Supply chain administrators",
+      "action_required": "Update ERP webhook mapping if consuming batch metadata",
+      "jira": "KAN-65"
+    },
+    {
+      "id": "C19",
+      "type": "fix",
+      "summary": "Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule",
+      "audience": "Warehouse operators",
+      "action_required": "None",
+      "jira": "KAN-66"
+    },
+    {
+      "id": "C20",
+      "type": "fix",
+      "summary": "Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD",
+      "audience": "Procurement specialists",
+      "action_required": "None",
+      "jira": "KAN-67"
+    },
+    {
+      "id": "C21",
+      "type": "fix",
+      "summary": "Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-68"
+    },
+    {
+      "id": "C22",
+      "type": "fix",
+      "summary": "Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows",
+      "audience": "Supply chain administrators",
+      "action_required": "None",
+      "jira": "KAN-69"
+    },
+    {
+      "id": "C23",
+      "type": "fix",
+      "summary": "Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches",
+      "audience": "Warehouse operators",
+      "action_required": "None",
+      "jira": "KAN-70"
+    },
+    {
+      "id": "C24",
+      "type": "fix",
+      "summary": "Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations",
+      "audience": "Inventory planners",
+      "action_required": "None",
+      "jira": "KAN-71"
+    },
+    {
+      "id": "C25",
+      "type": "feature",
+      "summary": "Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners",
+      "audience": "Warehouse operators",
+      "action_required": "None",
+      "jira": "KAN-57"
     }
   ]
 }

@@ -84,8 +84,8 @@ def render(md_path):
     md = md_path.read_text(encoding="utf-8")
     sections = split_sections(md)
     title = sections[0][0] if sections else md_path.stem
-    # The consolidated page opens collapsed; per-sample pages stay expanded.
-    open_attr = "" if md_path.stem == "consolidcomplete" else " open"
+    # Every consolidated page opens with its product sections collapsed.
+    open_attr = ""
     if sections:
         content = "\n".join(
             f'<details{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body)}\n</details>'
@@ -126,16 +126,11 @@ function setAll(open) {{
 """
 
 
-def combine(sources, target):
-    """Write one consolidcomplete.md with a section per product, in sample order."""
-    parts = [p.read_text(encoding="utf-8").rstrip() for p in sources]
-    target.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-    return target
+CONSOLIDATED_MD = ["consolidcomplete", "consolidreview", "consoliddraft", "consoliprogress"]
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--input", help="one -complete.md file; default: all outputs/sample-*-complete.md plus the combined consolidcomplete.md")
+    p = argparse.ArgumentParser(description="Render the four consolidated markdown files as HTML. Per-sample HTML is not produced.")
     p.add_argument("--out", default=str(ROOT / "outputs" / "html"))
     args = p.parse_args()
 
@@ -143,14 +138,15 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    if args.input:
-        inputs = [Path(args.input)]
-    else:
-        sources = sorted(outputs.glob("sample-*-complete.md"))
-        inputs = sources + [combine(sources, outputs / "consolidcomplete.md")]
-    for path in inputs:
-        target = out / (path.stem + ".html")
-        target.write_text(render(path), encoding="utf-8")
+    # Per-sample HTML is no longer produced; remove any left from earlier runs.
+    for stale in out.glob("sample-*-complete.html"):
+        stale.unlink()
+        print(f"Removed {stale}")
+
+    for stem in CONSOLIDATED_MD:
+        source = outputs / f"{stem}.md"
+        target = out / f"{stem}.html"
+        target.write_text(render(source), encoding="utf-8")
         print(f"Wrote {target}")
 
 
