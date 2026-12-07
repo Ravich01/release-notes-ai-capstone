@@ -21,7 +21,7 @@
     },
     {
       "id": "C3",
-      "type": "feature",
+      "type": "improvement",
       "summary": "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim",
       "audience": "Warehouse operators",
       "action_required": "Configure default carrier return accounts in Warehouse Settings",
@@ -157,7 +157,7 @@
     },
     {
       "id": "C20",
-      "type": "fix",
+      "type": "improvement",
       "summary": "Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD",
       "audience": "Procurement specialists",
       "action_required": "None",
@@ -165,7 +165,7 @@
     },
     {
       "id": "C21",
-      "type": "fix",
+      "type": "improvement",
       "summary": "Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map",
       "audience": "Logistics coordinators",
       "action_required": "None",
@@ -189,7 +189,7 @@
     },
     {
       "id": "C24",
-      "type": "fix",
+      "type": "known_issue",
       "summary": "Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations",
       "audience": "Inventory planners",
       "action_required": "None",
