@@ -3,15 +3,25 @@
 ## What's New
 - Added dark mode option in Settings (All users). Action: None.
 - Added dark mode option in admin system settings (All users). Action: None.
+- Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click (System administrators). Action: None.
+- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.
+- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.
 
 ## Improvements
 - Faster sign in on slow networks (Mobile users). Action: None.
 - Dashboard loads 40% faster for large teams (Team admins). Action: None.
 - Improved search relevance (All users). Action: None.
+- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.
+- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.
+- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.
+- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.
 
 ## Fixed
 - Fixed crash when exporting empty reports (Analysts). Action: None.
 - Fixed dashboard not saving preferences (All users). Action: None.
+- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None.
+- Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None.
+- Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None.
 
 ## Known Issues
 - Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.
@@ -19,9 +29,11 @@
 ## Changes in Draft (Jira status: To Do)
 ## What's New
 - Added dark mode option in Settings (NW-1042) (C1, KAN-7, To Do). Action: None.
+- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (C11, KAN-88, To Do). Action: None.
 
 ## Improvements
-- Dashboard loads 40% faster for large teams (C4, KAN-10, To Do). Action: None.
+- Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range (C12, KAN-89, To Do). Action: None.
+- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (C13, KAN-90, To Do). Action: None.
 
 # Northwind Retail Module 26.12 Release Notes (In Draft)
 
@@ -30,15 +42,39 @@
 
 ## What's New
 - Added scheduled exports (Team admins). Action: None.
+- Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers (Store associates). Action: None.
+- Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store (Store associates). Action: Pair NFC card readers in POS Device Settings.
+- Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels (Merchandisers). Action: None.
 
 ## Improvements
 - Sign in now remembers device for 30 days (All users). Action: None.
+- Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers (Marketing specialists). Action: None.
+- Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags (Store managers). Action: None.
+- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.
+- End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift (Store managers). Action: None.
 
 ## Fixed
 - Fixed incorrect time zone on weekly reports (Analysts). Action: None.
+- Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout (Store associates). Action: None.
+- Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Store associates). Action: None.
+- Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (Retail administrators). Action: None.
 
 ## Changes in Draft (Jira status: To Do)
-None.
+## What's New
+- Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers (C5, KAN-77, To Do). Action: None.
+- Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store (C6, KAN-76, To Do). Action: Pair NFC card readers in POS Device Settings.
+- Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels (C7, KAN-78, To Do). Action: None.
+
+## Improvements
+- Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers (C8, KAN-79, To Do). Action: None.
+- Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags (C9, KAN-80, To Do). Action: None.
+- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (C10, KAN-81, To Do). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.
+- End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift (C11, KAN-82, To Do). Action: None.
+
+## Fixed
+- Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout (C12, KAN-83, To Do). Action: None.
+- Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (C13, KAN-84, To Do). Action: None.
+- Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (C14, KAN-85, To Do). Action: None.
 
 # Northwind Finance Module 26.12 Release Notes (In Draft)
 

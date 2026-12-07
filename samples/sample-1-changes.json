@@ -3,13 +3,149 @@
   "version": "2.4",
   "date": "2026-11-18",
   "changes": [
-    {"id": "C1", "type": "feature", "summary": "Added dark mode option in Settings (NW-1042)", "audience": "All users", "action_required": "None", "jira": "KAN-7"},
-    {"id": "C2", "type": "feature", "summary": "Added dark mode option in admin system settings (NW-1042)", "audience": "All users", "action_required": "None", "jira": "KAN-8"},
-    {"id": "C3", "type": "improvement", "summary": "Faster login on slow networks", "audience": "Mobile users", "action_required": "None", "jira": "KAN-9"},
-    {"id": "C4", "type": "improvement", "summary": "Dashboard loads 40% faster for large teams", "audience": "Team admins", "action_required": "None", "jira": "KAN-10"},
-    {"id": "C5", "type": "fix", "summary": "Fixed crash when exporting empty reports (NW-988)", "audience": "Analysts", "action_required": "None", "jira": "KAN-11"},
-    {"id": "C6", "type": "fix", "summary": "Fixed control panel not saving preferences", "audience": "All users", "action_required": "None", "jira": "KAN-12"},
-    {"id": "C7", "type": "known_issue", "summary": "Notifications may arrive up to 5 minutes late on Android", "audience": "Android users", "action_required": "Check notification settings after update", "jira": "KAN-13"},
-    {"id": "C8", "type": "improvement", "summary": "Improved search relevance (see https://wiki.internal.northwind.example/search-v3)", "audience": "All users", "action_required": "None", "jira": "KAN-14"}
+    {
+      "id": "C1",
+      "type": "feature",
+      "summary": "Added dark mode option in Settings (NW-1042)",
+      "audience": "All users",
+      "action_required": "None",
+      "jira": "KAN-7"
+    },
+    {
+      "id": "C2",
+      "type": "feature",
+      "summary": "Added dark mode option in admin system settings (NW-1042)",
+      "audience": "All users",
+      "action_required": "None",
+      "jira": "KAN-8"
+    },
+    {
+      "id": "C3",
+      "type": "improvement",
+      "summary": "Faster login on slow networks",
+      "audience": "Mobile users",
+      "action_required": "None",
+      "jira": "KAN-9"
+    },
+    {
+      "id": "C4",
+      "type": "improvement",
+      "summary": "Dashboard loads 40% faster for large teams",
+      "audience": "Team admins",
+      "action_required": "None",
+      "jira": "KAN-10"
+    },
+    {
+      "id": "C5",
+      "type": "fix",
+      "summary": "Fixed crash when exporting empty reports (NW-988)",
+      "audience": "Analysts",
+      "action_required": "None",
+      "jira": "KAN-11"
+    },
+    {
+      "id": "C6",
+      "type": "fix",
+      "summary": "Fixed control panel not saving preferences",
+      "audience": "All users",
+      "action_required": "None",
+      "jira": "KAN-12"
+    },
+    {
+      "id": "C7",
+      "type": "known_issue",
+      "summary": "Notifications may arrive up to 5 minutes late on Android",
+      "audience": "Android users",
+      "action_required": "Check notification settings after update",
+      "jira": "KAN-13"
+    },
+    {
+      "id": "C8",
+      "type": "improvement",
+      "summary": "Improved search relevance (see https://wiki.internal.northwind.example/search-v3)",
+      "audience": "All users",
+      "action_required": "None",
+      "jira": "KAN-14"
+    },
+    {
+      "id": "C9",
+      "type": "feature",
+      "summary": "Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click",
+      "audience": "System administrators",
+      "action_required": "None",
+      "jira": "KAN-86"
+    },
+    {
+      "id": "C10",
+      "type": "feature",
+      "summary": "Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes",
+      "audience": "IT administrators",
+      "action_required": "Connect HRIS directory sync in Identity Settings",
+      "jira": "KAN-87"
+    },
+    {
+      "id": "C11",
+      "type": "feature",
+      "summary": "Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy",
+      "audience": "Office administrators",
+      "action_required": "None",
+      "jira": "KAN-88"
+    },
+    {
+      "id": "C12",
+      "type": "improvement",
+      "summary": "Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range",
+      "audience": "Security administrators",
+      "action_required": "None",
+      "jira": "KAN-89"
+    },
+    {
+      "id": "C13",
+      "type": "improvement",
+      "summary": "Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles",
+      "audience": "HR administrators",
+      "action_required": "None",
+      "jira": "KAN-90"
+    },
+    {
+      "id": "C14",
+      "type": "improvement",
+      "summary": "Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed",
+      "audience": "System administrators",
+      "action_required": "Set inactivity threshold in License Management",
+      "jira": "KAN-91"
+    },
+    {
+      "id": "C15",
+      "type": "improvement",
+      "summary": "Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking",
+      "audience": "Facilities coordinators",
+      "action_required": "None",
+      "jira": "KAN-92"
+    },
+    {
+      "id": "C16",
+      "type": "fix",
+      "summary": "Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs",
+      "audience": "IT administrators",
+      "action_required": "None",
+      "jira": "KAN-93"
+    },
+    {
+      "id": "C17",
+      "type": "fix",
+      "summary": "Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes",
+      "audience": "HR administrators",
+      "action_required": "None",
+      "jira": "KAN-94"
+    },
+    {
+      "id": "C18",
+      "type": "fix",
+      "summary": "Fixed custom email notification templates reverting to default branding after system maintenance updates",
+      "audience": "System administrators",
+      "action_required": "None",
+      "jira": "KAN-95"
+    }
   ]
 }

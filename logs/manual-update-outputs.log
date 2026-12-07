@@ -10,3 +10,45 @@ inprogress: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-07T13:12:42Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T13:33:38Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 10 new
+  sample-1 C9 KAN-86 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click
+  sample-1 C10 KAN-87 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy
+  sample-1 C12 KAN-89 - Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range
+  sample-1 C13 KAN-90 - Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles
+  sample-1 C14 KAN-91 - Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed
+  sample-1 C15 KAN-92 - Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking
+  sample-1 C16 KAN-93 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs
+  sample-1 C17 KAN-94 - Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes
+  sample-1 C18 KAN-95 - Fixed custom email notification templates reverting to default branding after system maintenance updates
+
+=== 2026-12-07T13:33:45Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T13:39:49Z update-outputs (manual) ===
+completed: 8 new
+  sample-1 C4 KAN-10 - Dashboard loads 40% faster for large teams
+  sample-1 C9 KAN-86 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click
+  sample-1 C10 KAN-87 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes
+  sample-1 C14 KAN-91 - Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed
+  sample-1 C15 KAN-92 - Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking
+  sample-1 C16 KAN-93 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs
+  sample-1 C17 KAN-94 - Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes
+  sample-1 C18 KAN-95 - Fixed custom email notification templates reverting to default branding after system maintenance updates
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
