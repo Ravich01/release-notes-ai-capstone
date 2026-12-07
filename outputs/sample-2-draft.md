@@ -1,4 +1,4 @@
-# Northwind App 2.5 Release Notes (2026-12-02)
+# Northwind Retail App 2.5 Release Notes (2026-12-02)
 
 ## Breaking Changes
 - Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.
@@ -11,3 +11,6 @@
 
 ## Fixed
 - Fixed incorrect time zone on weekly reports (Analysts). Action: None.
+
+## Changes in Draft (Jira status: To Do)
+None.

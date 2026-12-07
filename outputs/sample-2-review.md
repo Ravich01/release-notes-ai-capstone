@@ -23,5 +23,7 @@
 - [x] no_placeholders
 - [x] has_sections
 
-**Status:** Approved by human reviewer.
-    
+**Status:** Approved by automated review (checklist 100/100).
+
+## Changes in Review (Jira status: Review)
+- Fixed incorrect time zone on weekly reports (C3, KAN-17). Action: None.

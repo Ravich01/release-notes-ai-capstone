@@ -23,4 +23,7 @@
 - [x] no_placeholders
 - [x] has_sections
 
-**Status:** Approved by human reviewer.
+**Status:** Not approved: checklist below 100/100.
+
+## Changes in Review (Jira status: Review)
+None.

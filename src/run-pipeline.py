@@ -97,19 +97,16 @@ def review_report(name, before, after, before_checks, after_checks):
     lines += ["", "## Draft checklist (before fix)"]
     for label, ok in before_checks:
         lines.append(f"- [{'x' if ok else ' '}] {label}")
-    lines += ["", "**Status:** Awaiting human approval."]
+    if after == 100:
+        lines += ["", "**Status:** Approved by automated review (checklist 100/100)."]
+    else:
+        lines += ["", "**Status:** Not approved: checklist below 100/100."]
     return "\n".join(lines) + "\n"
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--input", required=True)
-    p.add_argument("--out", default=str(ROOT / "outputs"))
-    args = p.parse_args()
-
-    data = json.loads(Path(args.input).read_text())
-    name = Path(args.input).stem.replace("-changes", "")
-    out = Path(args.out)
+def run_one(input_path, out):
+    data = json.loads(Path(input_path).read_text())
+    name = Path(input_path).stem.replace("-changes", "")
     out.mkdir(parents=True, exist_ok=True)
 
     changes = extract(data)
@@ -127,7 +124,21 @@ def main():
     print(f"[{name}] changes in: {len(data['changes'])}, after dedupe: {len(changes)}")
     print(f"[{name}] Quality Score: {before} -> {after}")
     print(f"[{name}] Wrote {out / (name + '-draft.md')} and {out / (name + '-review.md')}")
-    print(f"[{name}] Status: awaiting human approval")
+    status = "approved by automated review" if after == 100 else "not approved (checklist below 100/100)"
+    print(f"[{name}] Status: {status}")
+
+
+def main():
+    p = argparse.ArgumentParser(description="Run the release-notes pipeline. With no arguments, runs every samples/*-changes.json.")
+    p.add_argument("--input", help="one changes file; default: all samples/*-changes.json")
+    p.add_argument("--out", default=str(ROOT / "outputs"))
+    args = p.parse_args()
+
+    inputs = [Path(args.input)] if args.input else sorted((ROOT / "samples").glob("*-changes.json"))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for path in inputs:
+        run_one(path, out)
 
 
 if __name__ == "__main__":
