@@ -43,15 +43,32 @@
     <button onclick="setAll(false)">Collapse all</button>
   </div>
   <div class="card">
-<details open>
+<details>
 <summary>Northwind Admin staff App 2.4 Release Notes (2026-11-18)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>Added dark mode option in admin system settings (All users). Action: None.</li>
+</ul>
 <h2>Improvements</h2>
 <ul>
   <li>Faster sign in on slow networks (Mobile users). Action: None.</li>
+  <li>Improved search relevance (All users). Action: None.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed dashboard not saving preferences (All users). Action: None.</li>
+</ul>
+<h2>Known Issues</h2>
+<ul>
+  <li>Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.</li>
 </ul>
 </details>
-<details open>
+<details>
 <summary>Northwind Retail App 2.5 Release Notes (2026-12-02)</summary>
+<h2>Breaking Changes</h2>
+<ul>
+  <li>Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.</li>
+</ul>
 <h2>What&#x27;s New</h2>
 <ul>
   <li>Added scheduled exports (Team admins). Action: None.</li>
@@ -60,8 +77,12 @@
 <ul>
   <li>Sign in now remembers device for 30 days (All users). Action: None.</li>
 </ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed incorrect time zone on weekly reports (Analysts). Action: None.</li>
+</ul>
 </details>
-<details open>
+<details>
 <summary>Northwind Finance App 8.3.0 Release Notes (None)</summary>
 <h2>Improvements</h2>
 <ul>
@@ -71,6 +92,31 @@
 <h2>Fixed</h2>
 <ul>
   <li>Reports and Dashboard access failed when the Northwind Server URL contained blank spaces (Automation testers). Action: None.</li>
+</ul>
+</details>
+<details>
+<summary>Northwind App - Customer Support 8.3.0 Release Notes (None)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.</li>
+  <li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.</li>
+</ul>
+<h2>Improvements</h2>
+<ul>
+  <li>CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+  <li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.</li>
+  <li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.</li>
+  <li>Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.</li>
+</ul>
+</details>
+<details>
+<summary>Northwind App - Supply Chain Support 8.3.0 Release Notes (None)</summary>
+<h2>Improvements</h2>
+<ul>
+  <li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.</li>
 </ul>
 </details>
   </div>

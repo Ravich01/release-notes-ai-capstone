@@ -84,9 +84,11 @@ def render(md_path):
     md = md_path.read_text(encoding="utf-8")
     sections = split_sections(md)
     title = sections[0][0] if sections else md_path.stem
+    # The consolidated page opens collapsed; per-sample pages stay expanded.
+    open_attr = "" if md_path.stem == "consolidcomplete" else " open"
     if sections:
         content = "\n".join(
-            f'<details open>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body)}\n</details>'
+            f'<details{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body)}\n</details>'
             for name, body in sections
         )
     else:
@@ -125,7 +127,7 @@ function setAll(open) {{
 
 
 def combine(sources, target):
-    """Write one complete.md with a section per product, in sample order."""
+    """Write one consolidcomplete.md with a section per product, in sample order."""
     parts = [p.read_text(encoding="utf-8").rstrip() for p in sources]
     target.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
     return target
@@ -133,7 +135,7 @@ def combine(sources, target):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--input", help="one -complete.md file; default: all outputs/sample-*-complete.md plus the combined complete.md")
+    p.add_argument("--input", help="one -complete.md file; default: all outputs/sample-*-complete.md plus the combined consolidcomplete.md")
     p.add_argument("--out", default=str(ROOT / "outputs" / "html"))
     args = p.parse_args()
 
@@ -145,7 +147,7 @@ def main():
         inputs = [Path(args.input)]
     else:
         sources = sorted(outputs.glob("sample-*-complete.md"))
-        inputs = sources + [combine(sources, outputs / "complete.md")]
+        inputs = sources + [combine(sources, outputs / "consolidcomplete.md")]
     for path in inputs:
         target = out / (path.stem + ".html")
         target.write_text(render(path), encoding="utf-8")

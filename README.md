@@ -35,6 +35,18 @@ python src/run-pipeline.py --input samples/sample-2-changes.json
 
 Outputs go to `outputs/`: a draft and a review report for each sample.
 
+### Update all outputs
+
+One command refreshes everything: it runs the pipeline for every `samples/*-changes.json`, runs the `release-notes-updater` agent (which checks Jira status, updates `samples/jira-map.json`, and rebuilds the `outputs/*.md` files), then rebuilds all HTML.
+
+```bash
+bash src/update-outputs.sh
+```
+
+Requires Git Bash, Python, and the `claude` CLI. To update only some samples, pass their change files, for example `bash src/update-outputs.sh samples/sample-1-changes.json`.
+
+`src/run-hourly.sh` runs only the agent step (no pipeline or HTML rebuild) and appends its output to `logs/hourly-update.log`. It is used by the hourly scheduled task.
+
 ## Results
 
 | Sample | Release | Quality Score (draft) | Quality Score (after fix) | Notes |

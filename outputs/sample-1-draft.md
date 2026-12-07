@@ -18,9 +18,4 @@
 
 ## Changes in Draft (Jira status: To Do)
 - Added dark mode option in Settings (NW-1042) (C1, KAN-7, To Do). Action: None.
-- Added dark mode option in admin system settings (NW-1042) (C2, KAN-8, To Do). Action: None.
 - Dashboard loads 40% faster for large teams (C4, KAN-10, To Do). Action: None.
-- Fixed crash when exporting empty reports (NW-988) (C5, KAN-11, To Do). Action: None.
-- Fixed control panel not saving preferences (C6, KAN-12, To Do). Action: None.
-- Notifications may arrive up to 5 minutes late on Android (C7, KAN-13, To Do). Action: Check notification settings after update.
-- Improved search relevance (see https://wiki.internal.northwind.example/search-v3) (C8, KAN-14, To Do). Action: None.

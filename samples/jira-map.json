@@ -4,17 +4,14 @@
   "samples": {
     "sample-1": {
       "epic": "KAN-4",
-      "task": "KAN-1",
       "stories": {"C1": "KAN-7", "C2": "KAN-8", "C3": "KAN-9", "C4": "KAN-10", "C5": "KAN-11", "C6": "KAN-12", "C7": "KAN-13", "C8": "KAN-14"}
     },
     "sample-2": {
       "epic": "KAN-5",
-      "task": "KAN-2",
       "stories": {"C1": "KAN-15", "C2": "KAN-16", "C3": "KAN-17", "C4": "KAN-18"}
     },
     "sample-3": {
       "epic": "KAN-6",
-      "task": "KAN-3",
       "stories": {"C1": "KAN-19", "C2": "KAN-20", "C3": "KAN-21", "C4": "KAN-22", "C5": "KAN-23", "C6": "KAN-24", "C7": "KAN-25", "C8": "KAN-26", "C9": "KAN-27", "C10": "KAN-28", "C11": "KAN-29", "C12": "KAN-30", "C13": "KAN-31", "C14": "KAN-32", "C15": "KAN-33"}
     },
     "sample-4": {
@@ -25,5 +22,7 @@
       "epic": "KAN-36",
       "stories": {"C1": "KAN-47", "C2": "KAN-48", "C3": "KAN-49", "C4": "KAN-50", "C5": "KAN-51", "C6": "KAN-52", "C7": "KAN-53", "C8": "KAN-54", "C9": "KAN-55", "C10": "KAN-56"}
     }
-  }
+  },
+  "lastChecked": "2026-12-07T06:55:52Z",
+  "missing": []
 }

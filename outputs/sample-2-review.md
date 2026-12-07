@@ -26,4 +26,4 @@
 **Status:** Approved by automated review (checklist 100/100).
 
 ## Changes in Review (Jira status: Review)
-- Fixed incorrect time zone on weekly reports (C3, KAN-17). Action: None.
+None.

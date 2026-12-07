@@ -26,4 +26,4 @@
 **Status:** Approved by automated review (checklist 100/100).
 
 ## Changes in Review (Jira status: Review)
-None.
+- Fixed crash when exporting empty reports (NW-988) (C5, KAN-11). Action: None.
