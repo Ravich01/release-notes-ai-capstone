@@ -27,7 +27,7 @@ claude -p "Run the Jira sync procedure now. Create missing tickets: yes. Write b
   --allowedTools "Read,Write,Glob,Grep,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,Bash(date:*),Bash(mkdir:*)" \
   || status=$?
 
-python src/build-outputs.py || exit 1
+python src/build-outputs.py --log logs/manual-update-outputs.log || exit 1
 python src/render-html.py || exit 1
 
 if [ "$status" -ne 0 ]; then

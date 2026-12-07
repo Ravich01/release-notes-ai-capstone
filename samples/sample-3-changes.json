@@ -3,20 +3,125 @@
   "version": "8.3.0",
   "date": null,
   "changes": [
-    {"id": "C1", "type": "feature", "summary": "SFDC:Label locator type learns native SFDC objects using Salesforce labels, which supports UI changes more reliably. Applies to the recorder and Chrome Object Spy", "audience": "Automation testers", "action_required": "None", "jira": "KAN-19"},
-    {"id": "C2", "type": "feature", "summary": "New set of SFDC actions for different SFDC objects", "audience": "Automation testers", "action_required": "None", "jira": "KAN-20"},
-    {"id": "C3", "type": "feature", "summary": "Web Recorder supports OpenURL, NavigateBack, NavigateForward, Refresh, and Delete Cookies browser actions", "audience": "Automation testers", "action_required": "None", "jira": "KAN-21"},
-    {"id": "C4", "type": "improvement", "summary": "Chrome Object Spy UI can be detached from the application under test page and can learn child-window objects, either in a separate Object Spy instance or by switching between parent and child windows in one UI", "audience": "Automation testers", "action_required": "None", "jira": "KAN-22"},
-    {"id": "C5", "type": "improvement", "summary": "Locator preference is saved locally and kept across all Object Spy sessions for a user", "audience": "Automation testers", "action_required": "None", "jira": "KAN-23"},
-    {"id": "C6", "type": "improvement", "summary": "Mandatory status of custom action parameters can be edited even after the action is added to a task or test case", "audience": "Automation testers", "action_required": "None", "jira": "KAN-24"},
-    {"id": "C7", "type": "improvement", "summary": "Database query timeout can be raised above 30 seconds by setting DatabaseQueryTimeout in the Northwind Server Settings file", "audience": "Automation testers", "action_required": "Edit the Northwind Server Settings file to set DatabaseQueryTimeout", "jira": "KAN-25"},
-    {"id": "C8", "type": "improvement", "summary": "Chrome Object Spy shows a message explaining how to restore the database connection when an MS SQL connection fails", "audience": "Automation testers", "action_required": "None", "jira": "KAN-26"},
-    {"id": "C9", "type": "improvement", "summary": "Git integration workflow updated to stop repeated incorrect Task modification notifications", "audience": "Automation testers", "action_required": "None", "jira": "KAN-27"},
-    {"id": "C10", "type": "fix", "summary": "Saving test cases with large test data attached with filters", "audience": "Automation testers", "action_required": "None", "jira": "KAN-28"},
-    {"id": "C11", "type": "fix", "summary": "Aborted scheduler executions show the correct execution time and end after a set period if no progress response arrives", "audience": "Automation testers", "action_required": "None", "jira": "KAN-29"},
-    {"id": "C12", "type": "fix", "summary": "Northwind Server refreshes the database connection when it goes stale after a temporary connectivity issue", "audience": "Automation testers", "action_required": "None", "jira": "KAN-30"},
-    {"id": "C13", "type": "fix", "summary": "Reports and Dashboard access failed when the Northwind Server URL contained blank spaces", "audience": "Automation testers", "action_required": "None", "jira": "KAN-31"},
-    {"id": "C14", "type": "fix", "summary": "Reports and Dashboard login failed when the Active Directory domain differed from the email domain", "audience": "Automation testers", "action_required": "None", "jira": "KAN-32"},
-    {"id": "C15", "type": "fix", "summary": "Work was lost when a Remote Desktop Connection reset triggered an automatic reload", "audience": "Automation testers", "action_required": "None", "jira": "KAN-33"}
+    {
+      "id": "C1",
+      "type": "feature",
+      "summary": "Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals",
+      "audience": "Accounts payable specialists",
+      "action_required": "None",
+      "jira": "KAN-19"
+    },
+    {
+      "id": "C2",
+      "type": "feature",
+      "summary": "Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements",
+      "audience": "Treasury analysts",
+      "action_required": "Connect corporate bank feeds in Treasury Settings",
+      "jira": "KAN-20"
+    },
+    {
+      "id": "C3",
+      "type": "feature",
+      "summary": "ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts",
+      "audience": "Revenue accountants",
+      "action_required": "None",
+      "jira": "KAN-21"
+    },
+    {
+      "id": "C4",
+      "type": "feature",
+      "summary": "Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations",
+      "audience": "Finance controllers",
+      "action_required": "None",
+      "jira": "KAN-22"
+    },
+    {
+      "id": "C5",
+      "type": "feature",
+      "summary": "Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments",
+      "audience": "Financial planners",
+      "action_required": "None",
+      "jira": "KAN-23"
+    },
+    {
+      "id": "C6",
+      "type": "improvement",
+      "summary": "Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts",
+      "audience": "Finance controllers",
+      "action_required": "None",
+      "jira": "KAN-24"
+    },
+    {
+      "id": "C7",
+      "type": "improvement",
+      "summary": "Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions",
+      "audience": "Tax specialists",
+      "action_required": "Enable regional e-invoicing templates in Tax Configuration",
+      "jira": "KAN-25"
+    },
+    {
+      "id": "C8",
+      "type": "improvement",
+      "summary": "Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores",
+      "audience": "Accounts receivable specialists",
+      "action_required": "None",
+      "jira": "KAN-26"
+    },
+    {
+      "id": "C9",
+      "type": "improvement",
+      "summary": "General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting",
+      "audience": "Staff accountants",
+      "action_required": "None",
+      "jira": "KAN-27"
+    },
+    {
+      "id": "C10",
+      "type": "improvement",
+      "summary": "Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings",
+      "audience": "Staff accountants",
+      "action_required": "None",
+      "jira": "KAN-28"
+    },
+    {
+      "id": "C11",
+      "type": "fix",
+      "summary": "Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports",
+      "audience": "Accounts receivable specialists",
+      "action_required": "None",
+      "jira": "KAN-29"
+    },
+    {
+      "id": "C12",
+      "type": "fix",
+      "summary": "Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end",
+      "audience": "Staff accountants",
+      "action_required": "None",
+      "jira": "KAN-30"
+    },
+    {
+      "id": "C13",
+      "type": "fix",
+      "summary": "Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses",
+      "audience": "Treasury analysts",
+      "action_required": "None",
+      "jira": "KAN-31"
+    },
+    {
+      "id": "C14",
+      "type": "fix",
+      "summary": "Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars",
+      "audience": "Finance controllers",
+      "action_required": "None",
+      "jira": "KAN-32"
+    },
+    {
+      "id": "C15",
+      "type": "fix",
+      "summary": "Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items",
+      "audience": "Finance administrators",
+      "action_required": "None",
+      "jira": "KAN-33"
+    }
   ]
 }

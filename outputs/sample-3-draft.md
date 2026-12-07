@@ -1,38 +1,38 @@
 # Northwind Finance Module 26.12 Release Notes
 
 ## What's New
-- SFDC:Label locator type learns native SFDC objects using Salesforce labels, which supports UI changes more reliably. Applies to the recorder and Chrome Object Spy (Automation testers). Action: None.
-- New set of SFDC actions for different SFDC objects (Automation testers). Action: None.
-- Web Recorder supports OpenURL, NavigateBack, NavigateForward, Refresh, and Delete Cookies browser actions (Automation testers). Action: None.
+- Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals (Accounts payable specialists). Action: None.
+- Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements (Treasury analysts). Action: Connect corporate bank feeds in Treasury Settings.
+- ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (Revenue accountants). Action: None.
+- Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations (Finance controllers). Action: None.
+- Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.
 
 ## Improvements
-- Chrome Object Spy UI can be detached from the application under test page and can learn child-window objects, either in a separate Object Spy instance or by switching between parent and child windows in one UI (Automation testers). Action: None.
-- Locator preference is saved locally and kept across all Object Spy sessions for a user (Automation testers). Action: None.
-- Mandatory status of custom action parameters can be edited even after the action is added to a task or test case (Automation testers). Action: None.
-- Database query timeout can be raised above 30 seconds by setting DatabaseQueryTimeout in the Northwind Server Settings file (Automation testers). Action: Edit the Northwind Server Settings file to set DatabaseQueryTimeout.
-- Chrome Object Spy shows a message explaining how to restore the database connection when an MS SQL connection fails (Automation testers). Action: None.
-- Git integration workflow updated to stop repeated incorrect Task modification notifications (Automation testers). Action: None.
+- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None.
+- Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions (Tax specialists). Action: Enable regional e-invoicing templates in Tax Configuration.
+- Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None.
+- General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.
+- Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings (Staff accountants). Action: None.
 
 ## Fixed
-- Saving test cases with large test data attached with filters (Automation testers). Action: None.
-- Aborted scheduler executions show the correct execution time and end after a set period if no progress response arrives (Automation testers). Action: None.
-- Northwind Server refreshes the database connection when it goes stale after a temporary connectivity issue (Automation testers). Action: None.
-- Reports and Dashboard access failed when the Northwind Server URL contained blank spaces (Automation testers). Action: None.
-- Reports and Dashboard sign in failed when the Active Directory domain differed from the email domain (Automation testers). Action: None.
-- Work was lost when a Remote Desktop Connection reset triggered an automatic reload (Automation testers). Action: None.
+- Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports (Accounts receivable specialists). Action: None.
+- Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end (Staff accountants). Action: None.
+- Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None.
+- Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars (Finance controllers). Action: None.
+- Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None.
 
 ## Changes in Draft (Jira status: To Do)
 ## What's New
-- SFDC:Label locator type learns native SFDC objects using Salesforce labels, which supports UI changes more reliably. Applies to the recorder and Chrome Object Spy (C1, KAN-19, To Do). Action: None.
-- New set of SFDC actions for different SFDC objects (C2, KAN-20, To Do). Action: None.
-- Web Recorder supports OpenURL, NavigateBack, NavigateForward, Refresh, and Delete Cookies browser actions (C3, KAN-21, To Do). Action: None.
+- Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals (C1, KAN-19, To Do). Action: None.
+- Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements (C2, KAN-20, To Do). Action: Connect corporate bank feeds in Treasury Settings.
+- ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (C3, KAN-21, To Do). Action: None.
+- Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations (C4, KAN-22, To Do). Action: None.
 
 ## Improvements
-- Chrome Object Spy UI can be detached from the application under test page and can learn child-window objects, either in a separate Object Spy instance or by switching between parent and child windows in one UI (C4, KAN-22, To Do). Action: None.
-- Database query timeout can be raised above 30 seconds by setting DatabaseQueryTimeout in the Northwind Server Settings file (C7, KAN-25, To Do). Action: Edit the Northwind Server Settings file to set DatabaseQueryTimeout.
+- Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions (C7, KAN-25, To Do). Action: Enable regional e-invoicing templates in Tax Configuration.
+- Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings (C10, KAN-28, To Do). Action: None.
 
 ## Fixed
-- Saving test cases with large test data attached with filters (C10, KAN-28, To Do). Action: None.
-- Aborted scheduler executions show the correct execution time and end after a set period if no progress response arrives (C11, KAN-29, To Do). Action: None.
-- Northwind Server refreshes the database connection when it goes stale after a temporary connectivity issue (C12, KAN-30, To Do). Action: None.
-- Reports and Dashboard login failed when the Active Directory domain differed from the email domain (C14, KAN-32, To Do). Action: None.
+- Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports (C11, KAN-29, To Do). Action: None.
+- Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end (C12, KAN-30, To Do). Action: None.
+- Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars (C14, KAN-32, To Do). Action: None.

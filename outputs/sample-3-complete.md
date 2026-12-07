@@ -1,8 +1,10 @@
 # Northwind Finance Module 26.12 Release Notes
 
+## What's New
+- Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.
+
 ## Improvements
-- Locator preference is saved locally and kept across all Object Spy sessions for a user (Automation testers). Action: None.
-- Git integration workflow updated to stop repeated incorrect Task modification notifications (Automation testers). Action: None.
+- General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.
 
 ## Fixed
-- Reports and Dashboard access failed when the Northwind Server URL contained blank spaces (Automation testers). Action: None.
+- Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None.

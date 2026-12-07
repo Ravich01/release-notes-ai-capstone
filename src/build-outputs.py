@@ -10,6 +10,7 @@ Outputs (all in outputs/):
   sample-N-complete.md, sample-N-draft.md, sample-N-review.md, sample-N-inprogress.md
   consolidcomplete.md, consolidreview.md, consoliddraft.md, consoliprogress.md
 """
+import argparse
 import importlib.util
 import json
 import re
@@ -192,6 +193,37 @@ def apply_state(m, state):
     m["lastChecked"] = state.get("checked", m.get("lastChecked"))
 
 
+# Statuses that the manual log reports, in the order it lists them.
+LOG_CATEGORIES = [("Completed", "completed"), ("In Progress", "inprogress"),
+                  ("Review", "review"), ("To Do", "draft")]
+
+
+def log_new_entries(path, old_statuses, new_statuses, m):
+    """Append the tickets whose status is new since the last build, with counts.
+
+    Only tickets mapped to a change are listed. A ticket is new in a category when
+    its status changed to that category's status, or when it was not seen before.
+    """
+    rows = []
+    for sample, info in m["samples"].items():
+        summaries = {c["id"]: c["summary"] for c in load_json(changes_path(sample))["changes"]}
+        for change_id, key in info["stories"].items():
+            rows.append((sample, change_id, key, summaries.get(change_id, "")))
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    lines = [f"=== {now} update-outputs (manual) ==="]
+    for status, label in LOG_CATEGORIES:
+        new_rows = [r for r in rows
+                    if new_statuses.get(r[2]) == status and old_statuses.get(r[2]) != status]
+        lines.append(f"{label}: {len(new_rows)} new")
+        lines += [f"  {sample} {change_id} {key} - {summary}" for sample, change_id, key, summary in new_rows]
+    lines.append("")
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def pipeline(name, data, changes):
     """Draft and review for one set of changes, the same way run-pipeline.py does it."""
     deduped = rp.extract({"changes": changes})
@@ -287,13 +319,20 @@ def combine(kind, sample_names, release_suffix=""):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Rebuild outputs from jira-state.json and jira-map.json.")
+    parser.add_argument("--log", help="Append the new ticket statuses for this run to this log file.")
+    args = parser.parse_args()
+
     m = load_json(MAP)
+    old_statuses = dict(m.get("statuses", {}))
     if STATE.exists():
         apply_state(m, load_json(STATE))
         STATE.unlink()
     else:
         print("No build-tmp/jira-state.json found; using statuses already in jira-map.json.")
     dump_json(MAP, m)
+    if args.log:
+        log_new_entries(Path(args.log), old_statuses, m.get("statuses", {}), m)
 
     OUT.mkdir(parents=True, exist_ok=True)
     names = list(m["samples"].keys())

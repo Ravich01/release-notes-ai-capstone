@@ -24,3 +24,6 @@
 - [x] has_sections
 
 **Status:** Not approved: checklist below 100/100.
+
+## Changes in Review (Jira status: Review)
+- Fixed crash when exporting empty reports (NW-988) (C5, KAN-11). Action: None.

@@ -9,11 +9,11 @@ None.
 # sample-3 In Progress
 
 ## Improvements
-- Mandatory status of custom action parameters can be edited even after the action is added to a task or test case (C6, KAN-24). Action: None.
-- Chrome Object Spy shows a message explaining how to restore the database connection when an MS SQL connection fails (C8, KAN-26). Action: None.
+- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (C6, KAN-24). Action: None.
+- Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (C8, KAN-26). Action: None.
 
 ## Fixed
-- Work was lost when a Remote Desktop Connection reset triggered an automatic reload (C15, KAN-33). Action: None.
+- Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items (C15, KAN-33). Action: None.
 
 # sample-4 In Progress
 
