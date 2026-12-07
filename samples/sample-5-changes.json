@@ -1,0 +1,87 @@
+{
+  "product": "Northwind App - Supply Chain Support",
+  "version": "8.3.0",
+  "date": null,
+  "changes": [
+    {
+      "id": "C1",
+      "type": "feature",
+      "summary": "Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-47"
+    },
+    {
+      "id": "C2",
+      "type": "feature",
+      "summary": "Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers",
+      "audience": "Procurement specialists",
+      "action_required": "None",
+      "jira": "KAN-48"
+    },
+    {
+      "id": "C3",
+      "type": "feature",
+      "summary": "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim",
+      "audience": "Warehouse operators",
+      "action_required": "Configure default carrier return accounts in Warehouse Settings",
+      "jira": "KAN-49"
+    },
+    {
+      "id": "C4",
+      "type": "improvement",
+      "summary": "Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs",
+      "audience": "Warehouse operators",
+      "action_required": "None",
+      "jira": "KAN-50"
+    },
+    {
+      "id": "C5",
+      "type": "improvement",
+      "summary": "Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes",
+      "audience": "Inventory planners",
+      "action_required": "Review and update lead-time buffers in Inventory Rules",
+      "jira": "KAN-51"
+    },
+    {
+      "id": "C6",
+      "type": "improvement",
+      "summary": "Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-52"
+    },
+    {
+      "id": "C7",
+      "type": "improvement",
+      "summary": "Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-53"
+    },
+    {
+      "id": "C8",
+      "type": "fix",
+      "summary": "Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-54"
+    },
+    {
+      "id": "C9",
+      "type": "fix",
+      "summary": "Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes",
+      "audience": "Supply chain administrators",
+      "action_required": "None",
+      "jira": "KAN-55"
+    },
+    {
+      "id": "C10",
+      "type": "fix",
+      "summary": "Fixed inventory allocation locks that remained active after a backordered transfer request was canceled",
+      "audience": "Inventory planners",
+      "action_required": "None",
+      "jira": "KAN-56"
+    }
+  ]
+}

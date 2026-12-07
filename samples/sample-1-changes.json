@@ -1,15 +1,15 @@
 {
-  "product": "Northwind App",
+  "product": "Northwind Admin staff App",
   "version": "2.4",
   "date": "2026-11-18",
   "changes": [
-    {"id": "C1", "type": "feature", "summary": "Added dark mode option in Settings (NW-1042)", "audience": "All users", "action_required": "None"},
-    {"id": "C2", "type": "feature", "summary": "Added dark mode option in settings (NW-1042)", "audience": "All users", "action_required": "None"},
-    {"id": "C3", "type": "improvement", "summary": "Faster login on slow networks", "audience": "Mobile users", "action_required": "None"},
-    {"id": "C4", "type": "improvement", "summary": "Dashboard loads 40% faster for large teams", "audience": "Team admins", "action_required": "None"},
-    {"id": "C5", "type": "fix", "summary": "Fixed crash when exporting empty reports (NW-988)", "audience": "Analysts", "action_required": "None"},
-    {"id": "C6", "type": "fix", "summary": "Fixed control panel not saving preferences", "audience": "All users", "action_required": "None"},
-    {"id": "C7", "type": "known_issue", "summary": "Notifications may arrive up to 5 minutes late on Android", "audience": "Android users", "action_required": "Check notification settings after update"},
-    {"id": "C8", "type": "improvement", "summary": "Improved search relevance (see https://wiki.internal.northwind.example/search-v3)", "audience": "All users", "action_required": "None"}
+    {"id": "C1", "type": "feature", "summary": "Added dark mode option in Settings (NW-1042)", "audience": "All users", "action_required": "None", "jira": "KAN-7"},
+    {"id": "C2", "type": "feature", "summary": "Added dark mode option in admin system settings (NW-1042)", "audience": "All users", "action_required": "None", "jira": "KAN-8"},
+    {"id": "C3", "type": "improvement", "summary": "Faster login on slow networks", "audience": "Mobile users", "action_required": "None", "jira": "KAN-9"},
+    {"id": "C4", "type": "improvement", "summary": "Dashboard loads 40% faster for large teams", "audience": "Team admins", "action_required": "None", "jira": "KAN-10"},
+    {"id": "C5", "type": "fix", "summary": "Fixed crash when exporting empty reports (NW-988)", "audience": "Analysts", "action_required": "None", "jira": "KAN-11"},
+    {"id": "C6", "type": "fix", "summary": "Fixed control panel not saving preferences", "audience": "All users", "action_required": "None", "jira": "KAN-12"},
+    {"id": "C7", "type": "known_issue", "summary": "Notifications may arrive up to 5 minutes late on Android", "audience": "Android users", "action_required": "Check notification settings after update", "jira": "KAN-13"},
+    {"id": "C8", "type": "improvement", "summary": "Improved search relevance (see https://wiki.internal.northwind.example/search-v3)", "audience": "All users", "action_required": "None", "jira": "KAN-14"}
   ]
 }

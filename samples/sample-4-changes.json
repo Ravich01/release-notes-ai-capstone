@@ -1,0 +1,87 @@
+{
+  "product": "Northwind App - Customer Support",
+  "version": "8.3.0",
+  "date": null,
+  "changes": [
+    {
+      "id": "C1",
+      "type": "feature",
+      "summary": "AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-37"
+    },
+    {
+      "id": "C2",
+      "type": "feature",
+      "summary": "Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-38"
+    },
+    {
+      "id": "C3",
+      "type": "feature",
+      "summary": "New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket",
+      "audience": "Support administrators",
+      "action_required": "Enable the Knowledge Base widget in Portal Settings",
+      "jira": "KAN-39"
+    },
+    {
+      "id": "C4",
+      "type": "improvement",
+      "summary": "SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-40"
+    },
+    {
+      "id": "C5",
+      "type": "improvement",
+      "summary": "Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-41"
+    },
+    {
+      "id": "C6",
+      "type": "improvement",
+      "summary": "CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure",
+      "audience": "Support administrators",
+      "action_required": "Configure the CSAT delay timer in Notification Settings",
+      "jira": "KAN-42"
+    },
+    {
+      "id": "C7",
+      "type": "improvement",
+      "summary": "Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-43"
+    },
+    {
+      "id": "C8",
+      "type": "fix",
+      "summary": "Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-44"
+    },
+    {
+      "id": "C9",
+      "type": "fix",
+      "summary": "Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues",
+      "audience": "Support administrators",
+      "action_required": "None",
+      "jira": "KAN-45"
+    },
+    {
+      "id": "C10",
+      "type": "fix",
+      "summary": "Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-46"
+    }
+  ]
+}
