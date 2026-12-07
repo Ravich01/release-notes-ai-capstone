@@ -28,3 +28,4 @@
 ## Changes in Review (Jira status: Review)
 - Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (C2, KAN-38). Action: None.
 - SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (C4, KAN-40). Action: None.
+- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (C12, KAN-74). Action: None.

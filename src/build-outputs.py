@@ -188,6 +188,31 @@ def apply_state(m, state):
                     unmapped.append({"key": key, "summary": summary, "status": status, "problem": problem})
         info["unmapped"] = unmapped
 
+    # 3. Release-notes type read from the Jira description and comments.
+    #    Only "high" confidence changes the type. Others are printed for review.
+    key_to_change = {key: (sample, change_id)
+                     for sample, info in samples.items()
+                     for change_id, key in info["stories"].items()}
+    for key, found in state.get("types", {}).items():
+        if key not in key_to_change:
+            continue
+        sample, change_id = key_to_change[key]
+        new_type = found.get("type")
+        confidence = found.get("confidence")
+        if confidence != "high":
+            print(f"[{sample}] {change_id} ({key}) type '{new_type}' at {confidence} confidence: not applied")
+            continue
+        if new_type not in CHANGE_TYPES:
+            print(f"[{sample}] {change_id} ({key}) type '{new_type}' is not a valid type: not applied")
+            continue
+        path = changes_path(sample)
+        data = load_json(path)
+        for change in data["changes"]:
+            if change["id"] == change_id and change["type"] != new_type:
+                print(f"[{sample}] {change_id} ({key}) type {change['type']} -> {new_type}")
+                change["type"] = new_type
+                dump_json(path, data)
+
     m["statuses"] = statuses
     m["missing"] = state.get("missing", m.get("missing", []))
     m["lastChecked"] = state.get("checked", m.get("lastChecked"))
@@ -236,6 +261,23 @@ def pipeline(name, data, changes):
     return fixed, review, after
 
 
+def tag_lines(text, pairs):
+    """Add a hidden Jira tag to each item line that starts with a change's summary.
+
+    pairs is a list of (change, key). The render step turns each tag into a link.
+    The tag is an HTML comment, so it does not show in rendered markdown.
+    """
+    prefixes = [(rp.fix(f"- {c['summary']} ({c['audience']})."), key) for c, key in pairs]
+    out = []
+    for line in text.split("\n"):
+        for prefix, key in prefixes:
+            if line.startswith(prefix):
+                line = f"{line} <!--jira:{key}-->"
+                break
+        out.append(line)
+    return "\n".join(out)
+
+
 def bullets(items):
     return "\n".join(items) if items else "None."
 
@@ -258,6 +300,7 @@ def build_sample(sample, info, statuses):
     stories = info["stories"]
     status_of = {c["id"]: statuses.get(stories[c["id"]]) for c in data["changes"] if c["id"] in stories}
     mapped = [c for c in data["changes"] if c["id"] in stories]
+    mapped_pairs = [(c, stories[c["id"]]) for c in mapped]
     completed = [c for c in mapped if status_of[c["id"]] == "Completed"]
     to_do = [c for c in mapped if status_of[c["id"]] == "To Do"]
     in_progress = [c for c in mapped if status_of[c["id"]] == "In Progress"]
@@ -268,10 +311,13 @@ def build_sample(sample, info, statuses):
 
     # Complete: completed changes only.
     complete_text, _, _ = pipeline(sample, data, completed)
+    # Complete links only Fixed and Known issue items. Other items stay unlinked.
+    complete_text = tag_lines(complete_text, [p for p in mapped_pairs if p[0]["type"] in ("fix", "known_issue")])
     (OUT / f"{sample}-complete.md").write_text(complete_text, encoding="utf-8")
 
     # Draft: every change in the input, then the To Do section.
     draft_text, review_text, _ = pipeline(sample, data, data["changes"])
+    draft_text = tag_lines(draft_text, mapped_pairs)
     # Grouped by change type, the same way as the in-progress section.
     draft_lines = []
     for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:

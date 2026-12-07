@@ -26,4 +26,4 @@
 **Status:** Not approved: checklist below 100/100.
 
 ## Changes in Review (Jira status: Review)
-None.
+- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (C10, KAN-81). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.

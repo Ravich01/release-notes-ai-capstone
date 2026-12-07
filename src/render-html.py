@@ -7,12 +7,16 @@ Usage:
 """
 import argparse
 import html
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER_TEXT = "Northwind App"
 # Section headings as shown in the HTML. The markdown keeps its own wording.
 HTML_HEADINGS = {"Fixed": "Fixed Issues"}
+# Jira site for ticket links. Each KAN-n key in the text links to JIRA_BROWSE/KAN-n.
+JIRA_BROWSE = "https://ravi-chandran-iyer.atlassian.net/jira/browse"
+TICKET_KEY = re.compile(r"\b(KAN-\d+)\b")
 
 STYLE = """
   :root { --brand: #1d4ed8; --brand-dark: #1e3a8a; --ink: #0f172a; --muted: #64748b;
@@ -45,6 +49,27 @@ STYLE = """
 """
 
 
+JIRA_TAG = re.compile(r"\s*<!--jira:(KAN-\d+)-->")
+
+
+def ticket_link(key):
+    return f'<a href="{JIRA_BROWSE}/{key}" target="_blank" rel="noopener">{key}</a>'
+
+
+def linkify(text):
+    """Escape text, then turn each KAN-n ticket key into a link to Jira.
+
+    A hidden <!--jira:KAN-n--> tag from the build adds a link at the end of the item
+    when the item text does not already show that key.
+    """
+    tag = JIRA_TAG.search(text)
+    text = JIRA_TAG.sub("", text)
+    body = TICKET_KEY.sub(lambda m: ticket_link(m.group(1)), html.escape(text))
+    if tag and not TICKET_KEY.search(text):
+        body += f" ({ticket_link(tag.group(1))})"
+    return body
+
+
 def md_to_body(md):
     """Convert the limited Markdown the pipeline writes: #, ##, - bullets, and paragraphs."""
     out, in_list = [], False
@@ -53,7 +78,7 @@ def md_to_body(md):
             if not in_list:
                 out.append("<ul>")
                 in_list = True
-            out.append(f"  <li>{html.escape(line[2:])}</li>")
+            out.append(f"  <li>{linkify(line[2:])}</li>")
             continue
         if in_list:
             out.append("</ul>")
@@ -64,7 +89,7 @@ def md_to_body(md):
         elif line.startswith("# "):
             out.append(f"<h1>{html.escape(line[2:])}</h1>")
         elif line.strip():
-            out.append(f"<p>{html.escape(line)}</p>")
+            out.append(f"<p>{linkify(line)}</p>")
     if in_list:
         out.append("</ul>")
     return "\n".join(out)

@@ -26,4 +26,4 @@
 **Status:** Not approved: checklist below 100/100.
 
 ## Changes in Review (Jira status: Review)
-None.
+- Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (C15, KAN-33). Action: None.

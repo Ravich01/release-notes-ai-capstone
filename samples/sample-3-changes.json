@@ -117,8 +117,8 @@
     },
     {
       "id": "C15",
-      "type": "fix",
-      "summary": "Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items",
+      "type": "known_issue",
+      "summary": "Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items",
       "audience": "Finance administrators",
       "action_required": "None",
       "jira": "KAN-33"

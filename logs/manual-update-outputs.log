@@ -52,3 +52,142 @@ inprogress: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-07T15:25:32Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T15:31:57Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T15:33:28Z update-outputs (manual) ===
+completed: 1 new
+  sample-3 C3 KAN-21 - ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T16:16:44Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T16:18:59Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T16:32:52Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C2 KAN-48 - Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T16:36:54Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T16:39:49Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T16:44:44Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:07:54Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 28 new
+  sample-1 C9 KAN-86 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click
+  sample-1 C10 KAN-87 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy
+  sample-1 C12 KAN-89 - Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range
+  sample-1 C13 KAN-90 - Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles
+  sample-1 C14 KAN-91 - Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed
+  sample-1 C15 KAN-92 - Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking
+  sample-1 C16 KAN-93 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs
+  sample-1 C17 KAN-94 - Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes
+  sample-1 C18 KAN-95 - Fixed custom email notification templates reverting to default branding after system maintenance updates
+  sample-2 C10 KAN-81 - Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment
+  sample-3 C15 KAN-33 - Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items
+  sample-4 C12 KAN-74 - Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages
+  sample-5 C11 KAN-58 - Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours
+  sample-5 C12 KAN-59 - Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies
+  sample-5 C13 KAN-60 - Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch
+  sample-5 C14 KAN-61 - Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds
+  sample-5 C15 KAN-62 - Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags
+  sample-5 C16 KAN-63 - Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration
+  sample-5 C17 KAN-64 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs
+  sample-5 C18 KAN-65 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates
+  sample-5 C19 KAN-66 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule
+  sample-5 C20 KAN-67 - Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD
+  sample-5 C21 KAN-68 - Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map
+  sample-5 C22 KAN-69 - Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows
+  sample-5 C23 KAN-70 - Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches
+  sample-5 C24 KAN-71 - Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations
+  sample-5 C26 KAN-75 - Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers
+draft: 0 new
+
+=== 2026-12-07T17:24:02Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C3 KAN-49 - Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:24:18Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:43:29Z update-outputs (manual) ===
+completed: 6 new
+  sample-5 C20 KAN-67 - Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD
+  sample-5 C21 KAN-68 - Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map
+  sample-5 C22 KAN-69 - Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows
+  sample-5 C23 KAN-70 - Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches
+  sample-5 C24 KAN-71 - Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations
+  sample-5 C26 KAN-75 - Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:43:48Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:43:59Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:44:03Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-07T17:51:16Z update-outputs (manual) ===
+completed: 0 new
+inprogress: 0 new
+review: 0 new
+draft: 0 new
+

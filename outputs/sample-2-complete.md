@@ -10,4 +10,4 @@
 - Sign in now remembers device for 30 days (All users). Action: None.
 
 ## Fixed
-- Fixed incorrect time zone on weekly reports (Analysts). Action: None.
+- Fixed incorrect time zone on weekly reports (Analysts). Action: None. <!--jira:KAN-17-->

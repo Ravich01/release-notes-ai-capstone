@@ -24,7 +24,7 @@ cd "$(dirname "$0")/.."
 status=0
 claude -p "Run the Jira sync procedure now. Create missing tickets: yes. Write build-tmp/jira-state.json and stop. Do not write any other file." \
   --agent release-notes-updater \
-  --allowedTools "Read,Write,Glob,Grep,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,Bash(date:*),Bash(mkdir:*)" \
+  --allowedTools "Read,Write,Glob,Grep,Skill,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,mcp__atlassian__listJiraIssueComments,Bash(date:*),Bash(mkdir:*)" \
   || status=$?
 
 python src/build-outputs.py --log logs/manual-update-outputs.log || exit 1

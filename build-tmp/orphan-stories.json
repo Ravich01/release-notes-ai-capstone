@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-07T16:09:27Z",
+  "jql": "project = KAN AND issuetype = Story AND parent is EMPTY ORDER BY created DESC",
+  "stories": [],
+  "mapped_without_epic": [],
+  "notes": [
+    "No Story in project KAN has an empty parent. The query returned zero issues.",
+    "Sanity check: 'project = KAN AND issuetype = Story AND parent is not EMPTY' returned 81 Stories.",
+    "KAN-57, KAN-73, KAN-74 and KAN-75 are mapped to changes but have issuetype Task, so the Story filter excludes them. They have epics (KAN-36 and KAN-34)."
+  ]
+}
