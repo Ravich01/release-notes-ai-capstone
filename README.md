@@ -54,8 +54,8 @@ bash src/update-html.sh
    2. Handles each ticket under an epic that is not yet mapped. If the ticket's summary matches an unmapped change, the ticket maps to that change. Otherwise the change JSON in the ticket's description becomes a new change with the next free ID (for example C26) and the Jira key. A ticket with no usable JSON, or whose summary duplicates an existing change, stays under `unmapped` with the reason.
    3. Updates `samples/jira-map.json`: statuses, `missing`, `unmapped`, and `lastChecked`.
    4. Rewrites the changes files, adding the `jira` key for any new ticket.
-   5. Rebuilds `outputs/sample-N-complete.md`, `-draft.md`, `-review.md`, and `-inprogress.md` for every sample.
-   6. Rebuilds the four consolidated markdown files: `consolidcomplete.md`, `consolidreview.md`, `consoliddraft.md`, and `consoliprogress.md`.
+   5. Rebuilds `outputs/sample-N-complete.md`, `-draft.md`, `-review.md`, and `-smefeedback.md` for every sample.
+   6. Rebuilds the four consolidated markdown files: `consolidcomplete.md`, `consolidreview.md`, `consoliddraft.md`, and `consolismefeedback.md`.
 3. `src/render-html.py` runs and writes the four consolidated HTML pages. It does not open them.
 4. If the agent failed, it prints a warning. Steps 2 and 3 still run, using the statuses already stored in `jira-map.json`, and the script exits with the agent's exit status.
 
@@ -64,7 +64,7 @@ bash src/update-html.sh
 `bash src/update-html.sh` uses no agent and makes no Jira calls. It does not rebuild any markdown. When it runs:
 
 1. The script changes to the repo root.
-2. `src/render-html.py` runs and reads the four consolidated markdown files: `outputs/consolidcomplete.md`, `consolidreview.md`, `consoliddraft.md`, and `consoliprogress.md`.
+2. `src/render-html.py` runs and reads the four consolidated markdown files: `outputs/consolidcomplete.md`, `consolidreview.md`, `consoliddraft.md`, and `consolismefeedback.md`.
 3. The renderer splits each file into one section per product, converts the markdown to HTML, and writes `outputs/html/<name>.html`.
 4. The renderer deletes any leftover `outputs/html/sample-*-complete.html` files.
 5. The script looks for Google Chrome. If Chrome is not found, it prints a warning, keeps the pages it wrote, and exits.

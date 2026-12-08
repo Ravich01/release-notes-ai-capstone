@@ -160,9 +160,9 @@ function setAll(open) {{
 """
 
 
-CONSOLIDATED_MD = ["consolidcomplete", "consolidreview", "consoliddraft", "consoliprogress"]
+CONSOLIDATED_MD = ["consolidcomplete", "consolidreview", "consoliddraft", "consolismefeedback"]
 # Status shown in bold under the header. Complete pages have no label.
-STATUS_LABELS = {"consolidreview": "In Review", "consoliddraft": "In Draft", "consoliprogress": "In Progress"}
+STATUS_LABELS = {"consolidreview": "In Review", "consoliddraft": "In Draft", "consolismefeedback": "SMEFeedback"}
 
 
 def main():
@@ -194,7 +194,7 @@ PAGE_CARDS = {
     "consolidcomplete": ("Complete", "Items finished and ready to publish.", "#2e7d32"),
     "consolidreview": ("In Review", "Items waiting for a writer's decision.", "#ef6c00"),
     "consoliddraft": ("In Draft", "Items in the draft, not started yet.", "#1565c0"),
-    "consoliprogress": ("In Progress", "Items being worked on now.", "#6a1b9a"),
+    "consolismefeedback": ("SMEFeedback", "Items waiting for SME feedback.", "#6a1b9a"),
 }
 
 

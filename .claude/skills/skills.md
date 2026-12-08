@@ -26,3 +26,23 @@ No ticket's due date may be later than **21 December 2026**. If a requested or c
 
 - Dates are calendar dates in 2026.
 - The ceiling in section 3 applies to every due date, including the defaults in section 2.
+
+## 4. Bold tags in the Jira summary
+
+If the `Summary:` line of a Jira ticket description contains `<b>` and `</b>` tags:
+
+- The text between the opening and closing tags must be bold.
+- Any text after the closing tag (the concluding text) must start a new paragraph.
+
+Example: `<b>Introduction of Cycle count variance workflows</b>` followed by concluding text. The heading text is bold, and the concluding text starts on a new line after a blank line.
+
+If a summary has no bold tags, this rule does not apply.
+
+## 5. Grammar and spelling errors need the writer's marker
+
+Every release-note item is checked against the four grammar and spelling rules in `.claude/skills/release-notes-style/SKILL.md` and the rows of `.claude/skills/release-notes-style/spelling.csv`. Each error is highlighted in the report.
+
+- After the writer corrects an item, the writer adds `grnspell=true` to the ticket's description or a comment.
+- A ticket with a highlighted error and no `grnspell=true` marker (the newest marker wins) must be in **Review**. If it is not, it moves back to Review.
+- Only the writer adds `grnspell=true`. Automated steps never write it.
+- An item with no errors needs no marker.

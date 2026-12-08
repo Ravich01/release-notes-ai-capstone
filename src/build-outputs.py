@@ -7,8 +7,8 @@ to samples/jira-map.json and the changes files, then deletes it. If it does
 not exist, the statuses already stored in jira-map.json are used.
 
 Outputs (all in outputs/):
-  sample-N-complete.md, sample-N-draft.md, sample-N-review.md, sample-N-inprogress.md
-  consolidcomplete.md, consolidreview.md, consoliddraft.md, consoliprogress.md
+  sample-N-complete.md, sample-N-draft.md, sample-N-review.md, sample-N-smefeedback.md
+  consolidcomplete.md, consolidreview.md, consoliddraft.md, consolismefeedback.md
 """
 import argparse
 import importlib.util
@@ -32,7 +32,7 @@ CONSOLIDATED = {
     "consolidcomplete": "complete",
     "consolidreview": "review",
     "consoliddraft": "draft",
-    "consoliprogress": "inprogress",
+    "consolismefeedback": "smefeedback",
 }
 
 
@@ -219,7 +219,7 @@ def apply_state(m, state):
 
 
 # Statuses that the manual log reports, in the order it lists them.
-LOG_CATEGORIES = [("Completed", "completed"), ("In Progress", "inprogress"),
+LOG_CATEGORIES = [("Completed", "completed"), ("SMEFeedback", "smefeedback"),
                   ("Review", "review"), ("To Do", "draft")]
 
 
@@ -303,7 +303,7 @@ def build_sample(sample, info, statuses):
     mapped_pairs = [(c, stories[c["id"]]) for c in mapped]
     completed = [c for c in mapped if status_of[c["id"]] == "Completed"]
     to_do = [c for c in mapped if status_of[c["id"]] == "To Do"]
-    in_progress = [c for c in mapped if status_of[c["id"]] == "In Progress"]
+    in_progress = [c for c in mapped if status_of[c["id"]] == "SMEFeedback"]
     in_review = [c for c in mapped if status_of[c["id"]] == "Review"]
 
     def action(c):
@@ -318,9 +318,7 @@ def build_sample(sample, info, statuses):
     # Draft: every change in the input, then the To Do section.
     draft_text, review_text, _ = pipeline(sample, data, data["changes"])
     draft_text = tag_lines(draft_text, mapped_pairs)
-    draft_score, draft_fails = rp.quality(draft_text, any(c["type"] == "breaking" for c in data["changes"]))
-    draft_text = draft_text.rstrip() + "\n\n" + rp.score_section(draft_score, draft_fails, "draft, with grammar")
-    # Grouped by change type, the same way as the in-progress section.
+    # Grouped by change type, the same way as the SMEFeedback section.
     draft_lines = []
     for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
         items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}, To Do). Action: {action(c)}"
@@ -331,7 +329,7 @@ def build_sample(sample, info, statuses):
     draft_text = draft_text.rstrip() + f"\n\n## Changes in Draft (Jira status: To Do)\n{draft_body}\n"
     (OUT / f"{sample}-draft.md").write_text(draft_text, encoding="utf-8")
 
-    # In progress.
+    # SMEFeedback.
     # Grouped by change type, with the same headings as the other files.
     progress_lines = []
     for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
@@ -340,17 +338,12 @@ def build_sample(sample, info, statuses):
         if items:
             progress_lines += [f"## {heading}", *items, ""]
     progress_body = "\n".join(progress_lines).rstrip() if progress_lines else "None."
-    # In-progress items carry internal ticket references, so the score covers the grammar rules only.
-    grammar, progress_fails = rp.grammar_checks(progress_body)
-    progress_score = round(100 * sum(ok for _, ok in grammar) / len(grammar)) if grammar else 100
-    (OUT / f"{sample}-inprogress.md").write_text(
-        f"# {sample} In Progress\n\n{progress_body}\n\n"
-        + rp.score_section(progress_score, progress_fails, "in progress, grammar only"),
-        encoding="utf-8")
+    # No Quality Score or grammar checklist in the outputs.
+    (OUT / f"{sample}-smefeedback.md").write_text(f"# {sample} SMEFeedback\n\n{progress_body}\n", encoding="utf-8")
 
-    # Review: the checklist report, then the Review section.
+    # Review: the Review section only, without a Quality Score.
     review_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]
-    review_text = review_text.rstrip() + f"\n\n## Changes in Review (Jira status: Review)\n{bullets(review_items)}\n"
+    review_text = f"# {sample} In Review\n\n## Changes in Review (Jira status: Review)\n{bullets(review_items)}\n"
     (OUT / f"{sample}-review.md").write_text(review_text, encoding="utf-8")
 
     return {
@@ -403,7 +396,7 @@ def main():
               f"changes with no ticket: {s['unmapped_changes']}; unmapped tickets: {s['unmapped_tickets']}")
     if m.get("missing"):
         print(f"WARNING: keys in jira-map.json not returned by Jira: {', '.join(m['missing'])}")
-    print("Wrote outputs/sample-N-{complete,draft,review,inprogress}.md and outputs/consolid*.md")
+    print("Wrote outputs/sample-N-{complete,draft,review,smefeedback}.md and outputs/consolid*.md")
 
 
 if __name__ == "__main__":

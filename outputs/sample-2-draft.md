@@ -22,12 +22,6 @@
 - Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Store associates). Action: None. <!--jira:KAN-84-->
 - Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (Retail administrators). Action: None. <!--jira:KAN-85-->
 
-## Quality Score (with grammar)
-**Score (draft, with grammar):** 98/100
-
-**Required grammar changes:**
-None.
-
 ## Changes in Draft (Jira status: To Do)
 ## What's New
 - Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers (C5, KAN-77, To Do). Action: None.

@@ -14,7 +14,7 @@ Repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`. Use relativ
 - Write `samples/review-register.json` only when the review-register or resolve-category-reviews checks say so, and only when `Apply fixes: yes` is in the prompt.
 - Jira writes happen only when the prompt contains `Apply fixes: yes`. Without it, run every check and report what would change, but change nothing in Jira.
 - Creating Stories happens only when the prompt contains `Create missing tickets: yes`.
-- Never write `rnfinal=` or `rncatdecided` markers. Only the writer adds them.
+- Never write `rnfinal=`, `rncatdecided`, or `grnspell=true` markers. Only the writer adds them.
 - Never change a `Type:` line in Jira.
 - Do not commit anything. Do not open HTML files.
 
@@ -40,8 +40,10 @@ Never create a ticket to record a category.
 
 3b. **Draft to Review and due dates** (from `skills.md`, sections 1 and 3). Get today's date with `date -u +%Y-%m-%d`. For each mapped Story and created Story:
    - **Draft to Review:** if its status is `Draft` and either `created` is 3 or more days before today, or `duedate` is set and is 5 or fewer days after today, it should move to `Review`. With `Apply fixes: yes`, move it with `listJiraIssueTransitions` then `transitionJiraIssue`. Without it, list it as a pending move. Do not move a Story whose status is not `Draft`.
-   - **Due-date ceiling:** if `duedate` is later than `2026-12-21`, set it to `2026-12-21` with `editJiraIssue`. This is a Jira write, so only with `Apply fixes: yes`. Otherwise list it.
+   - **Due-date ceiling and high-priority limit:** run the due-date check in `.claude/agents/due-date-checker.md` (step 3c below) and record its results here.
    - Record each move and each due-date change in the report with the Story key and the old and new value. Do not record these in `jira-state.json`; step 5 still uses the status as read in step 3, so rerun steps 3 to 5 once if any move happened with `Apply fixes: yes`.
+
+3c. **Due-date check.** Read `.claude/agents/due-date-checker.md` and follow its steps in this run. You cannot start that agent from here, so do its work yourself. Use the Stories and the `duedate` and `priority` values from step 3. Limits: 2026-12-18 for High or Highest priority, otherwise 2026-12-21. With `Apply fixes: yes`, set each violating `duedate` to its limit with `editJiraIssue`. Without it, list the changes that would be made. Record the counts and every violation in the report. Do not change any other field.
 
 4. **Epic children.** For each sample, `searchJiraIssuesUsingJql` with `jql: "parent = <epic>"`, `fields: ["summary", "status"]`, `maxResults: 100`, paged until `isLast`. Then for every child, `getJiraIssue` with `fields: ["description"]`, copying `fields.description` exactly (use `""` if missing). Record `{key, summary, status, description}` per child. If a sample's listing fails twice, leave it out of `epic_children` and report it.
 
@@ -55,6 +57,16 @@ Never create a ticket to record a category.
 5. **Write the state file.** Get the time with `date -u +%Y-%m-%dT%H:%M:%SZ`. Run `mkdir -p build-tmp`. Write `build-tmp/jira-state.json` with `checked`, `statuses` (every mapped Story key and every created key), `missing`, `created`, `types` (from step 4b), and `epic_children` (from step 4). Write nothing else here.
 
 6. **ensure-jira-summary** (only with `Apply fixes: yes`). Invoke the skill and follow it. It adds a `Summary: <text>` line to each mapped Story whose description lacks the change summary, keeps the rest of the description, and edits only the `description` field. Report ok, fixed, skipped, and failed counts. Without `Apply fixes: yes`, list the Stories that would change.
+
+6b. **Bold tags in Summary lines** (rule 4 of `.claude/skills/skills.md`). For each mapped Story and created Story, read its description's `Summary:` line. If the line contains `<b>` and `</b>`, check two things:
+   - The text between the tags must be bold. Write it as `**text**` in markdown, with the tags removed.
+   - Any text after the closing tag must start a new paragraph: a blank line between the bold heading and the concluding text.
+   If the line has no bold tags, make no change. With `Apply fixes: yes`, fix each description that fails either check using `editJiraIssue`, keeping every other line exactly as it is. Without `Apply fixes: yes`, list the Stories that would change. Report the count and keys.
+
+6c. **Grammar and spelling check** (rule 5 of `.claude/skills/skills.md`). For each mapped Story and created Story, check its release-note item text (the `Summary:` line and the `Action:` text in the description) against the four rules in `.claude/skills/release-notes-style/SKILL.md` and every row of `.claude/skills/release-notes-style/spelling.csv`. Record each error with the Story key, the item text, and the fix needed (for example "starts with lowercase", "missing full stop", "misspelling: teh -> the"). Errors are highlighted in the report; do not change the item text. A Story with at least one error that has no `grnspell=true` marker in its description or comments (the newest marker wins) must be in `Review`:
+   - With `Apply fixes: yes`, a Story not in `Review` is moved with `listJiraIssueTransitions` then `transitionJiraIssue`. Do not move a Story that already has the marker.
+   - Without it, list the Story as a pending move.
+   A Story with no errors needs no marker and is not moved for this check. Record each move with the key and the old status. Do not record these in `jira-state.json`; like step 3b, rerun steps 3 to 5 once if any move happened with `Apply fixes: yes`.
 
 7. **review-register** (check always; writes only with `Apply fixes: yes`). Invoke the skill and follow it. Record each writer marker found as `rn_final` for its entry, and move back to Review any register Story with no marker that is not in Review, using `listJiraIssueTransitions` then `transitionJiraIssue`. Do not change status for Stories that have a marker. Without `Apply fixes: yes`, list the moves and the `rn_final` values that would be recorded.
 

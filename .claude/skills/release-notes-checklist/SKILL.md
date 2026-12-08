@@ -7,7 +7,7 @@ description: Reviewer checklist for release notes. Use when scoring or reviewing
 
 Each check is pass or fail. The Quality Score is the percentage of checks that pass.
 
-**Exception:** for any ticket in Draft, Review, or In Progress, do not output a Quality Score or checklist. Use `release-notes-style/examples/good.md` and `bad.md` instead.
+**Exception:** for any ticket in Draft, Review, or SMEFeedback, do not output a Quality Score or checklist. Use `release-notes-style/examples/good.md` and `bad.md` instead.
 
 1. Version present in the title
 2. Date present in the title

@@ -29,7 +29,7 @@
     },
     {
       "id": "C4",
-      "type": "improvement",
+      "type": "feature",
       "summary": "Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs",
       "audience": "Warehouse operators",
       "action_required": "None",
@@ -133,7 +133,7 @@
     },
     {
       "id": "C17",
-      "type": "improvement",
+      "type": "feature",
       "summary": "Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs",
       "audience": "Inventory planners",
       "action_required": "None",

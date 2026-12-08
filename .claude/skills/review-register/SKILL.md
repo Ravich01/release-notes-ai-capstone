@@ -53,7 +53,7 @@ Do not add a Story that is already in the register. Do not add a Story that alre
 
 For every entry, read the Story from Jira: its status, its description, and its comments (`listJiraIssueComments`).
 
-1. **Writer marker present.** Set `rn_final` to the newest marker's category. Record `last_checked`. Do not change the Story's status. A Story that is Completed or In Progress with a marker stays where it is.
+1. **Writer marker present.** Set `rn_final` to the newest marker's category. Record `last_checked`. Do not change the Story's status. A Story that is Completed or SMEFeedback with a marker stays where it is.
 
 2. **No writer marker, and the status is not Review.** This applies even when the status is Completed. Move the Story back to Review. Find the transition with `listJiraIssueTransitions` for that Story, then call `transitionJiraIssue` with its `transitionId`. Check that the returned status is Review. Add a `history` entry with the old and new status. If no transition to Review exists from the current status, record an error on the entry and do not guess one.
 

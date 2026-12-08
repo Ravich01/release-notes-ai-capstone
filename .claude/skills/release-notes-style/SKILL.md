@@ -10,10 +10,11 @@ description: House style for user-facing release notes. Use when drafting or rew
 - Each bullet: what changed, who it affects in parentheses, and "Action: ..." (use "Action: None" when no action is needed).
 - Lead with the version and date in the title.
 - Never invent facts. If the input does not say it, leave it out.
+- Voice: write every New feature and Improvement item in active voice. The subject performs the action ("Users can export reports", not "Reports can be exported"). Do not use passive constructions such as "is configured", "can be set", or "is sent". Check each new feature and improvement item for passive voice before writing it.
 
 ## Grammar and spelling rules (kept)
 
-Every bullet in the draft and in-progress outputs is checked against these rules. They are part of the score with grammar in the draft and in-progress files.
+Every bullet in the draft and SMEFeedback outputs is checked against these rules. They are part of the score with grammar in the draft and SMEFeedback files.
 
 1. The item starts with a capital letter.
 2. The item ends with a full stop.
@@ -22,8 +23,8 @@ Every bullet in the draft and in-progress outputs is checked against these rules
 
 Add a misspelling by adding a row to `spelling.csv` (`misspelled,correct`). Do not remove a row without the user's approval.
 
-## Tickets in Draft, Review, or In Progress
+## Tickets in Draft, Review, or SMEFeedback
 
-When any ticket in the run is in Draft, Review, or In Progress, the drafting and rewriting must follow `examples/good.md` (the target) and `examples/bad.md` (what to avoid). Compare the draft against both before writing it. Do not produce a Quality Score or checklist report for these tickets.
+When any ticket in the run is in Draft, Review, or SMEFeedback, the drafting and rewriting must follow `examples/good.md` (the target) and `examples/bad.md` (what to avoid). Compare the draft against both before writing it. Do not produce a Quality Score or checklist report for these tickets.
 
 See `examples/good.md` and `examples/bad.md`.
