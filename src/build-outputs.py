@@ -318,6 +318,8 @@ def build_sample(sample, info, statuses):
     # Draft: every change in the input, then the To Do section.
     draft_text, review_text, _ = pipeline(sample, data, data["changes"])
     draft_text = tag_lines(draft_text, mapped_pairs)
+    draft_score, draft_fails = rp.quality(draft_text, any(c["type"] == "breaking" for c in data["changes"]))
+    draft_text = draft_text.rstrip() + "\n\n" + rp.score_section(draft_score, draft_fails, "draft, with grammar")
     # Grouped by change type, the same way as the in-progress section.
     draft_lines = []
     for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
@@ -338,8 +340,13 @@ def build_sample(sample, info, statuses):
         if items:
             progress_lines += [f"## {heading}", *items, ""]
     progress_body = "\n".join(progress_lines).rstrip() if progress_lines else "None."
+    # In-progress items carry internal ticket references, so the score covers the grammar rules only.
+    grammar, progress_fails = rp.grammar_checks(progress_body)
+    progress_score = round(100 * sum(ok for _, ok in grammar) / len(grammar)) if grammar else 100
     (OUT / f"{sample}-inprogress.md").write_text(
-        f"# {sample} In Progress\n\n{progress_body}\n", encoding="utf-8")
+        f"# {sample} In Progress\n\n{progress_body}\n\n"
+        + rp.score_section(progress_score, progress_fails, "in progress, grammar only"),
+        encoding="utf-8")
 
     # Review: the checklist report, then the Review section.
     review_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]

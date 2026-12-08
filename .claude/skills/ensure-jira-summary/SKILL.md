@@ -49,6 +49,9 @@ Do not use the Jira title for the summary, unless the description has no `Summar
 - Do not touch Stories outside the mapping, even if they look related.
 - Re-running is safe. A Story that already has the summary is skipped.
 - If a `Summary:` line in Jira differs from the changes file, the changes file is updated to the Jira text. The Jira description is never overwritten to match the changes file.
+- Every `summary` in every `samples/*-changes.json` file (sample-1 through sample-5, and any sample added later) must equal the `Summary:` line in the Jira description of its mapped Story, exactly. Update the sample JSON to match Jira. Never change the Jira description to match the sample JSON.
+- Each sample summary comes from the description of its associated Jira Story, never from the Jira heading. If the description has no `Summary:` line, first add one from the heading (step 4), then take the sample summary from that new line. A heading edited on its own (for example, shortened to 7 words) does not change any sample summary.
+- Check this on every run. Compare the text exactly, not ignoring case or whitespace, so that a changed word is caught.
 
 ## Output after a run
 

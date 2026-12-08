@@ -11,4 +11,19 @@ description: House style for user-facing release notes. Use when drafting or rew
 - Lead with the version and date in the title.
 - Never invent facts. If the input does not say it, leave it out.
 
+## Grammar and spelling rules (kept)
+
+Every bullet in the draft and in-progress outputs is checked against these rules. They are part of the score with grammar in the draft and in-progress files.
+
+1. The item starts with a capital letter.
+2. The item ends with a full stop.
+3. The item has text after "Action:".
+4. No word in `spelling.csv` appears in the item. Each misspelling is listed with its correction.
+
+Add a misspelling by adding a row to `spelling.csv` (`misspelled,correct`). Do not remove a row without the user's approval.
+
+## Tickets in Draft, Review, or In Progress
+
+When any ticket in the run is in Draft, Review, or In Progress, the drafting and rewriting must follow `examples/good.md` (the target) and `examples/bad.md` (what to avoid). Compare the draft against both before writing it. Do not produce a Quality Score or checklist report for these tickets.
+
 See `examples/good.md` and `examples/bad.md`.

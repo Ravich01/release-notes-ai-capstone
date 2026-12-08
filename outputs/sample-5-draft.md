@@ -34,5 +34,11 @@
 ## Known Issues
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->
 
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 99/100
+
+**Required grammar changes:**
+None.
+
 ## Changes in Draft (Jira status: To Do)
 None.

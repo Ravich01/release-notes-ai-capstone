@@ -26,6 +26,12 @@
 ## Known Issues
 - Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update. <!--jira:KAN-13-->
 
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 99/100
+
+**Required grammar changes:**
+None.
+
 ## Changes in Draft (Jira status: To Do)
 ## What's New
 - Added dark mode option in Settings (NW-1042) (C1, KAN-7, To Do). Action: None.

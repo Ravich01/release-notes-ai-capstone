@@ -23,6 +23,12 @@
 ## Known Issues
 - Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None. <!--jira:KAN-33-->
 
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 99/100
+
+**Required grammar changes:**
+None.
+
 ## Changes in Draft (Jira status: To Do)
 ## What's New
 - Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals (C1, KAN-19, To Do). Action: None.

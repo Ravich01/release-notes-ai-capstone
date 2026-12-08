@@ -36,7 +36,11 @@ Audience: Finance administrators
 Action required: None
 ```
 
-Take the value after `Type:` as the category and map it to the build type: `feature` (New feature), `improvement`, `fix` (Fixed issue), `known_issue` (Known issue), or `breaking` (Dropped feature). Use the `Type:` line as the answer when it is present and valid. Use the text rules below only when there is no `Type:` line, or when the value is not one of these.
+Take the value after `Type:` as the category and map it to the build type. Write the category name in the Type line, not the build value: `Type: New feature`, `Type: Improvement`, `Type: Fixed issue`, `Type: Known issue`, or `Type: Dropped feature`. The build values are `feature`, `improvement`, `fix`, `known_issue` and `breaking`. Read an old `Type: feature` line as New feature, and do not write new lines in the old form. Use the `Type:` line as the answer when it is present and valid. Use the text rules below only when there is no `Type:` line, or when the value is not one of these.
+
+Keep one category in the description. The `Type:` line is the only place a category is written. Do not repeat a build value such as `Type: feature` or `type: improvement` in any other line, for example in a "Sample: ..." line. If a description has such a leftover, report it, and do not treat it as a second Type line. If it disagrees with the `Type:` line, list it as a conflict.
+
+**A writer marker overrides the `Type:` line.** If the description or any comment has `rnfinal=<category>` or `"rncatdecided": "<category>"`, that category is used even when the `Type:` line says something else. Report the `Type:` line as a conflict, and do not change it. The newest marker wins.
 
 If a comment says the category is different from the `Type:` line, report both. Record the category the comment gives, with its quote, and list the `Type:` value as a conflict. Do not silently keep the `Type:` value.
 

@@ -76,6 +76,60 @@ def check(text, has_breaking):
     return score, checks
 
 
+SPELLING = ROOT / ".claude/skills/release-notes-style/spelling.csv"
+
+
+def load_spelling():
+    with SPELLING.open() as f:
+        return [(r["misspelled"].strip(), r["correct"].strip()) for r in csv.DictReader(f)]
+
+
+def grammar_checks(text):
+    """Grammar and spelling rules for each bullet item. Returns (results, required changes).
+
+    Grammar: the item starts with a capital letter, ends with a full stop, and has
+    text after "Action:". Spelling: no word in spelling.csv appears in the item.
+    HTML comments (hidden Jira tags) are ignored.
+    """
+    misspellings = load_spelling()
+    results, fails = [], []
+    for line in re.sub(r"<!--.*?-->", "", text).splitlines():
+        if not line.startswith("- "):
+            continue
+        body = line[2:].strip()
+        rules = [
+            ("starts_capital", body[:1].isupper(), "Capitalise the first letter"),
+            ("ends_full_stop", body.endswith("."), "End the item with a full stop"),
+            ("action_text", bool(re.search(r"Action: \S", body)), "Add text after 'Action:'"),
+        ]
+        for name, ok, required in rules:
+            results.append((name, ok))
+            if not ok:
+                fails.append(f"{required}: {body[:90]}")
+        bad = [(m.group(0), right) for wrong, right in misspellings
+               if (m := re.search(rf"\b{re.escape(wrong)}\b", body, re.I))]
+        results.append(("spelling", not bad))
+        for found, right in bad:
+            fails.append(f"Correct spelling '{found}' to '{right}': {body[:90]}")
+    return results, fails
+
+
+def quality(text, has_breaking):
+    """Score with grammar: the base checklist plus the grammar rules, as a percentage."""
+    clean = re.sub(r"<!--.*?-->", "", text)
+    _, base = check(clean, has_breaking)
+    grammar, fails = grammar_checks(clean)
+    results = [ok for _, ok in base] + [ok for _, ok in grammar]
+    return round(100 * sum(results) / len(results)), fails
+
+
+def score_section(score, fails, scope):
+    lines = ["## Quality Score (with grammar)", f"**Score ({scope}):** {score}/100", "",
+             "**Required grammar changes:**"]
+    lines += [f"- {f}" for f in fails] or ["None."]
+    return "\n".join(lines) + "\n"
+
+
 def fix(text):
     """Fixer: replace banned terms, strip ticket IDs and internal URLs. Adds no facts."""
     for old, new in load_terms():

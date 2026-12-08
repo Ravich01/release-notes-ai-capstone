@@ -18,5 +18,11 @@
 - Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None. <!--jira:KAN-45-->
 - Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None. <!--jira:KAN-46-->
 
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 98/100
+
+**Required grammar changes:**
+None.
+
 ## Changes in Draft (Jira status: To Do)
 None.

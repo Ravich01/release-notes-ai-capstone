@@ -1,0 +1,417 @@
+[
+ [
+  "KAN-7",
+  "Sample 1 C1: Added dark mode option in Settings (NW-1042)",
+  "Added dark mode option in Settings"
+ ],
+ [
+  "KAN-8",
+  "Sample 1 C2: Added dark mode option in admin system settings (NW-1042)",
+  "Added dark mode option in admin"
+ ],
+ [
+  "KAN-9",
+  "Sample 1 C3: Faster login on slow networks",
+  "Faster login on slow networks"
+ ],
+ [
+  "KAN-10",
+  "Sample 1 C4: Dashboard loads 40% faster for large teams",
+  "Dashboard loads 40% faster for large"
+ ],
+ [
+  "KAN-11",
+  "Sample 1 C5: Fixed crash when exporting empty reports (NW-988)",
+  "Fixed crash when exporting empty reports"
+ ],
+ [
+  "KAN-12",
+  "Sample 1 C6: Fixed control panel not saving preferences",
+  "Fixed control panel not saving preferences"
+ ],
+ [
+  "KAN-13",
+  "Sample 1 C7: Notifications may arrive up to 5 minutes late on Android",
+  "Notifications may arrive up to 5"
+ ],
+ [
+  "KAN-86",
+  "Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click",
+  "Added role-based access control (RBAC) policy"
+ ],
+ [
+  "KAN-87",
+  "Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes",
+  "Automated employee onboarding and offboarding workflows"
+ ],
+ [
+  "KAN-88",
+  "Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy",
+  "Visitor management and desk-booking portal lets"
+ ],
+ [
+  "KAN-89",
+  "Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range",
+  "Centralized audit log viewer supports filtering"
+ ],
+ [
+  "KAN-90",
+  "Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles",
+  "Bulk user import wizard validates email"
+ ],
+ [
+  "KAN-91",
+  "Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed",
+  "Automated license utilization alerts notify department"
+ ],
+ [
+  "KAN-92",
+  "Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking",
+  "Facility maintenance ticketing routes IT hardware,"
+ ],
+ [
+  "KAN-93",
+  "Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs",
+  "Fixed issue where SAML 2.0 single"
+ ],
+ [
+  "KAN-94",
+  "Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes",
+  "Resolved CSV export formatting errors that"
+ ],
+ [
+  "KAN-95",
+  "Fixed custom email notification templates reverting to default branding after system maintenance updates",
+  "Fixed custom email notification templates reverting"
+ ],
+ [
+  "KAN-15",
+  "Sample 2 C1: Removed legacy v1 export API; use the v2 export endpoint instead",
+  "Removed legacy v1 export API; use"
+ ],
+ [
+  "KAN-16",
+  "Sample 2 C2: Added scheduled exports (NW-1101)",
+  "Added scheduled exports (NW-1101)"
+ ],
+ [
+  "KAN-17",
+  "Sample 2 C3: Fixed incorrect time zone on weekly reports",
+  "Fixed incorrect time zone on weekly"
+ ],
+ [
+  "KAN-18",
+  "Sample 2 C4: Sign in now remembers device for 30 days",
+  "Sign in now remembers device for"
+ ],
+ [
+  "KAN-77",
+  "Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers",
+  "Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local"
+ ],
+ [
+  "KAN-76",
+  "Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store",
+  "Added mobile point-of-sale (mPOS) contactless tap-to-pay"
+ ],
+ [
+  "KAN-78",
+  "Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels",
+  "Dynamic markdown optimizer recommends automated clearance"
+ ],
+ [
+  "KAN-79",
+  "Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers",
+  "Loyalty rewards engine now applies tiered"
+ ],
+ [
+  "KAN-80",
+  "Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags",
+  "Planogram compliance scanner compares shelf photos"
+ ],
+ [
+  "KAN-81",
+  "Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment",
+  "Endless-aisle kiosk mode allows out-of-stock sizes"
+ ],
+ [
+  "KAN-82",
+  "End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift",
+  "End-of-day register reconciliation report groups cash"
+ ],
+ [
+  "KAN-83",
+  "Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout",
+  "Fixed issue where promotional buy-one-get-one (BOGO)"
+ ],
+ [
+  "KAN-84",
+  "Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags",
+  "Resolved barcode scanner timeouts when reading"
+ ],
+ [
+  "KAN-85",
+  "Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages",
+  "Fixed offline POS queue sync conflicts"
+ ],
+ [
+  "KAN-19",
+  "Sample 3 C1: Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals",
+  "Automated three-way invoice matching reconciles purchase"
+ ],
+ [
+  "KAN-20",
+  "Sample 3 C2: Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements",
+  "Added multi-currency bank feed synchronization with"
+ ],
+ [
+  "KAN-21",
+  "Sample 3 C3: ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts",
+  "ASC 606 and IFRS 15 revenue"
+ ],
+ [
+  "KAN-22",
+  "Sample 3 C4: Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations",
+  "Corporate credit card expense auto-categorization maps"
+ ],
+ [
+  "KAN-23",
+  "Sample 3 C5: Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments",
+  "Real-time cash flow forecasting dashboard models"
+ ],
+ [
+  "KAN-24",
+  "Sample 3 C6: Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts",
+  "Month-end close checklist tracks sub-ledger lock"
+ ],
+ [
+  "KAN-25",
+  "Sample 3 C7: Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions",
+  "Tax calculation engine updated to support"
+ ],
+ [
+  "KAN-26",
+  "Sample 3 C8: Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores",
+  "Accounts receivable dunning workflows allow customizable"
+ ],
+ [
+  "KAN-27",
+  "Sample 3 C9: General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting",
+  "General ledger journal entry bulk uploader"
+ ],
+ [
+  "KAN-28",
+  "Sample 3 C10: Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings",
+  "Fixed asset depreciation calculator supports mid-quarter"
+ ],
+ [
+  "KAN-29",
+  "Sample 3 C11: Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports",
+  "Fixed issue where partial customer credit"
+ ],
+ [
+  "KAN-30",
+  "Sample 3 C12: Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end",
+  "Resolved unrealized foreign exchange gain/loss miscalculations"
+ ],
+ [
+  "KAN-31",
+  "Sample 3 C13: Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses",
+  "Fixed duplicate ACH payment batch submissions"
+ ],
+ [
+  "KAN-32",
+  "Sample 3 C14: Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars",
+  "Resolved intercompany elimination entries failing to"
+ ],
+ [
+  "KAN-33",
+  "Sample 3 C15: Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items",
+  "Audit trail export may truncate user"
+ ],
+ [
+  "KAN-37",
+  "AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue",
+  "AI-assisted ticket routing automatically classifies incoming"
+ ],
+ [
+  "KAN-38",
+  "Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline",
+  "Added multi-channel conversation merging so agents"
+ ],
+ [
+  "KAN-39",
+  "New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket",
+  "New self-service Knowledge Base widget allows"
+ ],
+ [
+  "KAN-40",
+  "SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply",
+  "SLA countdown timer now pauses automatically"
+ ],
+ [
+  "KAN-41",
+  "Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours",
+  "Canned response templates support dynamic customer"
+ ],
+ [
+  "KAN-42",
+  "CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure",
+  "CSAT survey triggers can be configured"
+ ],
+ [
+  "KAN-43",
+  "Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously",
+  "Agent collision detection displays live banner"
+ ],
+ [
+  "KAN-44",
+  "Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients",
+  "Fixed issue where inline screenshots pasted"
+ ],
+ [
+  "KAN-45",
+  "Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues",
+  "Resolved duplicate webhook notifications triggered when"
+ ],
+ [
+  "KAN-46",
+  "Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records",
+  "Fixed filter pagination on Escalated Tickets"
+ ],
+ [
+  "KAN-73",
+  "Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation",
+  "Added real-time sentiment analysis indicators on"
+ ],
+ [
+  "KAN-74",
+  "Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages",
+  "Added automatic language detection and inline"
+ ],
+ [
+  "KAN-47",
+  "Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan",
+  "Real-time carrier exception alerts notify logistics"
+ ],
+ [
+  "KAN-48",
+  "Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers",
+  "Added vendor SLA scorecard view to"
+ ],
+ [
+  "KAN-49",
+  "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim",
+  "Automated RMA and reverse-logistics label generation"
+ ],
+ [
+  "KAN-50",
+  "Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs",
+  "Purchase order discrepancy resolver highlights quantity"
+ ],
+ [
+  "KAN-51",
+  "Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes",
+  "Safety stock threshold alerts now factor"
+ ],
+ [
+  "KAN-52",
+  "Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates",
+  "Bulk CSV import for freight rate"
+ ],
+ [
+  "KAN-53",
+  "Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints",
+  "Cold-chain telemetry logs display temperature excursion"
+ ],
+ [
+  "KAN-54",
+  "Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal",
+  "Fixed issue where split shipments across"
+ ],
+ [
+  "KAN-55",
+  "Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes",
+  "Resolved EDI 856 parsing failures when"
+ ],
+ [
+  "KAN-57",
+  "Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners",
+  "Cycle count variance workflows allow warehouse"
+ ],
+ [
+  "KAN-58",
+  "Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours",
+  "Dynamic port congestion rerouting suggests alternate"
+ ],
+ [
+  "KAN-59",
+  "Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies",
+  "Added multi-tier supplier risk heatmaps tracking"
+ ],
+ [
+  "KAN-60",
+  "Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch",
+  "Automated customs HS code validation flags"
+ ],
+ [
+  "KAN-61",
+  "Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds",
+  "Lot traceability search now resolves backward"
+ ],
+ [
+  "KAN-62",
+  "Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags",
+  "Dock door appointment scheduler automatically adjusts"
+ ],
+ [
+  "KAN-63",
+  "Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration",
+  "Demurrage and detention cost estimator calculates"
+ ],
+ [
+  "KAN-64",
+  "Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs",
+  "Demand forecasting engine incorporates promotional lift"
+ ],
+ [
+  "KAN-65",
+  "Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates",
+  "Webhook payloads for ERP inventory syncs"
+ ],
+ [
+  "KAN-66",
+  "Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule",
+  "Fixed issue where cross-docking transfer orders"
+ ],
+ [
+  "KAN-67",
+  "Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD",
+  "Resolved currency conversion rounding errors on"
+ ],
+ [
+  "KAN-68",
+  "Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map",
+  "Fixed duplicate carrier webhook status updates"
+ ],
+ [
+  "KAN-69",
+  "Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows",
+  "Resolved timeout errors when exporting quarterly"
+ ],
+ [
+  "KAN-70",
+  "Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches",
+  "Fixed unit-of-measure conversion mismatches when supplier"
+ ],
+ [
+  "KAN-71",
+  "Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations",
+  "Dead-stock ageing reports excluding quarantined inventory"
+ ],
+ [
+  "KAN-75",
+  "Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers",
+  "Added automated carbon footprint calculation per"
+ ]
+]

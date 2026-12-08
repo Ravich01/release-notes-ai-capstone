@@ -26,6 +26,12 @@
 ## Known Issues
 - Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update. <!--jira:KAN-13-->
 
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 99/100
+
+**Required grammar changes:**
+None.
+
 ## Changes in Draft (Jira status: To Do)
 ## What's New
 - Added dark mode option in Settings (NW-1042) (C1, KAN-7, To Do). Action: None.
@@ -53,6 +59,12 @@
 - Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout (Store associates). Action: None. <!--jira:KAN-83-->
 - Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Store associates). Action: None. <!--jira:KAN-84-->
 - Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (Retail administrators). Action: None. <!--jira:KAN-85-->
+
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 98/100
+
+**Required grammar changes:**
+None.
 
 ## Changes in Draft (Jira status: To Do)
 ## What's New
@@ -95,6 +107,12 @@
 ## Known Issues
 - Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None. <!--jira:KAN-33-->
 
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 99/100
+
+**Required grammar changes:**
+None.
+
 ## Changes in Draft (Jira status: To Do)
 ## What's New
 - Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals (C1, KAN-19, To Do). Action: None.
@@ -129,6 +147,12 @@
 - Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None. <!--jira:KAN-44-->
 - Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None. <!--jira:KAN-45-->
 - Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None. <!--jira:KAN-46-->
+
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 98/100
+
+**Required grammar changes:**
+None.
 
 ## Changes in Draft (Jira status: To Do)
 None.
@@ -168,6 +192,12 @@ None.
 
 ## Known Issues
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->
+
+## Quality Score (with grammar)
+**Score (draft, with grammar):** 99/100
+
+**Required grammar changes:**
+None.
 
 ## Changes in Draft (Jira status: To Do)
 None.
