@@ -28,15 +28,6 @@
 ## Changes in Review (Jira status: Review)
 - Fixed crash when exporting empty reports (NW-988) (C5, KAN-11). Action: None.
 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click (C9, KAN-86). Action: None.
-- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (C10, KAN-87). Action: Connect HRIS directory sync in Identity Settings.
-- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (C11, KAN-88). Action: None.
-- Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range (C12, KAN-89). Action: None.
-- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (C13, KAN-90). Action: None.
-- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (C14, KAN-91). Action: Set inactivity threshold in License Management.
-- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (C15, KAN-92). Action: None.
-- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (C16, KAN-93). Action: None.
-- Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (C17, KAN-94). Action: None.
-- Fixed custom email notification templates reverting to default branding after system maintenance updates (C18, KAN-95). Action: None.
 
 # Review: sample-2
 
@@ -66,7 +57,7 @@
 **Status:** Not approved: checklist below 100/100.
 
 ## Changes in Review (Jira status: Review)
-- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (C10, KAN-81). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.
+None.
 
 # Review: sample-3
 
@@ -96,7 +87,7 @@
 **Status:** Not approved: checklist below 100/100.
 
 ## Changes in Review (Jira status: Review)
-- Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (C15, KAN-33). Action: None.
+None.
 
 # Review: sample-4
 
@@ -128,7 +119,7 @@
 ## Changes in Review (Jira status: Review)
 - Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (C2, KAN-38). Action: None.
 - SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (C4, KAN-40). Action: None.
-- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (C12, KAN-74). Action: None.
+- Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (C11, KAN-73). Action: None.
 
 # Review: sample-5
 
@@ -170,3 +161,5 @@
 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (C17, KAN-64). Action: None.
 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (C18, KAN-65). Action: Update ERP webhook mapping if consuming batch metadata.
 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (C19, KAN-66). Action: None.
+- Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (C22, KAN-69). Action: None.
+- Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (C25, KAN-57). Action: None.

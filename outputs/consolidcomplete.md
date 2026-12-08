@@ -2,14 +2,23 @@
 
 ## What's New
 - Added dark mode option in admin system settings (All users). Action: None.
+- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.
+- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.
 
 ## Improvements
 - Faster sign in on slow networks (Mobile users). Action: None.
 - Dashboard loads 40% faster for large teams (Team admins). Action: None.
 - Improved search relevance (All users). Action: None.
+- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.
+- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.
+- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.
+- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.
 
 ## Fixed
 - Fixed dashboard not saving preferences (All users). Action: None. <!--jira:KAN-12-->
+- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None. <!--jira:KAN-93-->
+- Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None. <!--jira:KAN-94-->
+- Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None. <!--jira:KAN-95-->
 
 ## Known Issues
 - Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update. <!--jira:KAN-13-->
@@ -27,6 +36,7 @@
 
 ## Fixed
 - Fixed incorrect time zone on weekly reports (Analysts). Action: None. <!--jira:KAN-17-->
+- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. <!--jira:KAN-81-->
 
 # Northwind Finance Module 26.12 Release Notes
 
@@ -35,20 +45,25 @@
 - Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.
 
 ## Improvements
+- Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None.
 - General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.
 
 ## Fixed
+- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None. <!--jira:KAN-24-->
 - Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None. <!--jira:KAN-31-->
+
+## Known Issues
+- Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None. <!--jira:KAN-33-->
 
 # Northwind Customer Support Module 26.12 Release Notes
 
 ## What's New
 - AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.
 - New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.
-- Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.
 
 ## Improvements
 - CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.
+- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (Support agents). Action: None.
 
 ## Fixed
 - Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None. <!--jira:KAN-44-->
@@ -60,7 +75,6 @@
 ## What's New
 - Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.
 - Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.
-- Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (Warehouse operators). Action: None.
 
 ## Improvements
 - Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.
@@ -73,8 +87,7 @@
 - Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None. <!--jira:KAN-54-->
 - Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None. <!--jira:KAN-55-->
 - Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None. <!--jira:KAN-56-->
-- Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (Supply chain administrators). Action: None. <!--jira:KAN-69-->
 - Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None. <!--jira:KAN-70-->
 
 ## Known Issues
-- Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None. <!--jira:KAN-71-->
+- Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->

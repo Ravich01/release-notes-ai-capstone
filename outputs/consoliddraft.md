@@ -45,11 +45,11 @@
 - Sign in now remembers device for 30 days (All users). Action: None. <!--jira:KAN-18-->
 - Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers (Marketing specialists). Action: None. <!--jira:KAN-79-->
 - Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags (Store managers). Action: None. <!--jira:KAN-80-->
-- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. <!--jira:KAN-81-->
 - End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift (Store managers). Action: None. <!--jira:KAN-82-->
 
 ## Fixed
 - Fixed incorrect time zone on weekly reports (Analysts). Action: None. <!--jira:KAN-17-->
+- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. <!--jira:KAN-81-->
 - Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout (Store associates). Action: None. <!--jira:KAN-83-->
 - Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Store associates). Action: None. <!--jira:KAN-84-->
 - Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (Retail administrators). Action: None. <!--jira:KAN-85-->
@@ -80,13 +80,13 @@
 - Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None. <!--jira:KAN-23-->
 
 ## Improvements
-- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None. <!--jira:KAN-24-->
 - Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions (Tax specialists). Action: Enable regional e-invoicing templates in Tax Configuration. <!--jira:KAN-25-->
 - Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None. <!--jira:KAN-26-->
 - General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None. <!--jira:KAN-27-->
 - Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings (Staff accountants). Action: None. <!--jira:KAN-28-->
 
 ## Fixed
+- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None. <!--jira:KAN-24-->
 - Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports (Accounts receivable specialists). Action: None. <!--jira:KAN-29-->
 - Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end (Staff accountants). Action: None. <!--jira:KAN-30-->
 - Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None. <!--jira:KAN-31-->
@@ -167,7 +167,7 @@ None.
 - Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None. <!--jira:KAN-70-->
 
 ## Known Issues
-- Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None. <!--jira:KAN-71-->
+- Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->
 
 ## Changes in Draft (Jira status: To Do)
 None.

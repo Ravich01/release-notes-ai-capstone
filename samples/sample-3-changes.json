@@ -45,7 +45,7 @@
     },
     {
       "id": "C6",
-      "type": "improvement",
+      "type": "fix",
       "summary": "Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts",
       "audience": "Finance controllers",
       "action_required": "None",

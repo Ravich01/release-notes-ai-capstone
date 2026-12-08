@@ -11,3 +11,4 @@
 
 ## Fixed
 - Fixed incorrect time zone on weekly reports (Analysts). Action: None. <!--jira:KAN-17-->
+- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. <!--jira:KAN-81-->

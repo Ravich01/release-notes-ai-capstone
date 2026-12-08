@@ -38,3 +38,5 @@
 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (C17, KAN-64). Action: None.
 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (C18, KAN-65). Action: Update ERP webhook mapping if consuming batch metadata.
 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (C19, KAN-66). Action: None.
+- Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (C22, KAN-69). Action: None.
+- Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (C25, KAN-57). Action: None.

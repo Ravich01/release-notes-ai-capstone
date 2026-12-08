@@ -1,33 +1,443 @@
 {
   "description": "Every Story moved to Review for a release-notes category decision. A Story stays here until a writer records its final category (rnfinal= or rncatdecided= in a comment or description). Managed by the review-register skill.",
   "entries": [
-    {"key": "KAN-86", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-87", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "no Type line; indirect text", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-88", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-89", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-90", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-91", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "no Type line; indirect text", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-92", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-93", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-94", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-95", "sample": "sample-1", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-81", "sample": "sample-2", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Improvement", "reason": "Type says improvement; summary reads as new feature", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-33", "sample": "sample-3", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "In Progress", "category_at_move": "Known issue", "reason": "Type: fix conflicts with comment", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-74", "sample": "sample-4", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Improvement", "reason": "Type says improvement; summary reads as new feature", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-58", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-59", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-60", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "no Type line; indirect text", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-61", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "Improvement", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-62", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "Improvement", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-63", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "Completed", "category_at_move": "New feature", "reason": "no Type line; indirect text", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-64", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Improvement", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-65", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Improvement", "reason": "no Type line; indirect text", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-66", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-67", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-68", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-69", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-70", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-71", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Fixed issue", "reason": "summary only", "rn_final": null, "last_checked": null, "history": []},
-    {"key": "KAN-75", "sample": "sample-5", "moved_on": "2026-12-07T17:02:29Z", "status_at_move": "To Do", "category_at_move": "Improvement", "reason": "Type says improvement; summary reads as new feature", "rn_final": null, "last_checked": null, "history": []}
+    {
+      "key": "KAN-86",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-87",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "no Type line; indirect text",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-88",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-89",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-90",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-91",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "no Type line; indirect text",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-92",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-93",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-94",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-95",
+      "sample": "sample-1",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:55:44Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:55:44Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"
+        }
+      ]
+    },
+    {
+      "key": "KAN-81",
+      "sample": "sample-2",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Improvement",
+      "reason": "Type says improvement; summary reads as new feature",
+      "rn_final": "Fixed issue",
+      "last_checked": "2026-12-08T02:47:13Z",
+      "history": [],
+      "rn_final_source": "rnfinal=fixed issues (comment 10013, 2026-12-08 08:16 IST)"
+    },
+    {
+      "key": "KAN-33",
+      "sample": "sample-3",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "In Progress",
+      "category_at_move": "Known issue",
+      "reason": "Type: fix conflicts with comment",
+      "rn_final": "Known issue",
+      "last_checked": "2026-12-08T02:43:32Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:43:32Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "status moved by someone else; writer marker present, status left as is"
+        }
+      ],
+      "rn_final_source": "comment 10011: rnfinal= known issues (writer, 2026-12-08 08:12 IST)"
+    },
+    {
+      "key": "KAN-74",
+      "sample": "sample-4",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Improvement",
+      "reason": "Type says improvement; summary reads as new feature",
+      "rn_final": "Improvement",
+      "last_checked": "2026-12-08T02:47:13Z",
+      "history": [],
+      "rn_final_source": "rnfinal=improvement (comment 10012, 2026-12-08 08:15 IST)"
+    },
+    {
+      "key": "KAN-58",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-59",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-60",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "no Type line; indirect text",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-61",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "Improvement",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-62",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "Improvement",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-63",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "no Type line; indirect text",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-64",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Improvement",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-65",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Improvement",
+      "reason": "no Type line; indirect text",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-66",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": null,
+      "history": []
+    },
+    {
+      "key": "KAN-67",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": "Improvement",
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": []
+    },
+    {
+      "key": "KAN-68",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": "Improvement",
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": []
+    },
+    {
+      "key": "KAN-69",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:36:37Z",
+          "from_status": "Completed",
+          "to_status": "Review",
+          "note": "no writer marker; moved back to Review"
+        }
+      ]
+    },
+    {
+      "key": "KAN-70",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": "Fixed issue",
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": []
+    },
+    {
+      "key": "KAN-71",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Fixed issue",
+      "reason": "summary only",
+      "rn_final": "Known issue",
+      "last_checked": "2026-12-08T03:40:01Z",
+      "history": [
+        {
+          "when": "2026-12-08T03:28:16Z",
+          "from_status": "Completed",
+          "to_status": "Review",
+          "note": "moved to Review: Known issue cannot start with Fixed/Resolved; held value was Known issue"
+        },
+        {
+          "when": "2026-12-08T03:40:01Z",
+          "from_status": "Review",
+          "to_status": "Completed",
+          "note": "moved back to Completed after the summary was changed; writer marker restored as rn_final"
+        }
+      ],
+      "rn_final_source": "writer marker rnfinal=known issue (comment 10005); summary changed to no longer start with Fixed"
+    },
+    {
+      "key": "KAN-75",
+      "sample": "sample-5",
+      "moved_on": "2026-12-07T17:02:29Z",
+      "status_at_move": "To Do",
+      "category_at_move": "Improvement",
+      "reason": "Type says improvement; summary reads as new feature",
+      "rn_final": "Improvement",
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": []
+    },
+    {
+      "key": "KAN-57",
+      "sample": "sample-5",
+      "moved_on": "2026-12-08T02:36:37Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "text only: description says \"The type is a new feature\"",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:36:37Z",
+          "from_status": "Completed",
+          "to_status": "Review",
+          "note": "added to register; no writer marker"
+        }
+      ]
+    },
+    {
+      "key": "KAN-73",
+      "sample": "sample-4",
+      "moved_on": "2026-12-08T02:36:37Z",
+      "status_at_move": "Completed",
+      "category_at_move": "New feature",
+      "reason": "text only: change JSON type feature, no Type line",
+      "rn_final": null,
+      "last_checked": "2026-12-08T02:36:37Z",
+      "history": [
+        {
+          "when": "2026-12-08T02:36:37Z",
+          "from_status": "Completed",
+          "to_status": "Review",
+          "note": "added to register; no writer marker"
+        }
+      ]
+    }
   ]
 }

@@ -52,16 +52,25 @@
 <h2>What&#x27;s New</h2>
 <ul>
   <li>Added dark mode option in admin system settings (All users). Action: None.</li>
+  <li>Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.</li>
+  <li>Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>Faster sign in on slow networks (Mobile users). Action: None.</li>
   <li>Dashboard loads 40% faster for large teams (Team admins). Action: None.</li>
   <li>Improved search relevance (All users). Action: None.</li>
+  <li>Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.</li>
+  <li>Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.</li>
+  <li>Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.</li>
+  <li>Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
   <li>Fixed dashboard not saving preferences (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-12" target="_blank" rel="noopener">KAN-12</a>)</li>
+  <li>Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-93" target="_blank" rel="noopener">KAN-93</a>)</li>
+  <li>Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-94" target="_blank" rel="noopener">KAN-94</a>)</li>
+  <li>Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-95" target="_blank" rel="noopener">KAN-95</a>)</li>
 </ul>
 <h2>Known Issues</h2>
 <ul>
@@ -85,6 +94,7 @@
 <h2>Fixed Issues</h2>
 <ul>
   <li>Fixed incorrect time zone on weekly reports (Analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-17" target="_blank" rel="noopener">KAN-17</a>)</li>
+  <li>Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-81" target="_blank" rel="noopener">KAN-81</a>)</li>
 </ul>
 </details>
 <details>
@@ -96,11 +106,17 @@
 </ul>
 <h2>Improvements</h2>
 <ul>
+  <li>Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None.</li>
   <li>General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
+  <li>Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-24" target="_blank" rel="noopener">KAN-24</a>)</li>
   <li>Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-31" target="_blank" rel="noopener">KAN-31</a>)</li>
+</ul>
+<h2>Known Issues</h2>
+<ul>
+  <li>Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-33" target="_blank" rel="noopener">KAN-33</a>)</li>
 </ul>
 </details>
 <details>
@@ -109,11 +125,11 @@
 <ul>
   <li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.</li>
   <li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.</li>
-  <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.</li>
+  <li>Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (Support agents). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
@@ -128,7 +144,6 @@
 <ul>
   <li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.</li>
   <li>Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.</li>
-  <li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (Warehouse operators). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -143,12 +158,11 @@
   <li>Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-54" target="_blank" rel="noopener">KAN-54</a>)</li>
   <li>Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-55" target="_blank" rel="noopener">KAN-55</a>)</li>
   <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-56" target="_blank" rel="noopener">KAN-56</a>)</li>
-  <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-69" target="_blank" rel="noopener">KAN-69</a>)</li>
   <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-70" target="_blank" rel="noopener">KAN-70</a>)</li>
 </ul>
 <h2>Known Issues</h2>
 <ul>
-  <li>Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-71" target="_blank" rel="noopener">KAN-71</a>)</li>
+  <li>Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-71" target="_blank" rel="noopener">KAN-71</a>)</li>
 </ul>
 </details>
   </div>

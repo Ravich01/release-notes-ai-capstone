@@ -185,6 +185,80 @@ def main():
         target.write_text(render(source), encoding="utf-8")
         print(f"Wrote {target}")
 
+    items = out / "rnitems.html"
+    items.write_text(render_index(), encoding="utf-8")
+    print(f"Wrote {items}")
+
+
+PAGE_CARDS = {
+    "consolidcomplete": ("Complete", "Items finished and ready to publish.", "#2e7d32"),
+    "consolidreview": ("In Review", "Items waiting for a writer's decision.", "#ef6c00"),
+    "consoliddraft": ("In Draft", "Items in the draft, not started yet.", "#1565c0"),
+    "consoliprogress": ("In Progress", "Items being worked on now.", "#6a1b9a"),
+}
+
+
+def render_index():
+    """A page with one square card per consolidated HTML page, in a 2x2 grid."""
+    cards = "\n".join(
+        f'    <a class="card" href="{stem}.html" style="--accent: {color}">\n'
+        f'      <span class="label">{html.escape(title)}</span>\n'
+        f'      <span class="desc">{html.escape(desc)}</span>\n'
+        f'      <span class="open">Open &rarr;</span>\n'
+        f'    </a>'
+        for stem in CONSOLIDATED_MD
+        for title, desc, color in [PAGE_CARDS[stem]]
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(HEADER_TEXT)} - Release Notes</title>
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 40px 20px;
+    font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
+  }}
+  h1 {{ margin: 0 0 8px; font-size: 1.9em; }}
+  p.sub {{ margin: 0 0 32px; color: #5b6478; }}
+  .grid {{
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    width: 100%; max-width: 760px;
+  }}
+  .card {{
+    position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 28px; border-radius: 18px; background: #fff;
+    text-decoration: none; color: inherit; overflow: hidden;
+    box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+    border-top: 8px solid var(--accent);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }}
+  .card:hover, .card:focus-visible {{
+    transform: translateY(-4px);
+    box-shadow: 0 4px 10px rgba(20,30,50,.12), 0 18px 36px rgba(20,30,50,.14);
+  }}
+  .label {{ font-size: 1.6em; font-weight: 700; color: var(--accent); }}
+  .desc {{ font-size: 1em; line-height: 1.5; color: #4a5268; }}
+  .open {{ font-weight: 600; color: var(--accent); }}
+  @media (max-width: 560px) {{
+    .grid {{ grid-template-columns: 1fr; }}
+    .card {{ aspect-ratio: auto; min-height: 180px; }}
+  }}
+</style>
+</head>
+<body>
+<h1>{html.escape(HEADER_TEXT)} Release Notes</h1>
+<p class="sub">Choose a view</p>
+<div class="grid">
+{cards}
+</div>
+</body>
+</html>
+"""
+
 
 if __name__ == "__main__":
     main()

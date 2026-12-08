@@ -76,6 +76,15 @@ Requires Git Bash, Python, and the `claude` CLI. To update only some samples, pa
 
 `src/run-hourly.sh` runs only the agent step (no pipeline or HTML rebuild) and appends its output to `logs/hourly-update.log`. It is used by the hourly scheduled task.
 
+## Intake MCP server (adding changes from other software)
+
+`mcp-server/src/intake-server.py` is an MCP server (stdio, Python standard library only) registered as `release-notes-intake` in `.mcp.json`. External tools can call it to add changes to the same `samples/*-changes.json` files.
+
+- `list_modules`: returns each module's name, Jira epic key, version and change count.
+- `add_changes`: takes `changes` (an array, up to 100) plus `module` (name) or `epic` (Jira key). Each change needs only `summary`. `type` is inferred from the summary if omitted (flagged `type_inferred: true` for a writer to confirm); `audience` defaults to `All users` and `action_required` to `None`. Duplicate summaries within a module are skipped.
+
+Added changes have no Jira key yet. Run the release-notes updater with "Create missing tickets: yes", then `bash src/update-outputs.sh`. Test against a copy of the samples with `python mcp-server/src/intake-server.py --samples-dir <copy>`.
+
 ## Results
 
 | Sample | Release | Quality Score (draft) | Quality Score (after fix) | Notes |

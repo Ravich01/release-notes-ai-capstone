@@ -56,6 +56,7 @@ Rules that apply on top of the order:
 - **Removal of a feature that is replaced is a dropped feature,** even if the replacement is new. The new thing can be a separate New feature item.
 - **Every ticket gets one of the five categories.** There is no "unclassified" result. If the description is empty or "None" and there are no comments, classify from the summary, record the confidence as `medium`, and write `summary only` as the evidence. Then say in the report that the Jira ticket has no `Type:` line.
 - **Mixed items:** pick the category that matches the change users will notice most, and note the other.
+- **A Known issue cannot start with "Fixed" or "Resolved".** A summary or description that starts with either word is not a Known issue. Its category is under review: confidence `medium`, and the writer must confirm it. This holds even when a writer marker says `known issue`, as with KAN-71. Compare the first word only, ignoring case and leading spaces.
 
 ## Writing the summary for each category
 

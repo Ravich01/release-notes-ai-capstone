@@ -190,7 +190,7 @@
     {
       "id": "C24",
       "type": "known_issue",
-      "summary": "Fixed dead-stock aging reports excluding quarantined inventory held in bonded storage locations",
+      "summary": "Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations.",
       "audience": "Inventory planners",
       "action_required": "None",
       "jira": "KAN-71"

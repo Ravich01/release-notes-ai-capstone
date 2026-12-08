@@ -1,0 +1,268 @@
+[
+ {
+  "key": "KAN-86",
+  "sample": "sample-1",
+  "id": "C9",
+  "new": "Summary: Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click\nType: feature",
+  "old": "Summary: Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click"
+ },
+ {
+  "key": "KAN-87",
+  "sample": "sample-1",
+  "id": "C10",
+  "new": "Summary: Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes\nType: feature\n\nConnect HRIS directory sync in Identity Settings",
+  "old": "Summary: Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes\n\nConnect HRIS directory sync in Identity Settings"
+ },
+ {
+  "key": "KAN-88",
+  "sample": "sample-1",
+  "id": "C11",
+  "new": "Summary: Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy\nType: feature",
+  "old": "Summary: Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy"
+ },
+ {
+  "key": "KAN-89",
+  "sample": "sample-1",
+  "id": "C12",
+  "new": "Summary: Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range\nType: improvement",
+  "old": "Summary: Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range"
+ },
+ {
+  "key": "KAN-90",
+  "sample": "sample-1",
+  "id": "C13",
+  "new": "Summary: Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles\nType: improvement",
+  "old": "Summary: Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles"
+ },
+ {
+  "key": "KAN-91",
+  "sample": "sample-1",
+  "id": "C14",
+  "new": "Summary: Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed\nType: improvement\n\nSet inactivity threshold in License Management",
+  "old": "Summary: Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed\n\nSet inactivity threshold in License Management"
+ },
+ {
+  "key": "KAN-92",
+  "sample": "sample-1",
+  "id": "C15",
+  "new": "Summary: Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking\nType: improvement",
+  "old": "Summary: Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking"
+ },
+ {
+  "key": "KAN-93",
+  "sample": "sample-1",
+  "id": "C16",
+  "new": "Summary: Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs\nType: fix",
+  "old": "Summary: Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs"
+ },
+ {
+  "key": "KAN-94",
+  "sample": "sample-1",
+  "id": "C17",
+  "new": "Summary: Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes\nType: fix",
+  "old": "Summary: Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes"
+ },
+ {
+  "key": "KAN-95",
+  "sample": "sample-1",
+  "id": "C18",
+  "new": "Summary: Fixed custom email notification templates reverting to default branding after system maintenance updates\nType: fix",
+  "old": "Summary: Fixed custom email notification templates reverting to default branding after system maintenance updates"
+ },
+ {
+  "key": "KAN-77",
+  "sample": "sample-2",
+  "id": "C5",
+  "new": "Summary: Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers\nType: feature\n\nSample: sample-2 (Northwind Retail App 2.5), change C5. Type: feature. Audience: Store associates. Action required: None.",
+  "old": "Summary: Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers\n\nSample: sample-2 (Northwind Retail App 2.5), change C5. Type: feature. Audience: Store associates. Action required: None."
+ },
+ {
+  "key": "KAN-76",
+  "sample": "sample-2",
+  "id": "C6",
+  "new": "Summary: Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store\nType: feature\n\nSample: sample-2 (Northwind Retail App 2.5), change C6. Type: feature. Audience: Store associates. Action required: Pair NFC card readers in POS Device Settings.",
+  "old": "Summary: Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store\n\nSample: sample-2 (Northwind Retail App 2.5), change C6. Type: feature. Audience: Store associates. Action required: Pair NFC card readers in POS Device Settings."
+ },
+ {
+  "key": "KAN-78",
+  "sample": "sample-2",
+  "id": "C7",
+  "new": "Summary: Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels\nType: feature\n\nSample: sample-2 (Northwind Retail App 2.5), change C7. Type: feature. Audience: Merchandisers. Action required: None.",
+  "old": "Summary: Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels\n\nSample: sample-2 (Northwind Retail App 2.5), change C7. Type: feature. Audience: Merchandisers. Action required: None."
+ },
+ {
+  "key": "KAN-79",
+  "sample": "sample-2",
+  "id": "C8",
+  "new": "Summary: Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers\nType: improvement\n\nSample: sample-2 (Northwind Retail App 2.5), change C8. Type: improvement. Audience: Marketing specialists. Action required: None.",
+  "old": "Summary: Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers\n\nSample: sample-2 (Northwind Retail App 2.5), change C8. Type: improvement. Audience: Marketing specialists. Action required: None."
+ },
+ {
+  "key": "KAN-80",
+  "sample": "sample-2",
+  "id": "C9",
+  "new": "Summary: Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags\nType: improvement\n\nSample: sample-2 (Northwind Retail App 2.5), change C9. Type: improvement. Audience: Store managers. Action required: None.",
+  "old": "Summary: Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags\n\nSample: sample-2 (Northwind Retail App 2.5), change C9. Type: improvement. Audience: Store managers. Action required: None."
+ },
+ {
+  "key": "KAN-81",
+  "sample": "sample-2",
+  "id": "C10",
+  "new": "Summary: Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment\nType: fix\n\nSample: sample-2 (Northwind Retail App 2.5), change C10. Type: improvement. Audience: Store associates. Action required: Enable Ship-to-Home Routing in Store Fulfillment Settings.",
+  "old": "Summary: Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment\n\nSample: sample-2 (Northwind Retail App 2.5), change C10. Type: improvement. Audience: Store associates. Action required: Enable Ship-to-Home Routing in Store Fulfillment Settings."
+ },
+ {
+  "key": "KAN-82",
+  "sample": "sample-2",
+  "id": "C11",
+  "new": "Summary: End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift\nType: improvement\n\nSample: sample-2 (Northwind Retail App 2.5), change C11. Type: improvement. Audience: Store managers. Action required: None.",
+  "old": "Summary: End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift\n\nSample: sample-2 (Northwind Retail App 2.5), change C11. Type: improvement. Audience: Store managers. Action required: None."
+ },
+ {
+  "key": "KAN-83",
+  "sample": "sample-2",
+  "id": "C12",
+  "new": "Summary: Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout\nType: fix\n\nSample: sample-2 (Northwind Retail App 2.5), change C12. Type: fix. Audience: Store associates. Action required: None.",
+  "old": "Summary: Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout\n\nSample: sample-2 (Northwind Retail App 2.5), change C12. Type: fix. Audience: Store associates. Action required: None."
+ },
+ {
+  "key": "KAN-84",
+  "sample": "sample-2",
+  "id": "C13",
+  "new": "Summary: Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags\nType: fix\n\nSample: sample-2 (Northwind Retail App 2.5), change C13. Type: fix. Audience: Store associates. Action required: None.",
+  "old": "Summary: Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags\n\nSample: sample-2 (Northwind Retail App 2.5), change C13. Type: fix. Audience: Store associates. Action required: None."
+ },
+ {
+  "key": "KAN-85",
+  "sample": "sample-2",
+  "id": "C14",
+  "new": "Summary: Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages\nType: fix\n\nSample: sample-2 (Northwind Retail App 2.5), change C14. Type: fix. Audience: Retail administrators. Action required: None.",
+  "old": "Summary: Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages\n\nSample: sample-2 (Northwind Retail App 2.5), change C14. Type: fix. Audience: Retail administrators. Action required: None."
+ },
+ {
+  "key": "KAN-73",
+  "sample": "sample-4",
+  "id": "C11",
+  "new": "Summary: Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation\nType: feature\n\n\"module\": \"Customer Support\", \"type\": \"feature\", \"summary\": \"Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation\", \"audience\": \"Support agents\", \"action_required\": \"None\"",
+  "old": "\"module\": \"Customer Support\", \"type\": \"feature\", \"summary\": \"Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation\", \"audience\": \"Support agents\", \"action_required\": \"None\""
+ },
+ {
+  "key": "KAN-74",
+  "sample": "sample-4",
+  "id": "C12",
+  "new": "Summary: Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages\nType: improvement\n\n\"module\": \"Customer Support\", \"type\": \"improvement\", \"summary\": \"Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages\", \"audience\": \"Support agents\", \"action_required\": \"None\"",
+  "old": "\"module\": \"Customer Support\", \"type\": \"improvement\", \"summary\": \"Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages\", \"audience\": \"Support agents\", \"action_required\": \"None\""
+ },
+ {
+  "key": "KAN-57",
+  "sample": "sample-5",
+  "id": "C25",
+  "new": "Summary: Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners\nType: feature\n\nThe type is a new feature. { \"id\": \"C4\", \"type\": \"feature\", \"summary\": \"Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners\", \"audience\": \"Warehouse operators\", \"action_required\": \"None\"",
+  "old": "The type is a new feature. { \"id\": \"C4\", \"type\": \"feature\", \"summary\": \"Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners\", \"audience\": \"Warehouse operators\", \"action_required\": \"None\""
+ },
+ {
+  "key": "KAN-58",
+  "sample": "sample-5",
+  "id": "C11",
+  "new": "Summary: Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours\nType: feature",
+  "old": "Summary: Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours"
+ },
+ {
+  "key": "KAN-59",
+  "sample": "sample-5",
+  "id": "C12",
+  "new": "Summary: Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies\nType: feature",
+  "old": "Summary: Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies"
+ },
+ {
+  "key": "KAN-60",
+  "sample": "sample-5",
+  "id": "C13",
+  "new": "Summary: Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch\nType: feature\n\nEnable HS Code Pre-Check in Compliance Settings",
+  "old": "Summary: Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch\n\nEnable HS Code Pre-Check in Compliance Settings"
+ },
+ {
+  "key": "KAN-61",
+  "sample": "sample-5",
+  "id": "C14",
+  "new": "Summary: Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds\nType: improvement",
+  "old": "Summary: Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds"
+ },
+ {
+  "key": "KAN-62",
+  "sample": "sample-5",
+  "id": "C15",
+  "new": "Summary: Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags\nType: improvement",
+  "old": "Summary: Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags"
+ },
+ {
+  "key": "KAN-63",
+  "sample": "sample-5",
+  "id": "C16",
+  "new": "Summary: Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration\nType: improvement\n\nConfigure carrier free-time thresholds in Freight Rules",
+  "old": "Summary: Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration\n\nConfigure carrier free-time thresholds in Freight Rules"
+ },
+ {
+  "key": "KAN-64",
+  "sample": "sample-5",
+  "id": "C17",
+  "new": "Summary: Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs\nType: improvement",
+  "old": "Summary: Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs"
+ },
+ {
+  "key": "KAN-65",
+  "sample": "sample-5",
+  "id": "C18",
+  "new": "Summary: Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates\nType: improvement\n\nUpdate ERP webhook mapping if consuming batch metadata",
+  "old": "Summary: Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates\n\nUpdate ERP webhook mapping if consuming batch metadata"
+ },
+ {
+  "key": "KAN-66",
+  "sample": "sample-5",
+  "id": "C19",
+  "new": "Summary: Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule\nType: fix",
+  "old": "Summary: Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule"
+ },
+ {
+  "key": "KAN-67",
+  "sample": "sample-5",
+  "id": "C20",
+  "new": "Summary: Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD\nType: improvement",
+  "old": "Summary: Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD"
+ },
+ {
+  "key": "KAN-68",
+  "sample": "sample-5",
+  "id": "C21",
+  "new": "Summary: Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map\nType: improvement",
+  "old": "Summary: Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map"
+ },
+ {
+  "key": "KAN-69",
+  "sample": "sample-5",
+  "id": "C22",
+  "new": "Summary: Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows\nType: fix",
+  "old": "Summary: Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows"
+ },
+ {
+  "key": "KAN-70",
+  "sample": "sample-5",
+  "id": "C23",
+  "new": "Summary: Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches\nType: fix",
+  "old": "Summary: Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches"
+ },
+ {
+  "key": "KAN-71",
+  "sample": "sample-5",
+  "id": "C24",
+  "new": "Summary: Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations.\nType: known_issue",
+  "old": "Summary: Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations."
+ },
+ {
+  "key": "KAN-75",
+  "sample": "sample-5",
+  "id": "C26",
+  "new": "Summary: Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers\nType: improvement\n\n\"module\": \"Supply Chain Support\", \"type\": \"improvement\", \"summary\": \"Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers\", \"audience\": \"Logistics coordinators\", \"action_required\": \"None\"",
+  "old": "\"module\": \"Supply Chain Support\", \"type\": \"improvement\", \"summary\": \"Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers\", \"audience\": \"Logistics coordinators\", \"action_required\": \"None\""
+ }
+]

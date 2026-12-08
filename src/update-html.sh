@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate only the consolidated HTML pages from the existing outputs/*.md files,
-# then open each page as a tab in Google Chrome.
+# then open the entry page (rnitems.html) in Google Chrome.
 # No Jira calls, and no markdown is rebuilt.
 #
 # Usage (from the repo root, in Git Bash):
@@ -28,11 +28,7 @@ if [ -z "$CHROME" ]; then
   exit 0
 fi
 
+# Only the entry page is opened. The four consolidated pages are linked from it.
 html_dir="$(cd outputs/html && pwd -W)"
-urls=()
-for stem in consolidcomplete consolidreview consoliddraft consoliprogress; do
-  urls+=("file:///${html_dir}/${stem}.html")
-done
-
-"$CHROME" "${urls[@]}" >/dev/null 2>&1 &
-echo "Opened ${#urls[@]} pages in Chrome."
+"$CHROME" "file:///${html_dir}/rnitems.html" >/dev/null 2>&1 &
+echo "Opened rnitems.html in Chrome."
