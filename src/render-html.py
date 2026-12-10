@@ -41,10 +41,17 @@ STYLE = """
   ul { list-style: none; padding: 0; margin: 0; }
   li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
   p.empty { color: var(--muted); font-style: italic; }
+  /* Jira links open in a new tab. Make them easy to see on the item background. */
+  a[target="_blank"] { color: #0b3d91; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+  a[target="_blank"]:hover { color: var(--brand-dark); background: #fff; border-radius: 3px; }
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 2rem 0; }
   .toolbar { max-width: 820px; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; justify-content: flex-end; }
   .toolbar button { background: var(--brand); color: #fff; border: 0; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; font: inherit; }
   .toolbar button:hover { background: var(--brand-dark); }
+  .toolbar input { flex: 1; min-width: 180px; max-width: 320px; padding: .4rem .7rem; font: inherit;
+                   border: 1px solid #c9d2e3; border-radius: 6px; }
+  .toolbar .count { margin-right: auto; align-self: center; color: var(--muted); font-size: .85rem; }
+  .hidden { display: none !important; }
   details { margin-bottom: 1rem; }
   details + details { border-top: 1px solid #dbe3f5; padding-top: 1rem; }
   summary { cursor: pointer; font-size: 1.2rem; font-weight: 700; color: var(--brand-dark); list-style: none; padding: .25rem 0; }
@@ -55,18 +62,26 @@ STYLE = """
 
 
 JIRA_TAG = re.compile(r"\s*<!--jira:(KAN-\d+)-->")
+# A ticket reference in the text, with its brackets and the space before it.
+TICKET_REF = re.compile(r"\s*\(?\bKAN-\d+\)?")
+# In the live page, only these sections keep Jira links. Headings as written in the markdown.
+LIVE_LINK_SECTIONS = {"Fixed", "Known Issues"}
 
 
 def ticket_link(key):
     return f'<a href="{JIRA_BROWSE}/{key}" target="_blank" rel="noopener">{key}</a>'
 
 
-def linkify(text):
+def linkify(text, linked=True):
     """Escape text, then turn each KAN-n ticket key into a link to Jira.
 
     A hidden <!--jira:KAN-n--> tag from the build adds a link at the end of the item
     when the item text does not already show that key.
+    When linked is False, the item has no ticket reference at all: the tag and any
+    "(KAN-n)" text are removed.
     """
+    if not linked:
+        return html.escape(TICKET_REF.sub("", JIRA_TAG.sub("", text)).strip())
     tag = JIRA_TAG.search(text)
     text = JIRA_TAG.sub("", text)
     body = TICKET_KEY.sub(lambda m: ticket_link(m.group(1)), html.escape(text))
@@ -75,15 +90,23 @@ def linkify(text):
     return body
 
 
-def md_to_body(md):
-    """Convert the limited Markdown the pipeline writes: #, ##, - bullets, and paragraphs."""
+def md_to_body(md, live=False):
+    """Convert the limited Markdown the pipeline writes: #, ##, - bullets, and paragraphs.
+
+    With live=True, only items under LIVE_LINK_SECTIONS keep their ticket links. Other items
+    have no ticket reference.
+    """
     out, in_list = [], False
+    section = None
     for line in md.splitlines():
+        if line.startswith("## "):
+            section = line[3:].strip()
+        linked = not live or section in LIVE_LINK_SECTIONS
         if line.startswith("- "):
             if not in_list:
                 out.append("<ul>")
                 in_list = True
-            out.append(f"  <li>{linkify(line[2:])}</li>")
+            out.append(f"  <li>{linkify(line[2:], linked)}</li>")
             continue
         if in_list:
             out.append("</ul>")
@@ -94,7 +117,7 @@ def md_to_body(md):
         elif line.startswith("# "):
             out.append(f"<h1>{html.escape(line[2:])}</h1>")
         elif line.strip():
-            out.append(f"<p>{linkify(line)}</p>")
+            out.append(f"<p>{linkify(line, linked)}</p>")
     if in_list:
         out.append("</ul>")
     return "\n".join(out)
@@ -120,7 +143,45 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
-def render(md_path):
+# Search within one page. It hides items that do not match, then the headings and product
+# sections with nothing left to show. Matching sections open so the results are visible.
+PAGE_SEARCH_SCRIPT = """
+const pageSearch = document.getElementById('page-search');
+const pageCount = document.getElementById('page-count');
+pageSearch.addEventListener('input', () => {
+  const words = pageSearch.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const searching = words.length > 0;
+  let total = 0;
+  document.querySelectorAll('details').forEach(section => {
+    let shown = 0;
+    section.querySelectorAll('li').forEach(li => {
+      const text = li.textContent.toLowerCase();
+      const match = words.every(w => text.includes(w));
+      li.classList.toggle('hidden', searching && !match);
+      if (match) shown++;
+    });
+    section.querySelectorAll('h2').forEach(heading => {
+      let el = heading.nextElementSibling;
+      let any = false;
+      while (el && el.tagName !== 'H2') {
+        if (el.tagName === 'UL' && el.querySelector('li:not(.hidden)')) any = true;
+        el = el.nextElementSibling;
+      }
+      heading.classList.toggle('hidden', searching && !any);
+    });
+    section.classList.toggle('hidden', searching && shown === 0);
+    if (searching && shown > 0) section.open = true;
+    total += shown;
+  });
+  pageCount.textContent = searching ? total + (total === 1 ? ' match' : ' matches') : '';
+});
+"""
+LIVE_FILE = "livecomplete.html"
+LIVE_BUTTON = f'    <button onclick="window.open(\'{LIVE_FILE}\', \'_blank\')">Open {LIVE_FILE}</button>\n'
+
+
+def render(md_path, live=False):
+    """Render one consolidated markdown file. live=True gives the live page (see md_to_body)."""
     md = md_path.read_text(encoding="utf-8")
     sections = split_sections(md)
     title = sections[0][0] if sections else md_path.stem
@@ -128,13 +189,18 @@ def render(md_path):
     open_attr = ""
     if sections:
         content = "\n".join(
-            f'<details id="{slug(name)}"{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body)}\n</details>'
+            f'<details id="{slug(name)}"{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body, live)}\n</details>'
             for name, body in sections
         )
     else:
         content = '<p class="empty">No completed changes.</p>'
     status = STATUS_LABELS.get(md_path.stem)
     status_line = f'  <div class="status">{html.escape(status)}</div>\n' if status else ""
+    # The complete page links to the live page. The live page does not link back.
+    live_button = LIVE_BUTTON if md_path.stem == "consolidcomplete" and not live else ""
+    # Every page except the live page has a Home button back to the entry page.
+    home_button = "" if live else '    <button onclick="location.href=\'rnitems.html\'">Home</button>\n'
+    page_search_script = PAGE_SEARCH_SCRIPT
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,9 +218,11 @@ def render(md_path):
 {status_line}</header>
 <main>
   <div class="toolbar">
+    <input id="page-search" type="search" placeholder="Search this page" autocomplete="off">
+    <span id="page-count" class="count"></span>
     <button onclick="setAll(true)">Expand all</button>
     <button onclick="setAll(false)">Collapse all</button>
-  </div>
+{home_button}{live_button}  </div>
   <div class="card">
 {content}
   </div>
@@ -172,7 +240,7 @@ if (location.hash) {{
     target.scrollIntoView();
   }}
 }}
-</script>
+{page_search_script}</script>
 </body>
 </html>
 """
@@ -202,6 +270,10 @@ def main():
         target.write_text(render(source), encoding="utf-8")
         print(f"Wrote {target}")
 
+    live = out / LIVE_FILE
+    live.write_text(render(CONSOLI_MD / "consolidcomplete.md", live=True), encoding="utf-8")
+    print(f"Wrote {live}")
+
     items = out / "rnitems.html"
     items.write_text(render_index(), encoding="utf-8")
     print(f"Wrote {items}")
@@ -211,7 +283,7 @@ PAGE_CARDS = {
     "consolidcomplete": ("Complete", "Items finished and ready to publish.", "#2e7d32"),
     "consolidreview": ("In Review", "Items waiting for a writer's decision.", "#ef6c00"),
     "consoliddraft": ("In Draft", "Items in the draft, not started yet.", "#1565c0"),
-    "consolismefeedback": ("SMEFeedback", "Items waiting for SME feedback.", "#6a1b9a"),
+    "consolismefeedback": ("SME Feedback Waiting", "Items waiting for SME feedback.", "#6a1b9a"),
 }
 
 
@@ -393,6 +465,7 @@ def render_index():
   <input id="q" type="search" placeholder="Search items, ticket keys (e.g. KAN-7), or products" autocomplete="off">
 </div>
 <div class="update">
+  <button type="button" onclick="window.open('{LIVE_FILE}', '_blank')">Open {LIVE_FILE}</button>
   <button id="copy" type="button">Copy update command</button>
   <span id="copied" class="note"></span>
 </div>

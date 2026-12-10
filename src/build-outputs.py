@@ -318,12 +318,14 @@ def build_sample(sample, info, statuses):
 
     # Complete: completed changes only.
     complete_text, _, _ = pipeline(sample, data, completed)
-    # Complete links only Fixed and Known issue items. Other items stay unlinked.
-    complete_text = tag_lines(complete_text, [p for p in mapped_pairs if p[0]["type"] in ("fix", "known_issue")])
+    # Every completed item gets its Jira key. The live copy keeps links only under Fixed and Known Issues.
+    complete_text = tag_lines(complete_text, mapped_pairs)
     (sdir / f"{sample}-complete.md").write_text(complete_text, encoding="utf-8")
 
-    # Draft: every change in the input, then the To Do section.
-    draft_text, review_text, _ = pipeline(sample, data, data["changes"])
+    # Draft: every change that is not Completed, then the To Do section. Completed items are left off.
+    completed_ids = {c["id"] for c in completed}
+    draft_changes = [c for c in data["changes"] if c["id"] not in completed_ids]
+    draft_text, review_text, _ = pipeline(sample, data, draft_changes)
     draft_text = tag_lines(draft_text, mapped_pairs)
     # Grouped by change type, the same way as the SMEFeedback section.
     draft_lines = []

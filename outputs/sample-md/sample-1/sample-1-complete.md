@@ -1,18 +1,18 @@
 # Northwind Admin Staff Module 26.12 Release Notes
 
 ## What's New
-- Added dark mode option in admin system settings (All users). Action: None.
-- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.
-- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.
+- Added dark mode option in admin system settings (All users). Action: None. <!--jira:KAN-8-->
+- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings. <!--jira:KAN-87-->
+- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None. <!--jira:KAN-88-->
 
 ## Improvements
-- Faster sign in on slow networks (Mobile users). Action: None.
-- Dashboard loads 40% faster for large teams (Team admins). Action: None.
-- Improved search relevance (All users). Action: None.
-- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.
-- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.
-- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.
-- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.
+- Faster sign in on slow networks (Mobile users). Action: None. <!--jira:KAN-9-->
+- Dashboard loads 40% faster for large teams (Team admins). Action: None. <!--jira:KAN-10-->
+- Improved search relevance (All users). Action: None. <!--jira:KAN-14-->
+- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None. <!--jira:KAN-89-->
+- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None. <!--jira:KAN-90-->
+- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management. <!--jira:KAN-91-->
+- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None. <!--jira:KAN-92-->
 
 ## Fixed
 - Fixed dashboard not saving preferences (All users). Action: None. <!--jira:KAN-12-->
