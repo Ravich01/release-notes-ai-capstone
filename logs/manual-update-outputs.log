@@ -321,3 +321,10 @@ inprogress: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-10T02:51:28Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C18 KAN-65 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+

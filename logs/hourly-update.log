@@ -480,3 +480,45 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\html\consol
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\html\consolismefeedback.html
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\html\rnitems.html
 === 2026-12-10T01:43:59Z end (exit 1) ===
+=== 2026-12-10T02:21:01Z start ===
+I couldn't write `build-tmp/jira-state.json`. Both writes to it were denied permission, so the file is unchanged. The sync data is collected, and it is ready to write once write access is granted.
+
+**Blocked on permissions**
+- `listJiraIssueComments` was denied, so I could not read any comments. Writer markers (`rnfinal=`, `rncatdecided`) and comment-based category decisions are therefore not re-checked in this run.
+- Writing `build-tmp/jira-state.json` was denied, both as a full write and as an in-place edit.
+- I did not route either call through another tool to get around the denials.
+
+**What was gathered (steps 1, 3, 4)**
+- Stories checked: 85 mapped (sample-1: 18, sample-2: 14, sample-3: 15, sample-4: 12, sample-5: 26). All returned by the status query. `missing` is empty.
+- Tickets created: none (`Create missing tickets: no`).
+- Epic children found: KAN-4 (18), KAN-5 (14), KAN-6 (15), KAN-34 (12), KAN-36 (26). Each child matches its mapped Story. Descriptions were read for all 85.
+- Statuses: 42 Completed, 6 Review and 19 To Do in the sample-1 to sample-5 maps, as read. Review: KAN-7 is To Do, KAN-11, KAN-86, KAN-53, KAN-57, KAN-58, KAN-59, KAN-62, KAN-65, KAN-66, KAN-69 are Review.
+
+**Types (step 4b), as they would be written**
+- The stored types from the 01:38:26Z run match the current descriptions, so I planned to carry them forward with a note that comments were not re-read.
+- One correction: KAN-71's summary starts with "Fixed", so its Known-issue type must be `medium` under review, not `high`. The stored file has `high`.
+- KAN-33 is already `medium` under review ("Fixed" start).
+- KAN-81 has a conflict: its `Type:` line says Fixed issue, but a leftover "Type: improvement" in its Sample line disagrees. Its text reads as a new capability. The type is kept as `fix` at medium, and the conflict is flagged.
+
+**Not run**
+- Steps 2 (no creates), 3b, 3c, 6, 6b, 6c, 7, 8, 9 and 10 were not run. You asked me to stop after the state file.
+
+**What I need**
+- Grant write access to `build-tmp/jira-state.json` and Read/list access for `listJiraIssueComments`, then rerun. Without comments, the types above stay carried forward and cannot be re-checked.
+Traceback (most recent call last):
+  File "D:\release-notes-ai-capstone\release-notes-ai-capstone\src\build-outputs.py", line 407, in <module>
+    main()
+    ~~~~^^
+  File "D:\release-notes-ai-capstone\release-notes-ai-capstone\src\build-outputs.py", line 379, in main
+    apply_state(m, load_json(STATE))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\release-notes-ai-capstone\release-notes-ai-capstone\src\build-outputs.py", line 154, in apply_state
+    key, summary, status = child["key"], child["summary"], child["status"]
+                           ~~~~~^^^^^^^
+TypeError: string indices must be integers, not 'str'
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-10T02:24:11Z end (exit 1) ===

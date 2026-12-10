@@ -48,7 +48,7 @@
     <button onclick="setAll(false)">Collapse all</button>
   </div>
   <div class="card">
-<details>
+<details id="northwind-admin-staff-module-26-12-release-notes-in-draft">
 <summary>Northwind Admin Staff Module 26.12 Release Notes (In Draft)</summary>
 <h2>What&#x27;s New</h2>
 <ul>
@@ -86,7 +86,7 @@
   <li>Added dark mode option in Settings (NW-1042) (C1, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-7" target="_blank" rel="noopener">KAN-7</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details>
+<details id="northwind-retail-module-26-12-release-notes-in-draft">
 <summary>Northwind Retail Module 26.12 Release Notes (In Draft)</summary>
 <h2>Breaking Changes</h2>
 <ul>
@@ -134,7 +134,7 @@
   <li>Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-85" target="_blank" rel="noopener">KAN-85</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details>
+<details id="northwind-finance-module-26-12-release-notes-in-draft">
 <summary>Northwind Finance Module 26.12 Release Notes (In Draft)</summary>
 <h2>What&#x27;s New</h2>
 <ul>
@@ -182,7 +182,7 @@
   <li>Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-32" target="_blank" rel="noopener">KAN-32</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details>
+<details id="northwind-customer-support-module-26-12-release-notes-in-draft">
 <summary>Northwind Customer Support Module 26.12 Release Notes (In Draft)</summary>
 <h2>What&#x27;s New</h2>
 <ul>
@@ -208,7 +208,7 @@
 <h2>Changes in Draft (Jira status: To Do)</h2>
 <p>None.</p>
 </details>
-<details>
+<details id="northwind-supply-chain-module-26-12-release-notes-in-draft">
 <summary>Northwind Supply Chain Module 26.12 Release Notes (In Draft)</summary>
 <h2>What&#x27;s New</h2>
 <ul>
@@ -257,6 +257,14 @@
 <script>
 function setAll(open) {
   document.querySelectorAll('details').forEach(d => d.open = open);
+}
+// Opened from a search result: open that product section and scroll to it.
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') {
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 </script>
 </body>

@@ -48,7 +48,7 @@
     <button onclick="setAll(false)">Collapse all</button>
   </div>
   <div class="card">
-<details>
+<details id="sample-1-in-review">
 <summary>sample-1 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <ul>
@@ -56,22 +56,22 @@
   <li>Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click (C9, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-86" target="_blank" rel="noopener">KAN-86</a>). Action: None.</li>
 </ul>
 </details>
-<details>
+<details id="sample-2-in-review">
 <summary>sample-2 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-3-in-review">
 <summary>sample-3 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-4-in-review">
 <summary>sample-4 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-5-in-review">
 <summary>sample-5 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <ul>
@@ -79,7 +79,6 @@
   <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours (C11, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-58" target="_blank" rel="noopener">KAN-58</a>). Action: None.</li>
   <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies (C12, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-59" target="_blank" rel="noopener">KAN-59</a>). Action: None.</li>
   <li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-62" target="_blank" rel="noopener">KAN-62</a>). Action: None.</li>
-  <li>Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (C18, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-65" target="_blank" rel="noopener">KAN-65</a>). Action: Update ERP webhook mapping if consuming batch metadata.</li>
   <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (C19, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-66" target="_blank" rel="noopener">KAN-66</a>). Action: None.</li>
   <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-69" target="_blank" rel="noopener">KAN-69</a>). Action: None.</li>
   <li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-57" target="_blank" rel="noopener">KAN-57</a>). Action: None.</li>
@@ -91,6 +90,14 @@
 <script>
 function setAll(open) {
   document.querySelectorAll('details').forEach(d => d.open = open);
+}
+// Opened from a search result: open that product section and scroll to it.
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') {
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 </script>
 </body>

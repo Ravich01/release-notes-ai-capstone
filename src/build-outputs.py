@@ -150,7 +150,10 @@ def apply_state(m, state):
             continue  # the agent did not list this epic; keep what we had
         stories = info["stories"]
         unmapped = []
-        for child in epic_children[sample]:
+        entry = epic_children[sample]
+        # The agent writes either a plain list of children or {"epic": ..., "children": [...]}.
+        children = entry.get("children", []) if isinstance(entry, dict) else entry
+        for child in children:
             key, summary, status = child["key"], child["summary"], child["status"]
             if key in stories.values():
                 continue

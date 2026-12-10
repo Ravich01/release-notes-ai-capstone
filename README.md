@@ -85,6 +85,24 @@ Requires Git Bash, Python, and the `claude` CLI. To update only some samples, pa
 
 Added changes have no Jira key yet. Run the release-notes updater with "Create missing tickets: yes", then `bash src/update-outputs.sh`. Test against a copy of the samples with `python mcp-server/src/intake-server.py --samples-dir <copy>`.
 
+## Guardrail monitor (log only)
+
+`.claude/hooks/guard-monitor.py` records MCP calls, agent launches, and skill invocations. Claude Code runs it after each matching call, as set up in `.claude/settings.json`. It never blocks a call.
+
+1. It reads the call from Claude Code as JSON on stdin.
+2. It ignores every tool except `mcp__*`, `Agent`, and `Skill`.
+3. It summarizes the call: the agent type and description, the skill name and arguments, or the MCP input. The summary is one line, capped at 200 characters.
+4. It appends one line to `logs/guardrail-monitor.log`: UTC time, first 8 characters of the session ID, kind (`mcp`, `agent`, or `skill`), tool name, and summary.
+5. It always exits 0. Any error is ignored, so the monitor cannot break a tool call.
+
+Example line:
+
+```
+2026-12-10T02:22:30Z	abcdef12	mcp	mcp__atlassian__getJiraIssue	{"issueIdOrKey": "KAN-7"}
+```
+
+Only completed calls are logged. The log file is not in `.gitignore`.
+
 ## Results
 
 | Sample | Release | Quality Score (draft) | Quality Score (after fix) | Notes |
@@ -111,6 +129,7 @@ The Quality Score measures **structure and terminology only**. It does not check
 - `outputs/`: drafts and review reports from the latest run
 - `.claude/skills/`: style, terminology, checklist skills
 - `.claude/agents/`: sub-agent definitions (extractor and fixer use claude-haiku-5-5; drafter and reviewer use claude-sonnet-5-5)
+- `.claude/hooks/guard-monitor.py` and `.claude/settings.json`: log-only guardrail monitor (see above)
 - `mcp-server/src/validate.ts`: validator tool exposed over MCP
 - `src/run-pipeline.py`: orchestrator script (extract, draft, review, fix)
 - `deck/`: Day 8 slide outline (`slide-outline.md`) and the 3-slide deck (`capstone-3-slides.pdf`, pending)

@@ -48,23 +48,23 @@
     <button onclick="setAll(false)">Collapse all</button>
   </div>
   <div class="card">
-<details>
+<details id="sample-1-smefeedback">
 <summary>sample-1 SMEFeedback</summary>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-2-smefeedback">
 <summary>sample-2 SMEFeedback</summary>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-3-smefeedback">
 <summary>sample-3 SMEFeedback</summary>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-4-smefeedback">
 <summary>sample-4 SMEFeedback</summary>
 <p>None.</p>
 </details>
-<details>
+<details id="sample-5-smefeedback">
 <summary>sample-5 SMEFeedback</summary>
 <p>None.</p>
 </details>
@@ -74,6 +74,14 @@
 <script>
 function setAll(open) {
   document.querySelectorAll('details').forEach(d => d.open = open);
+}
+// Opened from a search result: open that product section and scroll to it.
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') {
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 </script>
 </body>

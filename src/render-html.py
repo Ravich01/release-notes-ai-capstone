@@ -2,16 +2,20 @@
 """Render the four consolidated markdown files in outputs/consoli_md/ as themed HTML pages
 with a "Northwind App" header. Writes to outputs/consolid_html/ by default.
 
+Also writes rnitems.html, the entry page. It has a search box that finds items across all four pages.
+
 Usage:
     python src/render-html.py                 # all four outputs/consoli_md/consolid*.md
     python src/render-html.py --out some/dir  # write the HTML elsewhere
 """
 import argparse
 import html
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CONSOLI_MD = ROOT / "outputs" / "consoli_md"
 HEADER_TEXT = "Northwind App"
 # Section headings as shown in the HTML. The markdown keeps its own wording.
 HTML_HEADINGS = {"Fixed": "Fixed Issues"}
@@ -111,6 +115,11 @@ def split_sections(md):
     return sections
 
 
+def slug(text):
+    """A URL-safe id for a product section, e.g. 'Northwind App v2.4' -> 'northwind-app-v2-4'."""
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
+
+
 def render(md_path):
     md = md_path.read_text(encoding="utf-8")
     sections = split_sections(md)
@@ -119,7 +128,7 @@ def render(md_path):
     open_attr = ""
     if sections:
         content = "\n".join(
-            f'<details{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body)}\n</details>'
+            f'<details id="{slug(name)}"{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body)}\n</details>'
             for name, body in sections
         )
     else:
@@ -155,6 +164,14 @@ def render(md_path):
 function setAll(open) {{
   document.querySelectorAll('details').forEach(d => d.open = open);
 }}
+// Opened from a search result: open that product section and scroll to it.
+if (location.hash) {{
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') {{
+    target.open = true;
+    target.scrollIntoView();
+  }}
+}}
 </script>
 </body>
 </html>
@@ -171,7 +188,6 @@ def main():
     p.add_argument("--out", default=str(ROOT / "outputs" / "consolid_html"))
     args = p.parse_args()
 
-    consoli = ROOT / "outputs" / "consoli_md"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -181,7 +197,7 @@ def main():
         print(f"Removed {stale}")
 
     for stem in CONSOLIDATED_MD:
-        source = consoli / f"{stem}.md"
+        source = CONSOLI_MD / f"{stem}.md"
         target = out / f"{stem}.html"
         target.write_text(render(source), encoding="utf-8")
         print(f"Wrote {target}")
@@ -199,8 +215,157 @@ PAGE_CARDS = {
 }
 
 
+def search_entries():
+    """One entry per bullet item on the four consolidated pages, for the index search box."""
+    entries = []
+    for stem in CONSOLIDATED_MD:
+        md = (CONSOLI_MD / f"{stem}.md").read_text(encoding="utf-8")
+        page_title, _, color = PAGE_CARDS[stem]
+        for product, body in split_sections(md):
+            for line in body.splitlines():
+                if line.startswith("- "):
+                    entries.append({
+                        "page": stem,
+                        "pageTitle": page_title,
+                        "color": color,
+                        "product": product,
+                        "anchor": slug(product),
+                        "text": JIRA_TAG.sub("", line[2:]).strip(),
+                    })
+    return entries
+
+
+INDEX_STYLE = """
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    padding: 40px 20px; font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
+  }
+  h1 { margin: 0 0 8px; font-size: 1.9em; }
+  p.sub { margin: 0 0 24px; color: #5b6478; }
+  .search { width: 100%; max-width: 760px; margin: 0 0 28px; }
+  .search input {
+    width: 100%; padding: 14px 18px; font: inherit; font-size: 1.05em;
+    border: 1px solid #c9d2e3; border-radius: 12px; box-shadow: 0 2px 6px rgba(20,30,50,.06);
+  }
+  .search input:focus { outline: 2px solid #1565c0; border-color: transparent; }
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    width: 100%; max-width: 760px;
+  }
+  .card {
+    position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 28px; border-radius: 18px; background: #fff;
+    text-decoration: none; color: inherit; overflow: hidden;
+    box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+    border-top: 8px solid var(--accent);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 10px rgba(20,30,50,.12), 0 18px 36px rgba(20,30,50,.14);
+  }
+  .label { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+  .desc { font-size: 1em; line-height: 1.5; color: #4a5268; }
+  .open { font-weight: 600; color: var(--accent); }
+  .results { width: 100%; max-width: 760px; }
+  .results .count { color: #5b6478; margin: 0 0 12px; }
+  .results ul { list-style: none; padding: 0; margin: 0; }
+  .results li {
+    background: #fff; border-left: 6px solid var(--accent); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(20,30,50,.06);
+  }
+  .results .meta { font-size: .85em; color: #5b6478; margin-bottom: 6px; }
+  .results a { color: #1d2433; text-decoration: none; font-weight: 600; }
+  .results a:hover { text-decoration: underline; }
+  .hidden { display: none !important; }
+  .update { width: 100%; max-width: 760px; margin: 0 0 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .update button {
+    background: #1565c0; color: #fff; border: 0; border-radius: 8px;
+    padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .update button:hover { background: #0d47a1; }
+  .update .note { color: #5b6478; font-size: .9em; }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { aspect-ratio: auto; min-height: 180px; }
+  }
+"""
+
+# The command that refreshes Jira status and rebuilds every output. The page only copies it.
+UPDATE_COMMAND = "bash src/update-outputs.sh"
+
+INDEX_SCRIPT = """
+const ENTRIES = __ENTRIES__;
+const MAX_RESULTS = 100;
+const input = document.getElementById('q');
+const grid = document.getElementById('grid');
+const results = document.getElementById('results');
+const count = document.getElementById('count');
+const list = document.getElementById('list');
+const COMMAND = __COMMAND__;
+const copyBtn = document.getElementById('copy');
+const note = document.getElementById('copied');
+
+copyBtn.addEventListener('click', async () => {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(COMMAND);
+    ok = true;
+  } catch (err) {
+    // Fallback for browsers that block the clipboard API on local files.
+    const area = document.createElement('textarea');
+    area.value = COMMAND;
+    document.body.appendChild(area);
+    area.select();
+    ok = document.execCommand('copy');
+    area.remove();
+  }
+  note.textContent = ok
+    ? 'Copied. Paste it into a terminal in the repo folder and press Enter.'
+    : 'Copy failed. Run this in the repo folder: ' + COMMAND;
+});
+
+input.addEventListener('input', run);
+
+function run() {
+  const query = input.value.trim();
+  const words = query.toLowerCase().split(/\\s+/).filter(Boolean);
+  if (words.length === 0) {
+    grid.classList.remove('hidden');
+    results.classList.add('hidden');
+    return;
+  }
+  const hits = ENTRIES.filter(e => {
+    const haystack = (e.text + ' ' + e.product + ' ' + e.pageTitle).toLowerCase();
+    return words.every(w => haystack.includes(w));
+  });
+  grid.classList.add('hidden');
+  results.classList.remove('hidden');
+  if (hits.length === 0) {
+    count.textContent = 'No matches for "' + query + '".';
+  } else {
+    const shown = hits.length > MAX_RESULTS ? ' (showing first ' + MAX_RESULTS + ')' : '';
+    count.textContent = hits.length + (hits.length === 1 ? ' match' : ' matches') + shown;
+  }
+  list.replaceChildren(...hits.slice(0, MAX_RESULTS).map(e => {
+    const li = document.createElement('li');
+    li.style.setProperty('--accent', e.color);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = e.pageTitle + ' · ' + e.product;
+    const link = document.createElement('a');
+    link.href = e.page + '.html#' + e.anchor;
+    link.textContent = e.text;
+    li.append(meta, link);
+    return li;
+  }));
+}
+"""
+
+
 def render_index():
-    """A page with one square card per consolidated HTML page, in a 2x2 grid."""
+    """The entry page: a search box over every item, and one square card per consolidated page."""
     cards = "\n".join(
         f'    <a class="card" href="{stem}.html" style="--accent: {color}">\n'
         f'      <span class="label">{html.escape(title)}</span>\n'
@@ -210,52 +375,35 @@ def render_index():
         for stem in CONSOLIDATED_MD
         for title, desc, color in [PAGE_CARDS[stem]]
     )
+    # The data is plain JSON. "</" is escaped so the text cannot close the script tag early.
+    entries_json = json.dumps(search_entries(), ensure_ascii=False).replace("</", "<\\/")
+    script = INDEX_SCRIPT.replace("__ENTRIES__", entries_json).replace("__COMMAND__", json.dumps(UPDATE_COMMAND))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(HEADER_TEXT)} - Release Notes</title>
-<style>
-  * {{ box-sizing: border-box; }}
-  body {{
-    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; padding: 40px 20px;
-    font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
-  }}
-  h1 {{ margin: 0 0 8px; font-size: 1.9em; }}
-  p.sub {{ margin: 0 0 32px; color: #5b6478; }}
-  .grid {{
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
-    width: 100%; max-width: 760px;
-  }}
-  .card {{
-    position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column;
-    justify-content: space-between; padding: 28px; border-radius: 18px; background: #fff;
-    text-decoration: none; color: inherit; overflow: hidden;
-    box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
-    border-top: 8px solid var(--accent);
-    transition: transform .15s ease, box-shadow .15s ease;
-  }}
-  .card:hover, .card:focus-visible {{
-    transform: translateY(-4px);
-    box-shadow: 0 4px 10px rgba(20,30,50,.12), 0 18px 36px rgba(20,30,50,.14);
-  }}
-  .label {{ font-size: 1.6em; font-weight: 700; color: var(--accent); }}
-  .desc {{ font-size: 1em; line-height: 1.5; color: #4a5268; }}
-  .open {{ font-weight: 600; color: var(--accent); }}
-  @media (max-width: 560px) {{
-    .grid {{ grid-template-columns: 1fr; }}
-    .card {{ aspect-ratio: auto; min-height: 180px; }}
-  }}
-</style>
+<style>{INDEX_STYLE}</style>
 </head>
 <body>
 <h1>{html.escape(HEADER_TEXT)} Release Notes</h1>
-<p class="sub">Choose a view</p>
-<div class="grid">
+<p class="sub">Search all items, or choose a view</p>
+<div class="search">
+  <input id="q" type="search" placeholder="Search items, ticket keys (e.g. KAN-7), or products" autocomplete="off">
+</div>
+<div class="update">
+  <button id="copy" type="button">Copy update command</button>
+  <span id="copied" class="note"></span>
+</div>
+<div id="results" class="results hidden">
+  <p id="count" class="count"></p>
+  <ul id="list"></ul>
+</div>
+<div id="grid" class="grid">
 {cards}
 </div>
+<script>{script}</script>
 </body>
 </html>
 """
