@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Rebuild every outputs/*.md file from samples/ and samples/jira-map.json.
+"""Rebuild every output markdown file from samples/ and samples/jira-map.json.
 
 No Jira calls happen here. The Jira sync step (release-notes-updater agent)
 writes build-tmp/jira-state.json. If that file exists, this script applies it
 to samples/jira-map.json and the changes files, then deletes it. If it does
 not exist, the statuses already stored in jira-map.json are used.
 
-Outputs (all in outputs/):
-  sample-N-complete.md, sample-N-draft.md, sample-N-review.md, sample-N-smefeedback.md
-  consolidcomplete.md, consolidreview.md, consoliddraft.md, consolismefeedback.md
+Outputs:
+  outputs/sample-md/sample-N/sample-N-{complete,draft,review,smefeedback}.md
+  outputs/consoli_md/consolid{complete,review,draft,smefeedback}.md
 """
 import argparse
 import importlib.util
@@ -20,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
 OUT = ROOT / "outputs"
+SAMPLE_MD = OUT / "sample-md"
+CONSOLI_MD = OUT / "consoli_md"
 MAP = SAMPLES / "jira-map.json"
 STATE = ROOT / "build-tmp" / "jira-state.json"
 
@@ -295,6 +297,8 @@ def display_product(name):
 
 
 def build_sample(sample, info, statuses):
+    sdir = SAMPLE_MD / sample
+    sdir.mkdir(parents=True, exist_ok=True)
     data = load_json(changes_path(sample))
     data = dict(data, product=display_product(data["product"]), version=DISPLAY_VERSION)
     stories = info["stories"]
@@ -313,7 +317,7 @@ def build_sample(sample, info, statuses):
     complete_text, _, _ = pipeline(sample, data, completed)
     # Complete links only Fixed and Known issue items. Other items stay unlinked.
     complete_text = tag_lines(complete_text, [p for p in mapped_pairs if p[0]["type"] in ("fix", "known_issue")])
-    (OUT / f"{sample}-complete.md").write_text(complete_text, encoding="utf-8")
+    (sdir / f"{sample}-complete.md").write_text(complete_text, encoding="utf-8")
 
     # Draft: every change in the input, then the To Do section.
     draft_text, review_text, _ = pipeline(sample, data, data["changes"])
@@ -327,7 +331,7 @@ def build_sample(sample, info, statuses):
             draft_lines += [f"## {heading}", *items, ""]
     draft_body = "\n".join(draft_lines).rstrip() if draft_lines else "None."
     draft_text = draft_text.rstrip() + f"\n\n## Changes in Draft (Jira status: To Do)\n{draft_body}\n"
-    (OUT / f"{sample}-draft.md").write_text(draft_text, encoding="utf-8")
+    (sdir / f"{sample}-draft.md").write_text(draft_text, encoding="utf-8")
 
     # SMEFeedback.
     # Grouped by change type, with the same headings as the other files.
@@ -339,12 +343,12 @@ def build_sample(sample, info, statuses):
             progress_lines += [f"## {heading}", *items, ""]
     progress_body = "\n".join(progress_lines).rstrip() if progress_lines else "None."
     # No Quality Score or grammar checklist in the outputs.
-    (OUT / f"{sample}-smefeedback.md").write_text(f"# {sample} SMEFeedback\n\n{progress_body}\n", encoding="utf-8")
+    (sdir / f"{sample}-smefeedback.md").write_text(f"# {sample} SMEFeedback\n\n{progress_body}\n", encoding="utf-8")
 
     # Review: the Review section only, without a Quality Score.
     review_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]
     review_text = f"# {sample} In Review\n\n## Changes in Review (Jira status: Review)\n{bullets(review_items)}\n"
-    (OUT / f"{sample}-review.md").write_text(review_text, encoding="utf-8")
+    (sdir / f"{sample}-review.md").write_text(review_text, encoding="utf-8")
 
     return {
         "completed": len(completed),
@@ -357,7 +361,7 @@ def build_sample(sample, info, statuses):
 def combine(kind, sample_names, release_suffix=""):
     parts = []
     for s in sample_names:
-        text = (OUT / f"{s}-{kind}.md").read_text(encoding="utf-8").rstrip()
+        text = (SAMPLE_MD / s / f"{s}-{kind}.md").read_text(encoding="utf-8").rstrip()
         if release_suffix:
             text = re.sub(r"^(# .* Release Notes)$", rf"\1 ({release_suffix})", text, count=1, flags=re.M)
         parts.append(text)
@@ -380,7 +384,7 @@ def main():
     if args.log:
         log_new_entries(Path(args.log), old_statuses, m.get("statuses", {}), m)
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    CONSOLI_MD.mkdir(parents=True, exist_ok=True)
     names = list(m["samples"].keys())
     summary = {}
     for sample, info in m["samples"].items():
@@ -388,7 +392,7 @@ def main():
 
     for target, kind in CONSOLIDATED.items():
         suffix = "In Draft" if target == "consoliddraft" else ""
-        (OUT / f"{target}.md").write_text(combine(kind, names, suffix), encoding="utf-8")
+        (CONSOLI_MD / f"{target}.md").write_text(combine(kind, names, suffix), encoding="utf-8")
 
     for sample in names:
         s = summary[sample]
@@ -396,7 +400,7 @@ def main():
               f"changes with no ticket: {s['unmapped_changes']}; unmapped tickets: {s['unmapped_tickets']}")
     if m.get("missing"):
         print(f"WARNING: keys in jira-map.json not returned by Jira: {', '.join(m['missing'])}")
-    print("Wrote outputs/sample-N-{complete,draft,review,smefeedback}.md and outputs/consolid*.md")
+    print("Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md")
 
 
 if __name__ == "__main__":

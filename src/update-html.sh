@@ -29,6 +29,6 @@ if [ -z "$CHROME" ]; then
 fi
 
 # Only the entry page is opened. The four consolidated pages are linked from it.
-html_dir="$(cd outputs/html && pwd -W)"
+html_dir="$(cd outputs/consolid_html && pwd -W)"
 "$CHROME" "file:///${html_dir}/rnitems.html" >/dev/null 2>&1 &
 echo "Opened rnitems.html in Chrome."

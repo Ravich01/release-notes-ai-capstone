@@ -79,9 +79,9 @@ def main():
     html_dir.mkdir(parents=True, exist_ok=True)
 
     published = []
-    for draft_path in sorted(outputs.glob("*-draft.md")):
+    for draft_path in sorted(outputs.glob("sample-md/*/*-draft.md")):
         name = draft_path.name.removesuffix("-draft.md")
-        review_path = outputs / f"{name}-review.md"
+        review_path = draft_path.with_name(f"{name}-review.md")
         if not is_approved(review_path):
             print(f"[{name}] skipped: no human approval in {review_path.name}")
             continue

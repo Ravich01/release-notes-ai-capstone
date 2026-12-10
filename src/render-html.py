@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Render outputs/sample-N-complete.md files as themed HTML pages with a "Northwind App" header.
+"""Render the four consolidated markdown files in outputs/consoli_md/ as themed HTML pages
+with a "Northwind App" header. Writes to outputs/consolid_html/ by default.
 
 Usage:
-    python src/render-html.py                 # all outputs/sample-*-complete.md
-    python src/render-html.py --input outputs/sample-1-complete.md
+    python src/render-html.py                 # all four outputs/consoli_md/consolid*.md
+    python src/render-html.py --out some/dir  # write the HTML elsewhere
 """
 import argparse
 import html
@@ -167,10 +168,10 @@ STATUS_LABELS = {"consolidreview": "In Review", "consoliddraft": "In Draft", "co
 
 def main():
     p = argparse.ArgumentParser(description="Render the four consolidated markdown files as HTML. Per-sample HTML is not produced.")
-    p.add_argument("--out", default=str(ROOT / "outputs" / "html"))
+    p.add_argument("--out", default=str(ROOT / "outputs" / "consolid_html"))
     args = p.parse_args()
 
-    outputs = ROOT / "outputs"
+    consoli = ROOT / "outputs" / "consoli_md"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -180,7 +181,7 @@ def main():
         print(f"Removed {stale}")
 
     for stem in CONSOLIDATED_MD:
-        source = outputs / f"{stem}.md"
+        source = consoli / f"{stem}.md"
         target = out / f"{stem}.html"
         target.write_text(render(source), encoding="utf-8")
         print(f"Wrote {target}")

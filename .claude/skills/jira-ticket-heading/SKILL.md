@@ -1,6 +1,6 @@
 ---
 name: jira-ticket-heading
-description: Keeps Jira ticket headings (the Summary field) to at most 9 words, not counting a, an and the. A heading that is too long is replaced by the first 9 counted words of the ticket's description Summary line. Makes sure the release-notes outputs (outputs/*.md and outputs/html/*.html) show the change summary from samples/<sample>-changes.json, never the Jira heading. Use when checking or shortening ticket headings, or when a user asks why an output shows a heading.
+description: Keeps Jira ticket headings (the Summary field) to at most 9 words, not counting a, an and the. A heading that is too long is replaced by the first 9 counted words of the ticket's description Summary line. Makes sure the release-notes outputs (outputs/**/*.md and outputs/consolid_html/*.html) show the change summary from samples/<sample>-changes.json, never the Jira heading. Use when checking or shortening ticket headings, or when a user asks why an output shows a heading.
 ---
 
 # Jira Ticket Heading
@@ -8,7 +8,7 @@ description: Keeps Jira ticket headings (the Summary field) to at most 9 words, 
 Two rules, one skill:
 
 1. **Jira heading: at most 9 words.** Count the words in the Jira Summary field. Do not count `a`, `an` and `the`, in any case. A heading with 9 or fewer counted words passes. Anything longer is too long.
-2. **Outputs show the change summary only.** Every item in `outputs/*.md` and `outputs/html/*.html` uses the `summary` from `samples/<sample>-changes.json`. The Jira heading never goes into an output.
+2. **Outputs show the change summary only.** Every item in `outputs/**/*.md` and `outputs/consolid_html/*.html` uses the `summary` from `samples/<sample>-changes.json`. The Jira heading never goes into an output.
 
 ## Making a long heading short
 

@@ -161,6 +161,7 @@ def review_report(name, before, after, before_checks, after_checks):
 def run_one(input_path, out):
     data = json.loads(Path(input_path).read_text())
     name = Path(input_path).stem.replace("-changes", "")
+    out = out / "sample-md" / name
     out.mkdir(parents=True, exist_ok=True)
 
     changes = extract(data)

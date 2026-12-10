@@ -7,8 +7,8 @@
 **Inputs:** Synthetic change data in JSON (product, version, date, list of changes with type, summary, audience, action required).
 
 **Outputs:**
-- `outputs/<sample>-draft.md`: release note draft
-- `outputs/<sample>-review.md`: checklist and Quality Score (0-100)
+- `outputs/sample-md/<sample>/<sample>-draft.md`: release note draft
+- `outputs/sample-md/<sample>/<sample>-review.md`: checklist and Quality Score (0-100)
 
 **Exclusions:**
 - No real internal documents, tickets, URLs, or names

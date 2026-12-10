@@ -6,7 +6,7 @@
 #      none. It writes build-tmp/jira-state.json and nothing else.
 #   2. Runs src/build-outputs.py. This applies the Jira state to
 #      samples/jira-map.json and the changes files, then rebuilds every
-#      outputs/*.md file.
+#      output markdown file under outputs/.
 #   3. Runs src/render-html.py. This writes the four consolidated HTML files.
 #
 # Usage (from the repo root, in Git Bash):
