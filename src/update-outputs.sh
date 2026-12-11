@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Update every release-notes output in one command.
 #
+#   0. Runs src/ingest-inputbase.py. It adds every item in samples/inputbase
+#      that is not yet in a sample's changes file, with its status and whether
+#      it is incomplete. A changed heading is reported, not added.
 #   1. Runs the release-notes-updater agent. It reads Jira, lists every ticket
 #      under each sample's epic, and creates a Story for every change that has
 #      none. It writes build-tmp/jira-state.json and nothing else.
@@ -22,6 +25,8 @@ cd "$(dirname "$0")/.."
 # an explicit allowlist. The prompt comes first: --allowedTools is variadic and
 # would swallow it.
 status=0
+python src/ingest-inputbase.py || echo "WARNING: samples/inputbase has items that were not added. See the CHANGED or SKIP lines above." >&2
+
 claude -p "Run the Jira sync procedure now. Create missing tickets: yes. Write build-tmp/jira-state.json and stop. Do not write any other file." \
   --agent release-notes-updater \
   --allowedTools "Read,Write,Glob,Grep,Skill,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,mcp__atlassian__listJiraIssueComments,Bash(date:*),Bash(mkdir:*)" \

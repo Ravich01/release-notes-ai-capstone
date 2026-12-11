@@ -59,38 +59,18 @@ Module: Finance
 Status: Completed
 
 
-## What’s New?
+### Supply Chain Management (SCM) — 5 Entries
+1. **Automated Carrier Rate Shopping** *(What’s New)* — Freight quotes, LTL/parcel carriers, bills of lading, and dispatchers.
+2. **Predictive Low-Stock Reorder Alerts** *(What’s New)* — Warehouse inventory thresholds, demand velocity, and inventory planners/buyers. *(Contains incomplete sentence #1)*
+3. **Warehouse Bin-Location Barcode Scanning** *(Enhancements)* — Mobile handheld scanners, bin-to-bin transfers, putaway, and distribution centers.
+4. **Split-Shipment Customs Invoice Totals** *(Bug Fixes)* — Commercial invoices, declared values, and international containers.
+5. **Backorder Allocation Queue** *(Known Issues)* — Purchase order stock, stock reservations, and the Allocation Workbench. *(Contains incomplete sentence #4)*
 
-### Automated Carrier Rate Shopping
-The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in *Shipping Preferences*. (**Audience:** Logistics Coordinators, Warehouse Leads | **Action:** Set carrier priority rules in *Shipping Preferences*.)
+---
 
-### Omnichannel Ticket Merge & Split
-Support agents can now merge duplicate customer inquiries from email, live chat, and social channels into a single chronological thread, or split multi-issue tickets into separate child cases without losing attachment history. (**Audience:** Support Agents, Team Leads | **Action:** None.)
-
-### Predictive Low-Stock Reorder Alerts
-When warehouse inventory drops below the dynamic safety threshold calculated from trailing 30-day demand velocity, the system automatically. (**Audience:** Inventory Planners, Buyers | **Action:** Review threshold multipliers in *Inventory Settings*.)
-
-## Enhancements
-
-### Live SLA Countdown Indicators
-Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration. (**Audience:** Support Agents, Supervisors | **Action:** None.)
-
-### Warehouse Bin-Location Barcode Scanning
-Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers. (**Audience:** Warehouse Operators | **Action:** Update handheld app to v4.2.)
-
-### Canned Response Macro Variables
-Agents inserting reply macros can now pull dynamic order tracking links and estimated delivery dates directly from linked fulfillment records, which saves time during peak ticket surges and. (**Audience:** Customer Support Representatives | **Action:** None.)
-
-## Bug Fixes
-
-**Split-Shipment Customs Invoice Totals:** Fixed an issue where commercial invoice subtotals miscalculated declared values when a single sales order shipped across multiple international containers. (**Action:** None.)
-
-**CSAT Survey Link Expiration:** Resolved a bug causing post-resolution customer satisfaction links to expire after 2 hours instead of the configured 72-hour window. (**Action:** None.)
-
-## Known Issues
-
-### Backorder Allocation Queue
-When multiple high-priority orders compete for incoming purchase order stock on the same arrival date, the auto-allocation engine occasionally. **Workaround:** Manually assign stock reservations in the *Allocation Workbench* until the patch is deployed.
-
-### Escalation Tier Routing
-Tickets tagged with both `Billing` and `Urgent` bypass Tier-2 specialist queues and route directly to general triage when submitted outside business hours, leaving overnight escalations unassigned until the morning shift. **Workaround:** Use the standalone `Billing-Urgent` tag to trigger on-call routing.
+### Customer Support — 5 Entries
+1. **Omnichannel Ticket Merge & Split** *(What’s New)* — Customer inquiries across email/chat/social, child cases, and support agents.
+2. **Live SLA Countdown Indicators** *(Enhancements)* — Ticket queues, SLA breach badges, and support supervisors.
+3. **Canned Response Macro Variables** *(Enhancements)* — Agent reply macros, tracking links, and ticket surges. *(Contains incomplete sentence #2)*
+4. **CSAT Survey Link Expiration** *(Bug Fixes)* — Post-resolution customer satisfaction survey links. *(Contains incomplete sentence #3)*
+5. **Escalation Tier Routing** *(Known Issues)* — Tier-2 specialist queues, triage, and on-call escalation routing.
