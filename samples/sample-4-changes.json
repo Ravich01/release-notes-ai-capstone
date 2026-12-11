@@ -301,6 +301,30 @@
       "incomplete": false,
       "inputbase_category_inferred": false,
       "jira": "KAN-166"
+    },
+    {
+      "id": "C31",
+      "type": "feature",
+      "summary": "Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates.",
+      "audience": "Customer Success Managers, Senior Support Agents",
+      "action_required": "Configure health thresholds in Support > Retention Alerts",
+      "module": "Customer Support",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-174"
+    },
+    {
+      "id": "C32",
+      "type": "fix",
+      "summary": "Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-177"
     }
   ]
 }

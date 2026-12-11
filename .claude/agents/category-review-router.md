@@ -1,6 +1,6 @@
 ---
 name: category-review-router
-description: Checks the release-notes category of every Story in the KAN release-notes samples. When the category conflicts between the Type line, the comments, and the text, or cannot be decided with confidence, moves the Story to Review in Jira so a writer can confirm it. Skips any Story the writer has already confirmed with "rncatdecided". Writes only build-tmp/category-review.json.
+description: Checks the release-notes category of every Story in the KAN release-notes samples. When the category conflicts between the Type line, the comments, and the text, or cannot be decided with confidence, moves the Story to Review in Jira so a writer can confirm it. Skips any Story the writer has already confirmed with `rnfinal=`. Writes only build-tmp/category-review.json.
 tools: Bash, Read, Write, Glob, Grep, Skill, mcp__atlassian__executeRead, mcp__atlassian__executeWrite, mcp__atlassian__listJiraIssueComments, mcp__atlassian__transitionJiraIssue
 ---
 
@@ -21,7 +21,7 @@ Use the `release-note-categories` skill for every category decision. Do not deci
    - `listJiraIssueComments` with `issueIdOrKey`, paging with `startAt` until `isLast` is true.
 
 4. Decide the category for each Story with the skill, in this order:
-   - **Writer confirmation.** If a line `"rncatdecided": "<category>"` or `rnfinal=<category>` is in the description or any comment, the newest one is the category, at `high` confidence. The writer adds these lines. This Story is confirmed. Do not route it, even if the other evidence disagrees.
+   - **Writer confirmation.** If a line `rnfinal=<category>` is in the description or any comment, the newest one is the category, at `high` confidence. The writer adds these lines. This Story is confirmed. Do not route it, even if the other evidence disagrees.
    - **Otherwise,** decide from the `Type:` line, the comments, and the text, using the skill. Note the confidence.
 
 5. Decide whether the Story is in conflict. It is in conflict when any of these is true:

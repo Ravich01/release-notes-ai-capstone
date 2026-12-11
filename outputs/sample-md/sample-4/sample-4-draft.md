@@ -8,6 +8,7 @@
 - Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case. (Support Agents, Returns Coordinators). Action: Configure eligible return windows in Support > Self-Service RMA. <!--jira:KAN-151-->
 - Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (Tier-2 Support Agents, Technical Specialists). Action: Enable co-browsing permissions in Support > Channel Settings. <!--jira:KAN-153-->
 - Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (Support Agents, Team Leads). Action: Enable call transcription in Support > Voice Channels. <!--jira:KAN-165-->
+- Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (Customer Success Managers, Senior Support Agents). Action: Configure health thresholds in Support > Retention Alerts. <!--jira:KAN-174-->
 
 ## Improvements
 - Live SLA Countdown Indicators. (None). Action: None. <!--jira:KAN-112-->
@@ -21,6 +22,7 @@
 - CSAT Survey Link Expiration. (None). Action: None. <!--jira:KAN-114-->
 - Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (None). Action: None. <!--jira:KAN-117-->
 - Resolved an issue where regional public holidays configured in the support schedule were ignored when calculating automated out-of-office email replies. (Support Operations, Team Leads). Action: None. <!--jira:KAN-154-->
+- Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (None). Action: None. <!--jira:KAN-177-->
 
 ## Known Issues
 - Escalation Tier Routing. (None). Action: None. <!--jira:KAN-115-->
@@ -32,6 +34,7 @@
 - Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case. (C25, KAN-151, To Do). Action: Configure eligible return windows in Support > Self-Service RMA.
 - Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (C27, KAN-153, To Do). Action: Enable co-browsing permissions in Support > Channel Settings.
 - Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (C29, KAN-165, To Do). Action: Enable call transcription in Support > Voice Channels.
+- Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (C31, KAN-174, To Do). Action: Configure health thresholds in Support > Retention Alerts.
 
 ## Improvements
 - Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration. (C24, KAN-134, To Do). Action: None.

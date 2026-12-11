@@ -15,7 +15,7 @@ Repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`. Use relativ
 - Write `samples/review-register.json` only when the review-register or resolve-category-reviews checks say so, and only when `Apply fixes: yes` is in the prompt.
 - Jira writes happen only when the prompt contains `Apply fixes: yes`. Without it, run every check and report what would change, but change nothing in Jira.
 - Creating Stories happens only when the prompt contains `Create missing tickets: yes`.
-- Never write `rnfinal=`, `rncatdecided`, or `grnspell=true` markers. Only the writer adds them.
+- Never write `rnfinal=` or `grnspell=true` markers. Only the writer adds them.
 - Never change a `Type:` line in Jira.
 - Never delete a Jira issue. If a status cannot be reached by a transition, report it and leave the issue where it is.
 - Do not commit anything. Do not open HTML files.
@@ -28,6 +28,7 @@ Repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`. Use relativ
 - `resolve-category-reviews`: sorts flagged Stories into resolved, waiting, or conflict (step 8). Do not invoke `update-release-outputs` from inside this agent. The sync is steps 1 to 5 here. If a state fix needs a re-sync, rerun steps 3 to 5 once.
 - `classify-orphan-stories`: finds Stories with no epic and classifies them. Use its find, read, and classify steps. Do not write its report file. Put the classifications in your report.
 - `samples/pdf-inputs/` and `samples/rag/`: PDFs with release-note items. Read each PDF with the Read tool, write its items to `samples/rag/<pdf-name>.md` (see `inputbase-intake` section 7), then the ingest adds them to the samples. Create Jira tickets for them under the module's epic.
+- `read-confluence-pages`: reads the Confluence release-note items page (`ReleaseNot` space, page ID `1310956`, "2612rnitems") when the run asks for it. Its items are then handled like any other input: follow `inputbase-intake` for each one before it becomes a Story. Only read the page; do not edit it.
 - `inputbase-intake`: rules for each `samples/inputbase` item before it becomes a Story: module → sample, category, labels, starting status (Draft or Review), and incomplete items to Review at High priority. Read it at the start of the run and follow it in step 2 for every inputbase change.
 - `release-notes-style`: house style for release-note items. Its examples are the reference for step 6c: `.claude/skills/release-notes-style/examples/good.md` is the target, and `.claude/skills/release-notes-style/examples/bad.md` shows what to avoid. Read both at the start of the run.
 
@@ -74,7 +75,7 @@ Never create a ticket to record a category.
 4. **Epic children.** Use the cache rule in Speed rules: only re-read description for keys that changed. For each sample, `searchJiraIssuesUsingJql` with `jql: "parent = <epic>"`, `fields: ["summary", "status"]`, `maxResults: 100`, paged until `isLast`. Then for every child, `getJiraIssue` with `fields: ["description"]`, copying `fields.description` exactly (use `""` if missing). Record `{key, summary, status, description}` per child. If a sample's listing fails twice, leave it out of `epic_children` and report it.
 
 4b. **Types.** For every mapped Story and every child whose key is not served by the cache, call `listJiraIssueComments` (paged with `startAt`). Cached keys reuse their cached `types` entry. Decide the type in this order:
-   1. A writer marker, `rncatdecided` or `rnfinal=`, in the description or a comment. The newest wins, at `high`.
+   1. A writer marker, `rnfinal=`, in the description or a comment. The newest wins, at `high`.
    2. The description's `Type:` line, at `high`.
    3. Otherwise decide from the text with `release-note-categories`, at `medium`. A summary-only item uses evidence `summary only`. A comment that states a different category is a conflict: record the comment's category and show the `Type:` value in the evidence.
    For a Known issue whose summary or description starts with "Fixed" or "Resolved", record `medium` instead of `high`, with evidence `under review: starts with Fixed/Resolved`, even if a writer marker says `known issue`.

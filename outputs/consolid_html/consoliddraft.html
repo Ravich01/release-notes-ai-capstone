@@ -69,6 +69,7 @@
   <li>Super administrators can now assign regional branch managers to manage user password resets, device enrollments, and group memberships strictly within their designated regional branch without exposing global tenant settings. (Super Admins, Regional IT Leads). Action: Define regional scopes in Admin &gt; Organizational Units. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-139" target="_blank" rel="noopener">KAN-139</a>)</li>
   <li>Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration. (Security Admins, Compliance Officers). Action: Configure approval workflows in Security &gt; Privileged Access. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-141" target="_blank" rel="noopener">KAN-141</a>)</li>
   <li>System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard. (Identity Admins, IT Security). Action: Verify notification recipients in Security &gt; SSO Certificates. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-159" target="_blank" rel="noopener">KAN-159</a>)</li>
+  <li>System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (Security Admins, DevOps Leads). Action: Enable key rotation policies in Security &gt; Service Accounts. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-169" target="_blank" rel="noopener">KAN-169</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -80,6 +81,7 @@
   <li>HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager. (HR Operations, System Admins). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-123" target="_blank" rel="noopener">KAN-123</a>)</li>
   <li>Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay. (System Admins, Integration Engineers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-140" target="_blank" rel="noopener">KAN-140</a>)</li>
   <li>The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports. (System Admins). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-160" target="_blank" rel="noopener">KAN-160</a>)</li>
+  <li>Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (Compliance Officers, Security Operations). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-170" target="_blank" rel="noopener">KAN-170</a>)</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
@@ -101,6 +103,7 @@
   <li>Super administrators can now assign regional branch managers to manage user password resets, device enrollments, and group memberships strictly within their designated regional branch without exposing global tenant settings. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-139" target="_blank" rel="noopener">KAN-139</a>, To Do). Action: Define regional scopes in Admin &gt; Organizational Units.</li>
   <li>Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration. (C26, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-141" target="_blank" rel="noopener">KAN-141</a>, To Do). Action: Configure approval workflows in Security &gt; Privileged Access.</li>
   <li>System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-159" target="_blank" rel="noopener">KAN-159</a>, To Do). Action: Verify notification recipients in Security &gt; SSO Certificates.</li>
+  <li>System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (C30, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-169" target="_blank" rel="noopener">KAN-169</a>, To Do). Action: Enable key rotation policies in Security &gt; Service Accounts.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -108,6 +111,7 @@
   <li>HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-123" target="_blank" rel="noopener">KAN-123</a>, To Do). Action: None.</li>
   <li>Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-140" target="_blank" rel="noopener">KAN-140</a>, To Do). Action: None.</li>
   <li>The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-160" target="_blank" rel="noopener">KAN-160</a>, To Do). Action: None.</li>
+  <li>Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (C31, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-170" target="_blank" rel="noopener">KAN-170</a>, To Do). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
@@ -125,6 +129,7 @@
   <li>Customers completing in-store checkouts can now scan a terminal QR code to receive an itemized digital receipt and automatically register serialized electronics for manufacturer warranty tracking without sharing personal email addresses at the counter. (Cashiers, Store Managers). Action: Enable QR receipt prompts in POS Terminal Settings &gt; Customer Receipts. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-143" target="_blank" rel="noopener">KAN-143</a>)</li>
   <li>Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations. (Regional Merchandisers, Store Managers). Action: Enable transfer thresholds in Store Inventory &gt; Rebalancing. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-145" target="_blank" rel="noopener">KAN-145</a>)</li>
   <li>Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels. (Sales Associates, Store Managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-161" target="_blank" rel="noopener">KAN-161</a>)</li>
+  <li>Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (Sales Associates, Store Supervisors). Action: Pair fitting room beacons in Store Operations &gt; Floor Devices. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-171" target="_blank" rel="noopener">KAN-171</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -139,6 +144,7 @@
   <li>Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (Retail administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-85" target="_blank" rel="noopener">KAN-85</a>)</li>
   <li>Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (Store managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-98" target="_blank" rel="noopener">KAN-98</a>)</li>
   <li>Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout. (Store Associates, Cashiers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-129" target="_blank" rel="noopener">KAN-129</a>)</li>
+  <li>Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-176" target="_blank" rel="noopener">KAN-176</a>)</li>
 </ul>
 <h2>Known Issues</h2>
 <ul>
@@ -152,6 +158,7 @@
   <li>Customers completing in-store checkouts can now scan a terminal QR code to receive an itemized digital receipt and automatically register serialized electronics for manufacturer warranty tracking without sharing personal email addresses at the counter. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-143" target="_blank" rel="noopener">KAN-143</a>, To Do). Action: Enable QR receipt prompts in POS Terminal Settings &gt; Customer Receipts.</li>
   <li>Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-145" target="_blank" rel="noopener">KAN-145</a>, To Do). Action: Enable transfer thresholds in Store Inventory &gt; Rebalancing.</li>
   <li>Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-161" target="_blank" rel="noopener">KAN-161</a>, To Do). Action: None.</li>
+  <li>Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-171" target="_blank" rel="noopener">KAN-171</a>, To Do). Action: Pair fitting room beacons in Store Operations &gt; Floor Devices.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -174,6 +181,7 @@
   <li>Capitalized equipment purchases now automatically generate monthly straight-line or declining-balance depreciation journal entries upon asset activation and post directly to designated expense accounts. (Fixed Asset Accountants, Controllers). Action: Assign default asset class lifespans in Finance &gt; Fixed Assets. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-147" target="_blank" rel="noopener">KAN-147</a>)</li>
   <li>Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines. (Expense Auditors, Accounts Payable). Action: Enable OCR matching in Expenses &gt; Card Feeds. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-149" target="_blank" rel="noopener">KAN-149</a>)</li>
   <li>The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached. (Tax Managers, Controllers). Action: Review jurisdiction alerts in Finance &gt; Tax Compliance. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-163" target="_blank" rel="noopener">KAN-163</a>)</li>
+  <li>Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (Senior Accountants, Controllers). Action: Enable auto-reversal flags in General Ledger &gt; Journal Templates. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-172" target="_blank" rel="noopener">KAN-172</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -181,6 +189,7 @@
   <li>Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings. (Staff accountants). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-28" target="_blank" rel="noopener">KAN-28</a>)</li>
   <li>Accounts payable clerks now receive inline warning badges on vendor bills whenever cumulative year-to-date payments approach statutory tax reporting thresholds. (Accounts Payable). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-132" target="_blank" rel="noopener">KAN-132</a>)</li>
   <li>Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view. (Treasury Managers, CFOs). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-150" target="_blank" rel="noopener">KAN-150</a>)</li>
+  <li>The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions. (Treasury Analysts, Controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-173" target="_blank" rel="noopener">KAN-173</a>)</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
@@ -202,11 +211,13 @@
   <li>Capitalized equipment purchases now automatically generate monthly straight-line or declining-balance depreciation journal entries upon asset activation and post directly to designated expense accounts. (C20, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-147" target="_blank" rel="noopener">KAN-147</a>, To Do). Action: Assign default asset class lifespans in Finance &gt; Fixed Assets.</li>
   <li>Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-149" target="_blank" rel="noopener">KAN-149</a>, To Do). Action: Enable OCR matching in Expenses &gt; Card Feeds.</li>
   <li>The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-163" target="_blank" rel="noopener">KAN-163</a>, To Do). Action: Review jurisdiction alerts in Finance &gt; Tax Compliance.</li>
+  <li>Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (C26, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-172" target="_blank" rel="noopener">KAN-172</a>, To Do). Action: Enable auto-reversal flags in General Ledger &gt; Journal Templates.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>Accounts payable clerks now receive inline warning badges on vendor bills whenever cumulative year-to-date payments approach statutory tax reporting thresholds. (C19, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-132" target="_blank" rel="noopener">KAN-132</a>, To Do). Action: None.</li>
   <li>Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-150" target="_blank" rel="noopener">KAN-150</a>, To Do). Action: None.</li>
+  <li>The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-173" target="_blank" rel="noopener">KAN-173</a>, To Do). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
@@ -225,6 +236,7 @@
   <li>Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case. (Support Agents, Returns Coordinators). Action: Configure eligible return windows in Support &gt; Self-Service RMA. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-151" target="_blank" rel="noopener">KAN-151</a>)</li>
   <li>Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (Tier-2 Support Agents, Technical Specialists). Action: Enable co-browsing permissions in Support &gt; Channel Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-153" target="_blank" rel="noopener">KAN-153</a>)</li>
   <li>Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (Support Agents, Team Leads). Action: Enable call transcription in Support &gt; Voice Channels. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-165" target="_blank" rel="noopener">KAN-165</a>)</li>
+  <li>Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (Customer Success Managers, Senior Support Agents). Action: Configure health thresholds in Support &gt; Retention Alerts. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-174" target="_blank" rel="noopener">KAN-174</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -240,6 +252,7 @@
   <li>CSAT Survey Link Expiration. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-114" target="_blank" rel="noopener">KAN-114</a>)</li>
   <li>Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-117" target="_blank" rel="noopener">KAN-117</a>)</li>
   <li>Resolved an issue where regional public holidays configured in the support schedule were ignored when calculating automated out-of-office email replies. (Support Operations, Team Leads). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-154" target="_blank" rel="noopener">KAN-154</a>)</li>
+  <li>Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-177" target="_blank" rel="noopener">KAN-177</a>)</li>
 </ul>
 <h2>Known Issues</h2>
 <ul>
@@ -253,6 +266,7 @@
   <li>Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-151" target="_blank" rel="noopener">KAN-151</a>, To Do). Action: Configure eligible return windows in Support &gt; Self-Service RMA.</li>
   <li>Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-153" target="_blank" rel="noopener">KAN-153</a>, To Do). Action: Enable co-browsing permissions in Support &gt; Channel Settings.</li>
   <li>Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-165" target="_blank" rel="noopener">KAN-165</a>, To Do). Action: Enable call transcription in Support &gt; Voice Channels.</li>
+  <li>Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (C31, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-174" target="_blank" rel="noopener">KAN-174</a>, To Do). Action: Configure health thresholds in Support &gt; Retention Alerts.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -286,6 +300,7 @@
   <li>Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock. (Warehouse Pickers, Quality Assurance Leads). Action: Enable FEFO rules on tracked item categories in Inventory &gt; Lot Controls. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-155" target="_blank" rel="noopener">KAN-155</a>)</li>
   <li>Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores. (Receiving Supervisors, Quality Engineers). Action: Set inspection percentages in Procurement &gt; Vendor Quality. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-157" target="_blank" rel="noopener">KAN-157</a>)</li>
   <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (Cold-Chain Logistics, Quality Assurance). Action: Set temperature thresholds in Warehouse &gt; Telemetry Rules. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-167" target="_blank" rel="noopener">KAN-167</a>)</li>
+  <li>Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (Global Logistics Managers, Import Planners). Action: Enable port risk alerts in Transportation &gt; Ocean Visibility. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-175" target="_blank" rel="noopener">KAN-175</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -304,10 +319,10 @@
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None.</li>
+  <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled. (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-56" target="_blank" rel="noopener">KAN-56</a>)</li>
   <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule. (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-66" target="_blank" rel="noopener">KAN-66</a>)</li>
   <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows. (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-69" target="_blank" rel="noopener">KAN-69</a>)</li>
-  <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None.</li>
+  <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches. (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-70" target="_blank" rel="noopener">KAN-70</a>)</li>
   <li>Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests. (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-101" target="_blank" rel="noopener">KAN-101</a>)</li>
   <li>Split-Shipment Customs Invoice Totals. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-109" target="_blank" rel="noopener">KAN-109</a>)</li>
   <li>Fixed an issue where canceled purchase orders were inadvertently included in vendor on-time delivery metrics, artificially skewing supplier scorecard lead-time averages. (Procurement Specialists, Buyers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-156" target="_blank" rel="noopener">KAN-156</a>)</li>
@@ -317,6 +332,7 @@
 <ul>
   <li>Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-71" target="_blank" rel="noopener">KAN-71</a>)</li>
   <li>Backorder Allocation Queue. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-110" target="_blank" rel="noopener">KAN-110</a>)</li>
+  <li>When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (None). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-178" target="_blank" rel="noopener">KAN-178</a>)</li>
 </ul>
 <h2>Changes in Draft (Jira status: To Do)</h2>
 <h2>What&#x27;s New</h2>
@@ -324,6 +340,7 @@
   <li>The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in Shipping Preferences. (C37, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-135" target="_blank" rel="noopener">KAN-135</a>, To Do). Action: Set carrier priority rules in Shipping Preferences.</li>
   <li>Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock. (C39, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-155" target="_blank" rel="noopener">KAN-155</a>, To Do). Action: Enable FEFO rules on tracked item categories in Inventory &gt; Lot Controls.</li>
   <li>Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores. (C41, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-157" target="_blank" rel="noopener">KAN-157</a>, To Do). Action: Set inspection percentages in Procurement &gt; Vendor Quality.</li>
+  <li>Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (C45, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-175" target="_blank" rel="noopener">KAN-175</a>, To Do). Action: Enable port risk alerts in Transportation &gt; Ocean Visibility.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>

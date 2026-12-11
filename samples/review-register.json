@@ -1,5 +1,5 @@
 {
-  "description": "Every Story moved to Review for a release-notes category decision. A Story stays here until a writer records its final category (rnfinal= or rncatdecided= in a comment or description). Managed by the review-register skill.",
+  "description": "Every Story moved to Review for a release-notes category decision. A Story stays here until a writer records its final category (rnfinal= in a comment or description). Managed by the review-register skill.",
   "entries": [
     {
       "key": "KAN-86",

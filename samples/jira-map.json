@@ -33,7 +33,9 @@
         "C26": "KAN-141",
         "C27": "KAN-142",
         "C28": "KAN-159",
-        "C29": "KAN-160"
+        "C29": "KAN-160",
+        "C30": "KAN-169",
+        "C31": "KAN-170"
       },
       "unmapped": []
     },
@@ -67,7 +69,9 @@
         "C25": "KAN-145",
         "C26": "KAN-146",
         "C27": "KAN-161",
-        "C28": "KAN-162"
+        "C28": "KAN-162",
+        "C29": "KAN-171",
+        "C30": "KAN-176"
       },
       "unmapped": []
     },
@@ -98,18 +102,20 @@
         "C22": "KAN-149",
         "C23": "KAN-150",
         "C24": "KAN-163",
-        "C25": "KAN-164"
+        "C25": "KAN-164",
+        "C26": "KAN-172",
+        "C27": "KAN-173"
       },
       "unmapped": [
         {
-          "key": "KAN-137",
-          "summary": "Consolidation engine now detects matching intercompany receivables and payables",
+          "key": "KAN-138",
+          "summary": "Accounts payable clerks now receive inline warning badges on",
           "status": "To Do",
           "problem": "description has no change JSON (needs at least type, summary, audience, action_required)"
         },
         {
-          "key": "KAN-138",
-          "summary": "Accounts payable clerks now receive inline warning badges on",
+          "key": "KAN-137",
+          "summary": "Consolidation engine now detects matching intercompany receivables and payables",
           "status": "To Do",
           "problem": "description has no change JSON (needs at least type, summary, audience, action_required)"
         }
@@ -147,7 +153,9 @@
         "C27": "KAN-153",
         "C28": "KAN-154",
         "C29": "KAN-165",
-        "C30": "KAN-166"
+        "C30": "KAN-166",
+        "C31": "KAN-174",
+        "C32": "KAN-177"
       },
       "unmapped": []
     },
@@ -197,12 +205,14 @@
         "C41": "KAN-157",
         "C42": "KAN-158",
         "C43": "KAN-167",
-        "C44": "KAN-168"
+        "C44": "KAN-168",
+        "C45": "KAN-175",
+        "C46": "KAN-178"
       },
       "unmapped": []
     }
   },
-  "lastChecked": "2026-12-11T11:25:34Z",
+  "lastChecked": "2026-12-11T14:25:28Z",
   "missing": [],
   "statuses": {
     "KAN-7": "Completed",
@@ -362,6 +372,16 @@
     "KAN-165": "To Do",
     "KAN-166": "To Do",
     "KAN-167": "Review",
-    "KAN-168": "To Do"
+    "KAN-168": "To Do",
+    "KAN-178": "Review",
+    "KAN-177": "Review",
+    "KAN-176": "Review",
+    "KAN-175": "To Do",
+    "KAN-174": "To Do",
+    "KAN-173": "To Do",
+    "KAN-172": "To Do",
+    "KAN-171": "To Do",
+    "KAN-170": "To Do",
+    "KAN-169": "To Do"
   }
 }

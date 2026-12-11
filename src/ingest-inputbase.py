@@ -15,8 +15,8 @@ is supplied, the type is inferred from the item's text and must be confirmed by
 the writer in Review.
 
 Usage:
-    python src/ingest-inputbase.py                # reads samples/inputbase
-    python src/ingest-inputbase.py --input some/file
+    python src/ingest-inputbase.py                # reads samples/inputbase and samples/rag/*.md
+    python src/ingest-inputbase.py --input some/file   # reads only that file
 """
 import argparse
 import difflib
@@ -321,12 +321,14 @@ def sample_for_module(module):
 
 def main():
     p = argparse.ArgumentParser(description="Add inputbase items to the sample changes files.")
-    p.add_argument("--input", default=str(SAMPLES / "inputbase"))
+    p.add_argument("--input", default=None,
+                   help="read only this file. Default: samples/inputbase plus samples/rag/*.md")
     args = p.parse_args()
 
-    items = parse(Path(args.input).read_text(encoding="utf-8"))
-    # Text extracted from PDFs (samples/pdf-inputs) is read the same way; see samples/rag/README.md.
-    if Path(args.input) == SAMPLES / "inputbase":
+    input_path = Path(args.input) if args.input else SAMPLES / "inputbase"
+    items = parse(input_path.read_text(encoding="utf-8"))
+    # Text extracted from PDFs and the Confluence page is read the same way; see samples/rag/README.md.
+    if args.input is None:
         for rag_file in sorted(f for f in (SAMPLES / "rag").glob("*.md") if f.name != "README.md"):
             items.extend(parse(rag_file.read_text(encoding="utf-8")))
     added = skipped = problems = 0

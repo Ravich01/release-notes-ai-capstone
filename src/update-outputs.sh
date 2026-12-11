@@ -21,6 +21,12 @@
 # Usage (from the repo root, in Git Bash):
 #   bash src/update-outputs.sh                  # full sync
 #   bash src/update-outputs.sh --existing-only  # update existing tickets only
+#   bash src/update-outputs.sh --confluence     # step 0 ingests only samples/rag/confluence-2612rnitems.md
+#   bash src/update-outputs.sh --pdf ERN2       # step 0 ingests only samples/rag/ERN2.md
+#
+# --confluence and --pdf need the rag file already written (by Claude, from the
+# Confluence page or the PDF; see handycommands). They skip the samples/inputbase
+# ingest and read only that file, then run the normal sync.
 #
 # Step 2 and 3 always run, even if the agent fails. If the agent fails, the
 # build uses the statuses already stored in samples/jira-map.json.
@@ -30,12 +36,24 @@ cd "$(dirname "$0")/.."
 
 EXISTING_ONLY=0
 NEW_ONLY=0
-for arg in "$@"; do
-  case "$arg" in
+INGEST_FILES=()
+while [ $# -gt 0 ]; do
+  case "$1" in
     --existing-only) EXISTING_ONLY=1 ;;
     --new-only) NEW_ONLY=1 ;;
-    *) echo "Unknown option: $arg (use --existing-only, --new-only or no option)" >&2; exit 2 ;;
+    --confluence) INGEST_FILES+=("samples/rag/confluence-2612rnitems.md") ;;
+    --pdf)
+      [ $# -ge 2 ] || { echo "--pdf needs a name, for example: --pdf ERN2" >&2; exit 2; }
+      INGEST_FILES+=("samples/rag/$2.md")
+      shift
+      ;;
+    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name> or no option)" >&2; exit 2 ;;
   esac
+  shift
+done
+
+for f in "${INGEST_FILES[@]}"; do
+  [ -f "$f" ] || { echo "Missing $f. Write it first (see handycommands)." >&2; exit 2; }
 done
 
 # Headless (-p) runs deny any tool that is not pre-approved, so the agent needs
@@ -43,7 +61,14 @@ done
 # would swallow it.
 status=0
 if [ "$EXISTING_ONLY" -eq 0 ]; then
-  python src/ingest-inputbase.py || echo "WARNING: samples/inputbase has items that were not added. See the CHANGED or SKIP lines above." >&2
+  if [ "${#INGEST_FILES[@]}" -gt 0 ]; then
+    # One source at a time: read only the named rag files, not samples/inputbase.
+    for f in "${INGEST_FILES[@]}"; do
+      python src/ingest-inputbase.py --input "$f" || echo "WARNING: $f has items that were not added. See the CHANGED or SKIP lines above." >&2
+    done
+  else
+    python src/ingest-inputbase.py || echo "WARNING: samples/inputbase has items that were not added. See the CHANGED or SKIP lines above." >&2
+  fi
 fi
 
 if [ "$NEW_ONLY" -eq 1 ]; then

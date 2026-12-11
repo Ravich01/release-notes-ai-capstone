@@ -23,9 +23,9 @@ Source: `SECTION_ORDER` and `CHANGE_TYPES` in `src/run-pipeline.py` and `src/bui
 
 ## Choosing a category
 
-**Highest priority: the writer's confirmation.** If the ticket has a line `"rncatdecided": "<category>"` or `rnfinal=<category>` in its description or in any comment, that value is the category, at `high` confidence. The writer adds these lines. Either marker counts the same. It overrides the `Type:` line, the comments, and the text rules. Use the newest one if there are several. Map the value to the build type using the table above.
+**Highest priority: the writer's confirmation.** If the ticket has a line `rnfinal=<category>` in its description or in any comment, that value is the category, at `high` confidence. The writer adds this line. It overrides the `Type:` line, the comments, and the text rules. Use the newest one if there are several. Map the value to the build type using the table above. Writers may use variants such as `known issues`, `resolved issue`, `what's new`, `enhancements`, `deprecated`, or `breaking changes`; match them with the table in `resolve-category-reviews` ("Accepted writer values").
 
-When the category is hard to tell, use `medium` confidence and say in the report that the writer must confirm it. The writer then adds the `rncatdecided` line. Do not invent the confirmation yourself.
+When the category is hard to tell, use `medium` confidence and say in the report that the writer must confirm it. The writer then adds the `rnfinal=` line. Do not invent the confirmation yourself.
 
 **Next, check the Jira ticket's `Type:` line.** In this project the ticket's type is its release-notes category. The description looks like this:
 
@@ -40,7 +40,7 @@ Take the value after `Type:` as the category and map it to the build type. Write
 
 Keep one category in the description. The `Type:` line is the only place a category is written. Do not repeat a build value such as `Type: feature` or `type: improvement` in any other line, for example in a "Sample: ..." line. If a description has such a leftover, report it, and do not treat it as a second Type line. If it disagrees with the `Type:` line, list it as a conflict.
 
-**A writer marker overrides the `Type:` line.** If the description or any comment has `rnfinal=<category>` or `"rncatdecided": "<category>"`, that category is used even when the `Type:` line says something else. Report the `Type:` line as a conflict, and do not change it. The newest marker wins.
+**A writer marker overrides the `Type:` line.** If the description or any comment has `rnfinal=<category>`, that category is used even when the `Type:` line says something else. Report the `Type:` line as a conflict, and do not change it. The newest marker wins.
 
 If a comment says the category is different from the `Type:` line, report both. Record the category the comment gives, with its quote, and list the `Type:` value as a conflict. Do not silently keep the `Type:` value.
 

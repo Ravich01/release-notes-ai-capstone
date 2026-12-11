@@ -1,6 +1,6 @@
 ---
 name: review-register
-description: Keeps a saved register (samples/review-register.json) of every Story moved to Review for a release-notes category decision. On each check, looks for the writer's final category (rnfinal= or rncatdecided= in a Jira comment or description). Any register Story without a final category that is not in Review, including one moved to Completed, is moved back to Review. Use when adding Stories to the register, or checking the register against Jira.
+description: Keeps a saved register (samples/review-register.json) of every Story moved to Review for a release-notes category decision. On each check, looks for the writer's final category (rnfinal= in a Jira comment or description). Any register Story without a final category that is not in Review, including one moved to Completed, is moved back to Review. Use when adding Stories to the register, or checking the register against Jira.
 ---
 
 # Review Register
@@ -28,12 +28,11 @@ Run everything from the repo root: `D:\release-notes-ai-capstone\release-notes-a
 
 ## The writer's marker
 
-The writer records the final category by adding one of these lines to a comment or the description:
+The writer records the final category by adding this line to a comment or the description:
 
 - `rnfinal=<category>`
-- `"rncatdecided": "<category>"`
 
-Either marker counts the same. If there are several, the newest one wins. The category is one of: New feature, Dropped feature, Improvement, Known issue, Fixed issue. Map it with the `release-note-categories` skill.
+If there are several, the newest one wins. The category is one of: New feature, Dropped feature, Improvement, Known issue, Fixed issue. Map it with the `release-note-categories` skill.
 
 Only the writer adds these markers. No agent writes them, and no agent invents one.
 

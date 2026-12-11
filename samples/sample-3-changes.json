@@ -234,6 +234,30 @@
       "incomplete": false,
       "inputbase_category_inferred": false,
       "jira": "KAN-164"
+    },
+    {
+      "id": "C26",
+      "type": "feature",
+      "summary": "Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication.",
+      "audience": "Senior Accountants, Controllers",
+      "action_required": "Enable auto-reversal flags in General Ledger > Journal Templates",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-172"
+    },
+    {
+      "id": "C27",
+      "type": "improvement",
+      "summary": "The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions.",
+      "audience": "Treasury Analysts, Controllers",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-173"
     }
   ]
 }

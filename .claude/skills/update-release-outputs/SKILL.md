@@ -52,7 +52,7 @@ Use the `release-note-categories` skill for every decision here. Do not decide a
 
 For every Story key in the map and every child under each epic, mapped or not:
 
-1. Look for a writer confirmation, `"rncatdecided": "<category>"` or `rnfinal=<category>`, in the description from Step 2 and in the comments from step 2 below. If one is present, its value (the newest, if several) is the category at `high` confidence, and it overrides everything else. Otherwise, check the description for a `Type:` line. If it has a valid value, that value is the category. Map it with the skill: New feature to `feature`, Dropped feature to `breaking`, Improvement to `improvement`, Known issue to `known_issue`, Fixed issue to `fix`.
+1. Look for a writer confirmation, `rnfinal=<category>`, in the description from Step 2 and in the comments from step 2 below. If one is present, its value (the newest, if several) is the category at `high` confidence, and it overrides everything else. Otherwise, check the description for a `Type:` line. If it has a valid value, that value is the category. Map it with the skill: New feature to `feature`, Dropped feature to `breaking`, Improvement to `improvement`, Known issue to `known_issue`, Fixed issue to `fix`.
 2. Call `listJiraIssueComments` with `issueIdOrKey` and `cloudId` top-level, and page with `startAt` until `isLast` is true.
 3. If there is no valid `Type:` line, decide the category from the description and comments with the skill. A comment that states the item's nature overrides the description, and the newest such comment wins.
 4. If a comment gives a category different from the `Type:` line, record the comment's category and list the `Type:` value as a conflict in the evidence.

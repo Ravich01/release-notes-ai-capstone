@@ -260,6 +260,30 @@
       "incomplete": true,
       "inputbase_category_inferred": false,
       "jira": "KAN-162"
+    },
+    {
+      "id": "C29",
+      "type": "feature",
+      "summary": "Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth.",
+      "audience": "Sales Associates, Store Supervisors",
+      "action_required": "Pair fitting room beacons in Store Operations > Floor Devices",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-171"
+    },
+    {
+      "id": "C30",
+      "type": "fix",
+      "summary": "Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-176"
     }
   ]
 }

@@ -78,7 +78,7 @@
     {
       "id": "C10",
       "type": "fix",
-      "summary": "Fixed inventory allocation locks that remained active after a backordered transfer request was canceled",
+      "summary": "Fixed inventory allocation locks that remained active after a backordered transfer request was canceled.",
       "audience": "Inventory planners",
       "action_required": "None",
       "jira": "KAN-56"
@@ -182,7 +182,7 @@
     {
       "id": "C23",
       "type": "fix",
-      "summary": "Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches",
+      "summary": "Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches.",
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-70"
@@ -409,6 +409,30 @@
       "incomplete": false,
       "inputbase_category_inferred": false,
       "jira": "KAN-168"
+    },
+    {
+      "id": "C45",
+      "type": "feature",
+      "summary": "Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules.",
+      "audience": "Global Logistics Managers, Import Planners",
+      "action_required": "Enable port risk alerts in Transportation > Ocean Visibility",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-175"
+    },
+    {
+      "id": "C46",
+      "type": "known_issue",
+      "summary": "When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet.",
+      "audience": "None",
+      "action_required": "Reprint the hazardous material manifest manually from the Compliance Documents tab.",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-178"
     }
   ]
 }

@@ -6,3 +6,9 @@ bash src/update-outputs.sh --new-only
 bash src/update-html.sh
 
 git push origin docs/readme-use-python:master
+
+# Add Confluence items only. Ask Claude: "add confluence items": read page 1310956 (2612rnitems) into samples/rag/confluence-2612rnitems.md, ingest that file, then create Jira tickets for the new changes (release-notes-updater, Apply fixes and Create missing tickets, only those IDs).
+bash src/update-outputs.sh --confluence
+
+# Add PDF items only. Ask Claude: "add pdf items": read each new PDF in samples/pdf-inputs into samples/rag/<name>.md, register it in samples/rag/processed-pdfs.json, ingest each rag file, then create Jira tickets for the new changes (release-notes-updater, only those IDs).
+bash src/update-outputs.sh --pdf <pdf-name>

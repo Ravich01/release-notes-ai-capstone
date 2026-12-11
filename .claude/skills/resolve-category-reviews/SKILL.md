@@ -15,6 +15,27 @@ This skill resolves what it can by reading the evidence. It never makes up a dec
 
 Run everything from the repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`.
 
+## Accepted writer values
+
+A writer may type the category in several forms. The value after `rnfinal=` is matched to a category as follows.
+
+**Matching.** Lower-case the value. Turn `_` and `-` into spaces. Remove apostrophes and other punctuation. Trim the spaces. Then compare it with the table below, ignoring a final `s` (so `known issues` matches `known issue`). `what's new` and `whats new` both become `whats new`.
+
+| Writer value (any listed form) | Category | Build type |
+|---|---|---|
+| known issue, known issues, known_issue | Known issue | `known_issue` |
+| fixed issue, fixed issues, resolved issue, resolved issues, fix, fixes, bug fix, bug fixes | Fixed issue | `fix` |
+| what's new, whats new, new feature, new features, feature | New feature | `feature` |
+| improvement, improvements, enhancement, enhancements | Improvement | `improvement` |
+| dropped feature, dropped features, breaking change, breaking changes, breaking, deprecated | Dropped feature | `breaking` |
+
+- A value that matches none of these is not a category. Report it with the quote, and leave the Story in Review. Do not guess.
+- These variants are accepted at the same confidence as the marker itself. The Fixed/Resolved rule still applies (see step 3, state C). A Known issue whose opening starts with "Fixed" or "Resolved" stays in Review even when the writer's value is a known-issue variant.
+
+**Cases from the last report:**
+- KAN-33 and KAN-71: the writer's value is `known issues` or `known issue`, which is accepted as Known issue. Both openings start with "Fixed", so both stay in Review (state C) until the writer rewords the opening or changes the category.
+- KAN-116 and KAN-120: no writer marker. They stay in Review (state D) until the writer adds one, for example `rnfinal=New feature` for KAN-116. KAN-120 also needs its cut-off summary fixed first.
+
 ## Sources
 
 - The report: `build-tmp/category-review.json`, or the report the user pasted. If the pasted report is cut off, say which part is missing. Do not guess the rest.
@@ -27,7 +48,7 @@ Run everything from the repo root: `D:\release-notes-ai-capstone\release-notes-a
 
 1. **List the flagged items.** Take every Story in the report that is listed as "not applied", every conflict, and every item marked medium or low confidence. Include each item named under "Category decisions to review" as well.
 
-2. **Read the evidence for each item.** For each Story, read its description and comments. Find the newest writer marker, `rnfinal=<category>` or `"rncatdecided": "<category>"`, and any `Type:` line. Use the exact quote for the evidence.
+2. **Read the evidence for each item.** For each Story, read its description and comments. Find the newest writer marker, `rnfinal=<category>`, and any `Type:` line. Use the exact quote for the evidence.
 
 3. **Sort each item into one state.**
 
@@ -38,15 +59,15 @@ Run everything from the repo root: `D:\release-notes-ai-capstone\release-notes-a
 
    State C also covers a Known issue whose summary or description starts with "Fixed" or "Resolved", even with a `known issue` marker (KAN-71). Keep it in Review and add it to the question list with that reason.
 
-   A comment that states a category without a marker is a conflict, not a decision. For example, "this is not fixed, it will be known issues" is strong evidence, but the writer must still add `rncatdecided` before the build will apply it at high confidence.
+   A comment that states a category without a marker is a conflict, not a decision. For example, "this is not fixed, it will be known issues" is strong evidence, but the writer must still add `rnfinal=` before the build will apply it at high confidence.
 
-4. **Write the writer's question list.** One line per item in state C or D. Give the key, the candidate category, the evidence in a quote, and the marker the writer should add, for example `rncatdecided: Known issue`. Keep it short enough to paste into Jira.
+4. **Write the writer's question list.** One line per item in state C or D. Give the key, the candidate category, the evidence in a quote, and the marker the writer should add, for example `rnfinal=Known issue`. Keep it short enough to paste into Jira.
 
 5. **Re-run the sync when needed.** Only when a state B fix needs it, run the `update-release-outputs` skill. It reads Jira, writes `build-tmp/jira-state.json`, and rebuilds the outputs. Do not edit the outputs or the state file by hand.
 
 ## Rules
 
-- Never write `rnfinal` or `rncatdecided` yourself. Only the writer adds them.
+- Never write `rnfinal=` yourself. Only the writer adds them.
 - Never change a `Type:` line in Jira, and never change a category in a changes file to force it through.
 - Do not raise a text-only decision to high confidence. Only a writer marker, or a `Type:` line that the report has already accepted, gives high confidence.
 - Do not change a Story's status to fix a category problem. Items waiting for the writer stay in Review. The `review-register` skill moves a Story back to Review if someone moved it.

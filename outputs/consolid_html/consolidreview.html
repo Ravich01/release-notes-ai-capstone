@@ -92,6 +92,7 @@
   <li>Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-129" target="_blank" rel="noopener">KAN-129</a>). Action: None.</li>
   <li>When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-130" target="_blank" rel="noopener">KAN-130</a>). Action: Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes.</li>
   <li>When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-162" target="_blank" rel="noopener">KAN-162</a>). Action: None.</li>
+  <li>Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (C30, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-176" target="_blank" rel="noopener">KAN-176</a>). Action: None.</li>
 </ul>
 </details>
 <details id="sample-3-in-review">
@@ -124,6 +125,7 @@
   <li>During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click. (C20, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-116" target="_blank" rel="noopener">KAN-116</a>). Action: None.</li>
   <li>Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-117" target="_blank" rel="noopener">KAN-117</a>). Action: None.</li>
   <li>When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-118" target="_blank" rel="noopener">KAN-118</a>). Action: Configure incident triggers in Chat Widget &gt; Status Rules.</li>
+  <li>Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (C32, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-177" target="_blank" rel="noopener">KAN-177</a>). Action: None.</li>
 </ul>
 </details>
 <details id="sample-5-in-review">
@@ -158,6 +160,7 @@
   <li>Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-119" target="_blank" rel="noopener">KAN-119</a>). Action: Publish dock availability windows in Warehouse Settings &gt; Dock Schedule.</li>
   <li>Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (C36, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-120" target="_blank" rel="noopener">KAN-120</a>). Action: None.</li>
   <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (C43, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-167" target="_blank" rel="noopener">KAN-167</a>). Action: Set temperature thresholds in Warehouse &gt; Telemetry Rules.</li>
+  <li>When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-178" target="_blank" rel="noopener">KAN-178</a>). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.</li>
 </ul>
 </details>
   </div>

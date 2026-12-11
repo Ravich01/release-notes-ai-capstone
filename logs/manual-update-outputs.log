@@ -701,3 +701,19 @@ smefeedback: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-11T14:28:04Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 3 new
+  sample-2 C30 KAN-176 - Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery.
+  sample-4 C32 KAN-177 - Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline.
+  sample-5 C46 KAN-178 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet.
+draft: 7 new
+  sample-1 C30 KAN-169 - System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation.
+  sample-1 C31 KAN-170 - Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation.
+  sample-2 C29 KAN-171 - Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth.
+  sample-3 C26 KAN-172 - Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication.
+  sample-3 C27 KAN-173 - The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions.
+  sample-4 C31 KAN-174 - Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates.
+  sample-5 C45 KAN-175 - Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules.
+

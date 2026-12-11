@@ -278,6 +278,30 @@
       "incomplete": false,
       "inputbase_category_inferred": false,
       "jira": "KAN-160"
+    },
+    {
+      "id": "C30",
+      "type": "feature",
+      "summary": "System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation.",
+      "audience": "Security Admins, DevOps Leads",
+      "action_required": "Enable key rotation policies in Security > Service Accounts",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-169"
+    },
+    {
+      "id": "C31",
+      "type": "improvement",
+      "summary": "Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation.",
+      "audience": "Compliance Officers, Security Operations",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-170"
     }
   ]
 }
