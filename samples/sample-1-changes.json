@@ -146,6 +146,61 @@
       "audience": "System administrators",
       "action_required": "None",
       "jira": "KAN-95"
+    },
+    {
+      "id": "C19",
+      "type": "feature",
+      "summary": "System administrators can now set mandatory expiration lifespans on service account tokens and trigger automated email reminders to token owners 14 days prior to revocation.",
+      "audience": "System Admins, Security Operations",
+      "action_required": "Configure token policies in Security > API Keys",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C20",
+      "type": "improvement",
+      "summary": "System audit trails now record before-and-after values whenever privileged administrators modify user email addresses, tax IDs, or bank routing fields across master records.",
+      "audience": "Compliance Officers, System Admins",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C21",
+      "type": "improvement",
+      "summary": "HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager.",
+      "audience": "HR Operations, System Admins",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C22",
+      "type": "fix",
+      "summary": "Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C23",
+      "type": "known_issue",
+      "summary": "Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without.",
+      "audience": "None",
+      "action_required": "Filter the permission matrix by department group before exporting.",
+      "module": "Admin staff",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
     }
   ]
 }

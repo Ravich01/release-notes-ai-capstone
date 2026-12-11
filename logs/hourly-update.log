@@ -1105,3 +1105,87 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_ht
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
 === 2026-12-11T02:35:58Z end (exit 0) ===
 === 2026-12-11T08:43:56Z start ===
+The sync ran in report-only mode: no Jira writes and no Stories created, since neither `Apply fixes: yes` nor `Create missing tickets: yes` was in the prompt. The only file written is `build-tmp/jira-state.json`. It parses as written, but I could not run my cross-check script because it was denied permission.
+
+Most of the findings are pending changes, and one of them is large. Under the full-stop rule, 83 of 95 Stories would move to Review.
+
+## Per-sample summary
+
+| Sample | Epic | Checked | Created | Children under epic | Pending Jira changes | Errors |
+|---|---|---|---|---|---|---|
+| sample-1 | KAN-4 | 18 | 0 | 18 | 17 moves to Review, 10 priority to High | none |
+| sample-2 | KAN-5 | 17 | 0 | 17 | 13 moves to Review | none |
+| sample-3 | KAN-6 | 17 | 0 | 17 | 15 moves to Review | none |
+| sample-4 | KAN-34 | 14 | 0 | 14 | 14 moves to Review, 2 priority to High | none |
+| sample-5 | KAN-36 | 29 | 0 | 29 | 24 moves to Review, 16 priority to High, 14 summary edits to changes files, 5 bold fixes | none |
+
+`missing` is empty, so every mapped Story was returned by Jira. No orphan Stories were found, so `classify-orphan-stories` has nothing to report.
+
+## Pending changes (not made)
+
+- **Draft to Review (3b):** none. No Story is in Draft.
+- **Due dates (3c):** 95 checked. Three have dates (KAN-42, KAN-104, KAN-105, all 18 Dec, High). 92 have no due date. Violations: 0.
+- **Incomplete headings (3d):** the W-9 heading (KAN-104) and the budget variance heading (KAN-105) are incomplete. Both are already in Review at High, so nothing moves.
+- **Incomplete items (3e):** 28 Stories need Review and High priority.
+  - Missing both `Audience:` and `Action required:`: KAN-58 to KAN-71 and KAN-86 to KAN-95. KAN-66 is already in Review.
+  - Audience only inside a pasted JSON block, with no `Audience:` line: KAN-57, KAN-73, KAN-74, KAN-75. I read this strictly as incomplete. Please confirm.
+  - Priority High for all 28, with no due date set, so no due-date violation.
+- **Bold tags (6b):** KAN-51, KAN-57, KAN-60, KAN-63 and KAN-65 use literal `<b>` tags instead of bold. KAN-57 also has no paragraph break after the heading.
+- **Summary lines (6):** no description lacks a `Summary:` line, so no description edits. The changes files would change for 14 Stories whose `Summary:` text differs from the changes file: KAN-14, 33, 46, 50, 51, 54, 55, 56, 57, 60, 61, 63, 65, 70. KAN-14's changes-file summary also contains an internal URL.
+- **Grammar (6c):** no `grnspell=true` marker exists anywhere. Every item fails rule 2 (full stop) at the end of its Action text, because no Action value ends with a full stop. 82 Summary lines also lack a final full stop. Under the literal reading, 83 Stories move to Review: all except the 12 already in Review. Please confirm whether rule 2 should apply to the Summary sentence only. Even then, 82 would still fail.
+  - No spelling.csv words appear in item text.
+  - KAN-14's Jira heading contains "intenal". That is heading text, not item text, so I did not count it.
+  - Style notes: KAN-42 and KAN-40 use passive voice in Improvement items. KAN-46 and KAN-56 are sentence fragments. KAN-70 is missing a unit noun. KAN-55 has an awkward "due to which" clause. KAN-54 uses "fulfilment", which is not in spelling.csv.
+
+## Review register (step 7)
+
+- **Markers:** KAN-86 has `rnfinal=new feature`, so its `rn_final` would be set to New feature. The other recorded values match their markers.
+- **Back to Review:** 20 register Stories have no marker and are Completed. They would move to Review: KAN-57, 58, 59, 60, 61, 62, 63, 64, 65, 69, 73, and 87 to 95.
+- The register file was not written.
+
+## Category types (step 4b)
+
+- 95 Stories typed. 93 at high confidence and 2 at medium:
+  - KAN-33 (Known issue): its summary starts with "Fixed".
+  - KAN-71 (Known issue): its Jira heading starts with "Fixed".
+- KAN-81 has a leftover "Type: improvement" in its Sample line, which conflicts with its Type line. Its writer marker says fixed issues, so it is typed Fix.
+- KAN-49 and KAN-51 use curly-quoted markers. I treated them as markers.
+- No comment contains `grnspell`.
+
+## Category review (step 8)
+
+`build-tmp/category-review.json` is dated 7 December and is stale. I re-derived the state from current Jira data.
+
+- **Marker present and applied (11):** KAN-24, 26, 49, 51, 67, 68, 70, 74, 75, 81, 86.
+- **Waiting for writer (2):** KAN-33 and KAN-71.
+- **Text-only (0):** the Stories flagged as text-only earlier now have Type lines.
+
+Writer questions:
+1. KAN-33: Known issue is the candidate. Reword the heading and summary so they don't start with "Fixed", or confirm the category.
+2. KAN-71: Known issue is the candidate. Change the heading so it doesn't start with "Fixed", or confirm the category.
+
+## Other notes
+
+- The comments tool was denied permission, so I read comments through the JQL search `comment` field. Results were complete for all 95 Stories.
+- Inputbase item 7 (KAN-102) says `Status: Review`, but Jira shows Completed. No rule moves it, so I left it.
+- The state file lists the 95 statuses and types, with `created` empty, `missing` empty, and the epic children per sample.
+
+## Writes skipped
+
+All Jira writes were skipped: Draft-to-Review moves, due-date edits, priority changes, Review moves, bold fixes, and summary edits. `samples/review-register.json` was not written. No Stories were created.
+[sample-3] C15 (KAN-33) type 'known_issue' at medium confidence: not applied
+[sample-5] C24 (KAN-71) type 'known_issue' at medium confidence: not applied
+[sample-1] completed 17/18; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 8/17; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 7/17; changes with no ticket: 0; unmapped tickets: 0
+[sample-4] completed 13/14; changes with no ticket: 5; unmapped tickets: 0
+[sample-5] completed 24/29; changes with no ticket: 5; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-11T08:50:24Z end (exit 0) ===
+=== 2026-12-11T10:32:46Z start ===

@@ -114,6 +114,97 @@
       "audience": "Support agents",
       "action_required": "None",
       "jira": "KAN-103"
+    },
+    {
+      "id": "C15",
+      "type": "feature",
+      "summary": "Omnichannel Ticket Merge & Split",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-111"
+    },
+    {
+      "id": "C16",
+      "type": "improvement",
+      "summary": "Live SLA Countdown Indicators",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-112"
+    },
+    {
+      "id": "C17",
+      "type": "improvement",
+      "summary": "Canned Response Macro Variables",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-113"
+    },
+    {
+      "id": "C18",
+      "type": "fix",
+      "summary": "CSAT Survey Link Expiration",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-114"
+    },
+    {
+      "id": "C19",
+      "type": "known_issue",
+      "summary": "Escalation Tier Routing",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-115"
+    },
+    {
+      "id": "C20",
+      "type": "feature",
+      "summary": "During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click.",
+      "audience": "Support Agents, Knowledge Managers",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": null,
+      "incomplete": false,
+      "jira": "KAN-116",
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C21",
+      "type": "fix",
+      "summary": "Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-117",
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C22",
+      "type": "improvement",
+      "summary": "When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until.",
+      "audience": "Support Supervisors, Incident Managers",
+      "action_required": "Configure incident triggers in Chat Widget > Status Rules",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-118",
+      "inputbase_category_inferred": false
     }
   ]
 }

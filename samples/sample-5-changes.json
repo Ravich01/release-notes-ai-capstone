@@ -234,6 +234,85 @@
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-101"
+    },
+    {
+      "id": "C30",
+      "type": "feature",
+      "summary": "Automated Carrier Rate Shopping",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-106"
+    },
+    {
+      "id": "C31",
+      "type": "feature",
+      "summary": "Predictive Low-Stock Reorder Alerts",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-107"
+    },
+    {
+      "id": "C32",
+      "type": "improvement",
+      "summary": "Warehouse Bin-Location Barcode Scanning",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-108"
+    },
+    {
+      "id": "C33",
+      "type": "fix",
+      "summary": "Split-Shipment Customs Invoice Totals",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-109"
+    },
+    {
+      "id": "C34",
+      "type": "known_issue",
+      "summary": "Backorder Allocation Queue",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-110"
+    },
+    {
+      "id": "C35",
+      "type": "feature",
+      "summary": "Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts.",
+      "audience": "Receiving Clerks, Logistics Coordinators",
+      "action_required": "Publish dock availability windows in Warehouse Settings > Dock Schedule",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "jira": "KAN-119",
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C36",
+      "type": "improvement",
+      "summary": "Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while.",
+      "audience": "Warehouse Supervisors, Dispatchers",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "jira": "KAN-120",
+      "inputbase_category_inferred": false
     }
   ]
 }

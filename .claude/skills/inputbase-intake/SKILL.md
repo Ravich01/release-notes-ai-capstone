@@ -5,7 +5,9 @@ description: Rules for each item in samples/inputbase before it becomes a Jira S
 
 # Inputbase Intake
 
-`samples/inputbase` is the raw list of release-note items. Each item is a block that starts with `Heading:` and may have `Category Type:`, `Audience:`, `Module:` and `Status:` lines. This skill says how each item is classified before it is added to `samples/<sample>-changes.json` and created in Jira. It decides only; the ingest script and the release-notes-updater agent carry out the decisions.
+`samples/inputbase` is the raw list of release-note items. It supports both `Heading:` blocks with optional `Category Type:`, `Audience:`, `Module:` and `Status:` lines, and Markdown sections whose headings supply category and module context for their items. This skill says how each item is classified before it is added to `samples/<sample>-changes.json` and created in Jira. It decides only; the ingest script and the release-notes-updater agent carry out the decisions.
+
+For Markdown sections, inherit a category from a recognized category heading and a module from the nearest module heading or module suffix. Item text can provide `Audience:` and `Action:` metadata. Do not infer a module from the feature text; an item with no unique module is reported and left out.
 
 Run everything from the repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`.
 
@@ -23,12 +25,13 @@ Every item belongs to exactly one of five modules. Each module is one sample:
 
 - Read the item's `Module:` text and match it to one of these five modules, ignoring case. Accept the full label and the short form in the table: `Supply Chain Support` is `Supply Chain`, and `Admin` or `Admin staff` is `Admin staff`. Also accept a module that matches the product name in the table.
 - The matched module's sample is the item's sample. Its epic is the parent of the new Story.
+- A module written with a spelling mistake is matched to the module it is closest to. For example, `customer supprt` is `Customer Support`, and `supply chian` is `Supply Chain`. The match must be close: the spelling of the module word differs by one or two letters, and only one module fits.
 - If the text matches none of the five modules, or more than one, do not guess. Report the item as unmatched and leave it out of every sample.
 - A module that is missing from the block is unmatched.
 
 ## 2. Classify the release-notes category
 
-- If the block has a `Category Type:` value, map it with `release-note-categories` (New feature, Improvement, Fixed issue, Known issue, Dropped feature) to the build type: `feature`, `improvement`, `fix`, `known_issue`, `breaking`. A value that is not one of the five is an error. Report it and leave the item out.
+- If the block has a `Category Type:` value, or a Markdown section supplies a recognized category heading, map it with `release-note-categories` (New feature, Improvement, Fixed issue, Known issue, Dropped feature) to the build type: `feature`, `improvement`, `fix`, `known_issue`, `breaking`. A value that is not one of the five is an error. Report it and leave the item out.
 - If the block has no `Category Type:`, classify the item from its text with the rules in `release-note-categories`, at `medium` confidence, with the evidence `summary only`. Do not use the first word of the heading as the category.
 - The item is incomplete (step 5), so its writer must confirm the category in Review.
 

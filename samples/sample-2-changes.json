@@ -128,6 +128,61 @@
       "audience": "Store managers",
       "action_required": "None",
       "jira": "KAN-98"
+    },
+    {
+      "id": "C18",
+      "type": "feature",
+      "summary": "Store cashiers now submit end-of-shift till counts without viewing expected system totals beforehand, reducing reconciliation bias and automatically flagging variance discrepancies above regional thresholds.",
+      "audience": "Cashiers, Store Managers",
+      "action_required": "Enable blind close mode in Store Settings > Cash Management",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C19",
+      "type": "feature",
+      "summary": "When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while.",
+      "audience": "Sales Associates, Store Supervisors",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C20",
+      "type": "improvement",
+      "summary": "Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during.",
+      "audience": "Merchandising Teams, Store Operations",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C21",
+      "type": "fix",
+      "summary": "Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C22",
+      "type": "known_issue",
+      "summary": "When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally.",
+      "audience": "None",
+      "action_required": "Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes.",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
     }
   ]
 }

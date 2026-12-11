@@ -62,30 +62,20 @@
 <ul>
   <li>Added dark mode option in Settings (All users). Action: None.</li>
   <li>Added dark mode option in admin system settings (All users). Action: None.</li>
-  <li>Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click (System administrators). Action: None.</li>
-  <li>Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.</li>
-  <li>Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>Faster sign in on slow networks (Mobile users). Action: None.</li>
   <li>Dashboard loads 40% faster for large teams (Team admins). Action: None.</li>
   <li>Improved search relevance (All users). Action: None.</li>
-  <li>Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.</li>
-  <li>Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.</li>
-  <li>Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.</li>
-  <li>Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Fixed dashboard not saving preferences (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-12" target="_blank" rel="noopener">KAN-12</a>)</li>
-  <li>Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-93" target="_blank" rel="noopener">KAN-93</a>)</li>
-  <li>Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-94" target="_blank" rel="noopener">KAN-94</a>)</li>
-  <li>Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-95" target="_blank" rel="noopener">KAN-95</a>)</li>
+  <li>Fixed dashboard not saving preferences (All users). Action: None.</li>
 </ul>
 <h2>Known Issues</h2>
 <ul>
-  <li>Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-13" target="_blank" rel="noopener">KAN-13</a>)</li>
+  <li>Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.</li>
 </ul>
 </details>
 <details id="northwind-retail-module-26-12-release-notes">
@@ -106,9 +96,9 @@
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Fixed incorrect time zone on weekly reports (Analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-17" target="_blank" rel="noopener">KAN-17</a>)</li>
-  <li>Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-81" target="_blank" rel="noopener">KAN-81</a>)</li>
-  <li>Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Store associates). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-84" target="_blank" rel="noopener">KAN-84</a>)</li>
+  <li>Fixed incorrect time zone on weekly reports (Analysts). Action: None.</li>
+  <li>Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.</li>
+  <li>Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Store associates). Action: None.</li>
 </ul>
 </details>
 <details id="northwind-finance-module-26-12-release-notes">
@@ -125,12 +115,8 @@
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-24" target="_blank" rel="noopener">KAN-24</a>)</li>
-  <li>Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-31" target="_blank" rel="noopener">KAN-31</a>)</li>
-</ul>
-<h2>Known Issues</h2>
-<ul>
-  <li>Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-33" target="_blank" rel="noopener">KAN-33</a>)</li>
+  <li>Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None.</li>
+  <li>Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None.</li>
 </ul>
 </details>
 <details id="northwind-customer-support-module-26-12-release-notes">
@@ -140,7 +126,6 @@
   <li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.</li>
   <li>Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None.</li>
   <li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.</li>
-  <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.</li>
   <li>Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion. (Support agents). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
@@ -153,9 +138,9 @@
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-44" target="_blank" rel="noopener">KAN-44</a>)</li>
-  <li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-45" target="_blank" rel="noopener">KAN-45</a>)</li>
-  <li>Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-46" target="_blank" rel="noopener">KAN-46</a>)</li>
+  <li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.</li>
+  <li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.</li>
+  <li>Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.</li>
 </ul>
 </details>
 <details id="northwind-supply-chain-module-26-12-release-notes">
@@ -165,36 +150,20 @@
   <li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.</li>
   <li>Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.</li>
   <li>Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs (Warehouse operators). Action: None.</li>
-  <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours (Logistics coordinators). Action: None.</li>
-  <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies (Procurement specialists). Action: None.</li>
-  <li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings.</li>
-  <li>Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (Inventory planners). Action: None.</li>
-  <li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (Warehouse operators). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.</li>
   <li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.</li>
   <li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.</li>
-  <li>Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (Quality assurance teams). Action: None.</li>
-  <li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags (Warehouse operators). Action: None.</li>
-  <li>Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (Logistics coordinators). Action: Configure carrier free-time thresholds in Freight Rules.</li>
-  <li>Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (Supply chain administrators). Action: Update ERP webhook mapping if consuming batch metadata.</li>
   <li>Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (Procurement specialists). Action: None.</li>
   <li>Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (Logistics coordinators). Action: None.</li>
   <li>Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers (Logistics coordinators). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-54" target="_blank" rel="noopener">KAN-54</a>)</li>
-  <li>Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-55" target="_blank" rel="noopener">KAN-55</a>)</li>
-  <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-56" target="_blank" rel="noopener">KAN-56</a>)</li>
-  <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-69" target="_blank" rel="noopener">KAN-69</a>)</li>
-  <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-70" target="_blank" rel="noopener">KAN-70</a>)</li>
-</ul>
-<h2>Known Issues</h2>
-<ul>
-  <li>Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-71" target="_blank" rel="noopener">KAN-71</a>)</li>
+  <li>Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None.</li>
+  <li>Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None.</li>
 </ul>
 </details>
   </div>

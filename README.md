@@ -44,6 +44,8 @@ bash src/update-outputs.sh
 bash src/update-html.sh
 ```
 
+Before syncing Jira, `update-outputs.sh` imports `samples/inputbase` into the matching `samples/sample-N-changes.json` file. The importer accepts both `Heading:` records and Markdown sections, inheriting category and module context from section headings. Incomplete items are marked for Review; unmatched modules, unsupported categories, and changed duplicate text are reported rather than guessed. The Jira sync can create or update tickets, so the full command has Jira side effects.
+
 ### What `update-outputs.sh` does
 
 `bash src/update-outputs.sh` uses the `release-notes-updater` agent for the Jira steps, then runs two Python scripts. When it runs:

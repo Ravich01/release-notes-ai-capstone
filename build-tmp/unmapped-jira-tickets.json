@@ -1,0 +1,8 @@
+{
+  "generated_by": "manual check",
+  "definition": "A Jira Story or Task is mapped to a release-notes category when it is linked in samples/jira-map.json to a change whose type is one of feature, improvement, fix, known_issue, breaking.",
+  "checked": 105,
+  "mapped": 105,
+  "unmapped_count": 0,
+  "unmapped": []
+}

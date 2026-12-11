@@ -1,76 +1,71 @@
-Heading: Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor.Category Type: Feature
-Audience: Store associates
-Module: Retail
-
-Status: Review
-
-Heading: Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations.Category Type: Improvement
-Audience: Merchandisers
-Module: Retail
-
-Status: Review
-
-Heading: Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions.Category Type: Fix
-Audience: Store managers
-Module: Retail
-
-Status: Review
-
-Heading: Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit.Category Type: Feature
-Audience: Logistics coordinators
-Module: Supply Chain Support
 
 
-Status: Review
+## What’s New?
 
-Heading: Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance.Category Type: Improvement
-Audience: Procurement specialists
-Module: Supply Chain Support
+### Automated Dock Door Appointment Scheduling - supply chain
+Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (**Audience:** Receiving Clerks, Logistics Coordinators | **Action:** Publish dock availability windows in *Warehouse Settings > Dock Schedule*.)
 
-Status: Review
+### AI-Suggested Knowledge Base Article Linking -customer support
+During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click. (**Audience:** Support Agents, Knowledge Managers | **Action:** None.)
 
+## Enhancements
+ 
+### Cross-Docking ASN Auto-Allocation -supply chain
+Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (**Audience:** Warehouse Supervisors, Dispatchers | **Action:** None.)
 
+### Proactive Outage Banner Injection in Live Chat -customer supprt
+When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (**Audience:** Support Supervisors, Incident Managers | **Action:** Configure incident triggers in *Chat Widget > Status Rules*.)
 
+## Bug Fixes -customer support
 
+**Customer Portal Attachment Preview Timeout:** Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (**Action:** None.)
 
-Heading: Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests.Category Type: Fix
-Audience: Warehouse operators
-Module: Supply Chain Support
-Status: Review
+## Admin Staff Updates
 
+### What’s New?
 
-Heading: Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion.Category Type: Feature
-Audience: Support agents
-Module: Customer Support
-Status: Review
+#### Scoped API Token Expiration & Rotation Alerts
+System administrators can now set mandatory expiration lifespans on service account tokens and trigger automated email reminders to token owners 14 days prior to revocation. (**Audience:** System Admins, Security Operations | **Action:** Configure token policies in *Security > API Keys*.)
 
+### Enhancements
 
-Heading: Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session.Category Type: Fix
-Audience: Support agents
-Module: Customer Support
+#### Granular Field-Level Audit Logging
+System audit trails now record before-and-after values whenever privileged administrators modify user email addresses, tax IDs, or bank routing fields across master records. (**Audience:** Compliance Officers, System Admins | **Action:** None.)
 
-Heading: Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status synci
-Audience: Accounts payable specialists
-Module: Finance
+#### Bulk User Offboarding & Asset Handover
+HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager. (**Audience:** HR Operations, System Admins | **Action:** None.)
 
-Heading: Fixed multi-department budget variance reports 
-Audience: Financial planners
-Module: Finance
-Status: Completed
+### Bug Fixes
 
+**Custom Login Domain SSO Redirect Loop:** Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (**Action:** None.)
 
-### Supply Chain Management (SCM) — 5 Entries
-1. **Automated Carrier Rate Shopping** *(What’s New)* — Freight quotes, LTL/parcel carriers, bills of lading, and dispatchers.
-2. **Predictive Low-Stock Reorder Alerts** *(What’s New)* — Warehouse inventory thresholds, demand velocity, and inventory planners/buyers. *(Contains incomplete sentence #1)*
-3. **Warehouse Bin-Location Barcode Scanning** *(Enhancements)* — Mobile handheld scanners, bin-to-bin transfers, putaway, and distribution centers.
-4. **Split-Shipment Customs Invoice Totals** *(Bug Fixes)* — Commercial invoices, declared values, and international containers.
-5. **Backorder Allocation Queue** *(Known Issues)* — Purchase order stock, stock reservations, and the Allocation Workbench. *(Contains incomplete sentence #4)*
+### Known Issues
+
+#### High-Volume Permission Matrix Export
+Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without. **Workaround:** Filter the permission matrix by department group before exporting.
 
 ---
 
-### Customer Support — 5 Entries
-1. **Omnichannel Ticket Merge & Split** *(What’s New)* — Customer inquiries across email/chat/social, child cases, and support agents.
-2. **Live SLA Countdown Indicators** *(Enhancements)* — Ticket queues, SLA breach badges, and support supervisors.
-3. **Canned Response Macro Variables** *(Enhancements)* — Agent reply macros, tracking links, and ticket surges. *(Contains incomplete sentence #2)*
-4. **CSAT Survey Link Expiration** *(Bug Fixes)* — Post-resolution customer satisfaction survey links. *(Contains incomplete sentence #3)*
-5. **Escalation Tier Routing** *(Known Issues)* — Tier-2 specialist queues, triage, and on-call escalation routing.
+## Retail Module Updates
+
+### What’s New?
+
+#### Automated POS Cash Drawer Blind Close
+Store cashiers now submit end-of-shift till counts without viewing expected system totals beforehand, reducing reconciliation bias and automatically flagging variance discrepancies above regional thresholds. (**Audience:** Cashiers, Store Managers | **Action:** Enable blind close mode in *Store Settings > Cash Management*.)
+
+#### Mobile Endless-Aisle Out-of-Stock Ordering
+When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while. (**Audience:** Sales Associates, Store Supervisors | **Action:** None.)
+
+### Enhancements
+
+#### Automated Shelf-Edge Electronic Label Sync
+Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (**Audience:** Merchandising Teams, Store Operations | **Action:** None.)
+
+### Bug Fixes
+
+**Promotional BOGO Bundle Discount Rounding:** Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout. (**Action:** None.)
+
+### Known Issues
+
+#### Offline Store Loyalty Point Sync
+When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. **Workaround:** Run the *Loyalty Sync Reconciliation* utility from the back-office terminal once internet connectivity stabilizes.

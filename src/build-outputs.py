@@ -50,6 +50,13 @@ def norm(text):
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
+def shown(text):
+    """The summary as it appears in the outputs: always ends with a full stop.
+    The changes file and Jira keep the text as written."""
+    text = text.rstrip()
+    return text if text.endswith((".", "!", "?")) else text + "."
+
+
 def changes_path(sample):
     return SAMPLES / f"{sample}-changes.json"
 
@@ -272,7 +279,7 @@ def tag_lines(text, pairs):
     pairs is a list of (change, key). The render step turns each tag into a link.
     The tag is an HTML comment, so it does not show in rendered markdown.
     """
-    prefixes = [(rp.fix(f"- {c['summary']} ({c['audience']})."), key) for c, key in pairs]
+    prefixes = [(rp.fix(f"- {shown(c['summary'])} ({c['audience']})."), key) for c, key in pairs]
     out = []
     for line in text.split("\n"):
         for prefix, key in prefixes:
@@ -330,7 +337,7 @@ def build_sample(sample, info, statuses):
     # Grouped by change type, the same way as the SMEFeedback section.
     draft_lines = []
     for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
-        items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}, To Do). Action: {action(c)}"
+        items = [f"- {shown(c['summary'])} ({c['id']}, {stories[c['id']]}, To Do). Action: {action(c)}"
                  for c in to_do if c["type"] == kind]
         if items:
             draft_lines += [f"## {heading}", *items, ""]
@@ -342,7 +349,7 @@ def build_sample(sample, info, statuses):
     # Grouped by change type, with the same headings as the other files.
     progress_lines = []
     for kind, heading in [("breaking", "Breaking Changes")] + rp.SECTION_ORDER:
-        items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}"
+        items = [f"- {shown(c['summary'])} ({c['id']}, {stories[c['id']]}). Action: {action(c)}"
                  for c in in_progress if c["type"] == kind]
         if items:
             progress_lines += [f"## {heading}", *items, ""]
@@ -351,7 +358,7 @@ def build_sample(sample, info, statuses):
     (sdir / f"{sample}-smefeedback.md").write_text(f"# {sample} SMEFeedback\n\n{progress_body}\n", encoding="utf-8")
 
     # Review: the Review section only, without a Quality Score.
-    review_items = [f"- {c['summary']} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]
+    review_items = [f"- {shown(c['summary'])} ({c['id']}, {stories[c['id']]}). Action: {action(c)}" for c in in_review]
     review_text = f"# {sample} In Review\n\n## Changes in Review (Jira status: Review)\n{bullets(review_items)}\n"
     (sdir / f"{sample}-review.md").write_text(review_text, encoding="utf-8")
 
