@@ -62,7 +62,6 @@
 <summary>Northwind Admin Staff Module 26.12 Release Notes (In Draft)</summary>
 <h2>What&#x27;s New</h2>
 <ul>
-  <li>Added dark mode option in Settings (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-7" target="_blank" rel="noopener">KAN-7</a>)</li>
   <li>Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click (System administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-86" target="_blank" rel="noopener">KAN-86</a>)</li>
 </ul>
 <h2>Fixed Issues</h2>
@@ -78,16 +77,19 @@
 <ul>
   <li>Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers (Store associates). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-77" target="_blank" rel="noopener">KAN-77</a>)</li>
   <li>Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels (Merchandisers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-78" target="_blank" rel="noopener">KAN-78</a>)</li>
+  <li>Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (Store associates). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-96" target="_blank" rel="noopener">KAN-96</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags (Store managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-80" target="_blank" rel="noopener">KAN-80</a>)</li>
   <li>End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift (Store managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-82" target="_blank" rel="noopener">KAN-82</a>)</li>
+  <li>Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations. (Merchandisers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-97" target="_blank" rel="noopener">KAN-97</a>)</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
   <li>Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout (Store associates). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-83" target="_blank" rel="noopener">KAN-83</a>)</li>
   <li>Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (Retail administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-85" target="_blank" rel="noopener">KAN-85</a>)</li>
+  <li>Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (Store managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-98" target="_blank" rel="noopener">KAN-98</a>)</li>
 </ul>
 <h2>Changes in Draft (Jira status: To Do)</h2>
 <h2>What&#x27;s New</h2>
@@ -112,6 +114,7 @@
   <li>Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals (Accounts payable specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-19" target="_blank" rel="noopener">KAN-19</a>)</li>
   <li>Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements (Treasury analysts). Action: Connect corporate bank feeds in Treasury Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-20" target="_blank" rel="noopener">KAN-20</a>)</li>
   <li>Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations (Finance controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-22" target="_blank" rel="noopener">KAN-22</a>)</li>
+  <li>Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing. (Accounts payable specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-104" target="_blank" rel="noopener">KAN-104</a>)</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
@@ -123,6 +126,7 @@
   <li>Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports (Accounts receivable specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-29" target="_blank" rel="noopener">KAN-29</a>)</li>
   <li>Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end (Staff accountants). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-30" target="_blank" rel="noopener">KAN-30</a>)</li>
   <li>Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars (Finance controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-32" target="_blank" rel="noopener">KAN-32</a>)</li>
+  <li>Fixed multi-department budget variance reports (Financial planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-105" target="_blank" rel="noopener">KAN-105</a>)</li>
 </ul>
 <h2>Changes in Draft (Jira status: To Do)</h2>
 <h2>What&#x27;s New</h2>
@@ -145,18 +149,31 @@
 </details>
 <details id="northwind-customer-support-module-26-12-release-notes-in-draft">
 <summary>Northwind Customer Support Module 26.12 Release Notes (In Draft)</summary>
+<h2>Fixed Issues</h2>
+<ul>
+  <li>Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-103" target="_blank" rel="noopener">KAN-103</a>)</li>
+</ul>
 <h2>Changes in Draft (Jira status: To Do)</h2>
-<p>None.</p>
+<h2>Fixed Issues</h2>
+<ul>
+  <li>Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-103" target="_blank" rel="noopener">KAN-103</a>, To Do). Action: None.</li>
+</ul>
 </details>
 <details id="northwind-supply-chain-module-26-12-release-notes-in-draft">
 <summary>Northwind Supply Chain Module 26.12 Release Notes (In Draft)</summary>
+<h2>What&#x27;s New</h2>
+<ul>
+  <li>Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit. (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-99" target="_blank" rel="noopener">KAN-99</a>)</li>
+</ul>
 <h2>Improvements</h2>
 <ul>
   <li>Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-53" target="_blank" rel="noopener">KAN-53</a>)</li>
+  <li>Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance. (Procurement specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-100" target="_blank" rel="noopener">KAN-100</a>)</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
   <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-66" target="_blank" rel="noopener">KAN-66</a>)</li>
+  <li>Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests. (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-101" target="_blank" rel="noopener">KAN-101</a>)</li>
 </ul>
 <h2>Changes in Draft (Jira status: To Do)</h2>
 <p>None.</p>

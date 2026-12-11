@@ -104,6 +104,30 @@
       "summary": "Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages",
       "audience": "Retail administrators",
       "action_required": "None"
+    },
+    {
+      "id": "C15",
+      "type": "feature",
+      "summary": "Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor.",
+      "audience": "Store associates",
+      "action_required": "None",
+      "jira": "KAN-96"
+    },
+    {
+      "id": "C16",
+      "type": "improvement",
+      "summary": "Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations.",
+      "audience": "Merchandisers",
+      "action_required": "None",
+      "jira": "KAN-97"
+    },
+    {
+      "id": "C17",
+      "type": "fix",
+      "summary": "Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions.",
+      "audience": "Store managers",
+      "action_required": "None",
+      "jira": "KAN-98"
     }
   ]
 }

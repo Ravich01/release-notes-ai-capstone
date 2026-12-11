@@ -210,6 +210,30 @@
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-75"
+    },
+    {
+      "id": "C27",
+      "type": "feature",
+      "summary": "Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit.",
+      "audience": "Logistics coordinators",
+      "action_required": "None",
+      "jira": "KAN-99"
+    },
+    {
+      "id": "C28",
+      "type": "improvement",
+      "summary": "Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance.",
+      "audience": "Procurement specialists",
+      "action_required": "None",
+      "jira": "KAN-100"
+    },
+    {
+      "id": "C29",
+      "type": "fix",
+      "summary": "Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests.",
+      "audience": "Warehouse operators",
+      "action_required": "None",
+      "jira": "KAN-101"
     }
   ]
 }

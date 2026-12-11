@@ -1,6 +1,7 @@
 # Northwind Admin Staff Module 26.12 Release Notes
 
 ## What's New
+- Added dark mode option in Settings (All users). Action: None. <!--jira:KAN-7-->
 - Added dark mode option in admin system settings (All users). Action: None. <!--jira:KAN-8-->
 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings. <!--jira:KAN-87-->
 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None. <!--jira:KAN-88-->

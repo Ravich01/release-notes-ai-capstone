@@ -1,0 +1,5 @@
+
+bash src/update-outputs.sh
+bash src/update-html.sh
+
+git push origin docs/readme-use-python:master

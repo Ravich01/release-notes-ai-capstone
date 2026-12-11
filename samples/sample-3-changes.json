@@ -122,6 +122,22 @@
       "audience": "Finance administrators",
       "action_required": "None",
       "jira": "KAN-33"
+    },
+    {
+      "id": "C16",
+      "type": "feature",
+      "summary": "Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing.",
+      "audience": "Accounts payable specialists",
+      "action_required": "None",
+      "jira": "KAN-104"
+    },
+    {
+      "id": "C17",
+      "type": "fix",
+      "summary": "Fixed multi-department budget variance reports",
+      "audience": "Financial planners",
+      "action_required": "None",
+      "jira": "KAN-105"
     }
   ]
 }

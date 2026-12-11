@@ -1,0 +1,96 @@
+Heading: Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor.Category Type: Feature
+Audience: Store associates
+Module: Retail
+
+Status: Review
+
+Heading: Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations.Category Type: Improvement
+Audience: Merchandisers
+Module: Retail
+
+Status: Review
+
+Heading: Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions.Category Type: Fix
+Audience: Store managers
+Module: Retail
+
+Status: Review
+
+Heading: Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit.Category Type: Feature
+Audience: Logistics coordinators
+Module: Supply Chain Support
+
+
+Status: Review
+
+Heading: Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance.Category Type: Improvement
+Audience: Procurement specialists
+Module: Supply Chain Support
+
+Status: Review
+
+
+
+
+
+Heading: Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests.Category Type: Fix
+Audience: Warehouse operators
+Module: Supply Chain Support
+Status: Review
+
+
+Heading: Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion.Category Type: Feature
+Audience: Support agents
+Module: Customer Support
+Status: Review
+
+
+Heading: Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session.Category Type: Fix
+Audience: Support agents
+Module: Customer Support
+
+Heading: Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status synci
+Audience: Accounts payable specialists
+Module: Finance
+
+Heading: Fixed multi-department budget variance reports 
+Audience: Financial planners
+Module: Finance
+Status: Completed
+
+
+## What’s New?
+
+### Automated Carrier Rate Shopping
+The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in *Shipping Preferences*. (**Audience:** Logistics Coordinators, Warehouse Leads | **Action:** Set carrier priority rules in *Shipping Preferences*.)
+
+### Omnichannel Ticket Merge & Split
+Support agents can now merge duplicate customer inquiries from email, live chat, and social channels into a single chronological thread, or split multi-issue tickets into separate child cases without losing attachment history. (**Audience:** Support Agents, Team Leads | **Action:** None.)
+
+### Predictive Low-Stock Reorder Alerts
+When warehouse inventory drops below the dynamic safety threshold calculated from trailing 30-day demand velocity, the system automatically. (**Audience:** Inventory Planners, Buyers | **Action:** Review threshold multipliers in *Inventory Settings*.)
+
+## Enhancements
+
+### Live SLA Countdown Indicators
+Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration. (**Audience:** Support Agents, Supervisors | **Action:** None.)
+
+### Warehouse Bin-Location Barcode Scanning
+Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers. (**Audience:** Warehouse Operators | **Action:** Update handheld app to v4.2.)
+
+### Canned Response Macro Variables
+Agents inserting reply macros can now pull dynamic order tracking links and estimated delivery dates directly from linked fulfillment records, which saves time during peak ticket surges and. (**Audience:** Customer Support Representatives | **Action:** None.)
+
+## Bug Fixes
+
+**Split-Shipment Customs Invoice Totals:** Fixed an issue where commercial invoice subtotals miscalculated declared values when a single sales order shipped across multiple international containers. (**Action:** None.)
+
+**CSAT Survey Link Expiration:** Resolved a bug causing post-resolution customer satisfaction links to expire after 2 hours instead of the configured 72-hour window. (**Action:** None.)
+
+## Known Issues
+
+### Backorder Allocation Queue
+When multiple high-priority orders compete for incoming purchase order stock on the same arrival date, the auto-allocation engine occasionally. **Workaround:** Manually assign stock reservations in the *Allocation Workbench* until the patch is deployed.
+
+### Escalation Tier Routing
+Tickets tagged with both `Billing` and `Urgent` bypass Tier-2 specialist queues and route directly to general triage when submitted outside business hours, leaving overnight escalations unassigned until the morning shift. **Workaround:** Use the standalone `Billing-Urgent` tag to trigger on-call routing.

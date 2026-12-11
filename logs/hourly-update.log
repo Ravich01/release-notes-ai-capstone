@@ -971,3 +971,136 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_ht
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
 === 2026-12-11T01:28:40Z end (exit 0) ===
+=== 2026-12-11T02:33:04Z start ===
+The sync is partly done. `build-tmp/jira-state.json` is written, but comment reads were blocked, so every type is recorded at medium confidence and the build will not apply any of them. I stopped after step 5 as you asked, so steps 6 to 10 did not run. No Jira writes were made, since `Apply fixes: yes` was not in the prompt.
+
+**Per sample** (no tickets created; `Create missing tickets: no`)
+
+| Sample | Epic | Stories checked | Children under epic |
+|---|---|---|---|
+| sample-1 | KAN-4 | 18 | 18 |
+| sample-2 | KAN-5 | 14 | 14 |
+| sample-3 | KAN-6 | 15 | 15 |
+| sample-4 | KAN-34 | 12 | 12 |
+| sample-5 | KAN-36 | 26 | 26 |
+
+- **Statuses:** all 85 mapped keys came back, so `missing` is empty.
+- **Draft to Review (3b):** no Story is in Draft, so there are no pending moves.
+- **Due dates (3b/3c):** only KAN-42 has a due date (High, 2026-12-18), which is within its limit. No violations.
+
+**Blocked: comments (4b).** `listJiraIssueComments` needs a permission that was not granted. I did not work around it with another tool. Because writer markers in comments could override a description type, I recorded every type from the description `Type:` line at medium confidence, with the evidence "comments not read". Re-running with comment access would let the high-confidence rules apply.
+
+**Type flags for the writer or a rerun:**
+- **KAN-81:** conflict. The description says `Type: Fixed issue` but also says `type: improvement`, and the text reads as a feature. Recorded as fix at medium.
+- **KAN-33:** known issue whose summary starts with "Fixed". Recorded as known_issue at medium, under review.
+- **KAN-67, KAN-68:** `Type: Improvement` but the text starts with "Resolved" or "Fixed". Recorded as improvement, following the description line.
+
+**Not run (after step 5):**
+- Step 6, summary check: not run.
+- Step 6b, bold tags: candidates visible in descriptions are KAN-51, KAN-57, KAN-60, KAN-63 and KAN-65, which contain `<b>` tags. Not checked.
+- Step 6c, grammar and spelling: not run.
+- Step 7, review-register: not run.
+- Step 8, resolve-category-reviews: not run.
+- Step 9, orphan Stories: not run.
+
+**Other notes:**
+- I did not validate the JSON. A Python check needed approval and was declined, so please run a parse check before the build.
+- `epic_children` is keyed by sample, each with `epic` and `children`, and each child has `key`, `summary`, `status` and `description`. Descriptions were copied from Jira, but trailing spaces and non-breaking spaces may not match byte for byte.
+[sample-1] C1 (KAN-7) type 'feature' at medium confidence: not applied
+[sample-1] C2 (KAN-8) type 'feature' at medium confidence: not applied
+[sample-1] C3 (KAN-9) type 'improvement' at medium confidence: not applied
+[sample-1] C4 (KAN-10) type 'improvement' at medium confidence: not applied
+[sample-1] C5 (KAN-11) type 'fix' at medium confidence: not applied
+[sample-1] C6 (KAN-12) type 'fix' at medium confidence: not applied
+[sample-1] C7 (KAN-13) type 'known_issue' at medium confidence: not applied
+[sample-1] C8 (KAN-14) type 'improvement' at medium confidence: not applied
+[sample-1] C9 (KAN-86) type 'feature' at medium confidence: not applied
+[sample-1] C10 (KAN-87) type 'feature' at medium confidence: not applied
+[sample-1] C11 (KAN-88) type 'feature' at medium confidence: not applied
+[sample-1] C12 (KAN-89) type 'improvement' at medium confidence: not applied
+[sample-1] C13 (KAN-90) type 'improvement' at medium confidence: not applied
+[sample-1] C14 (KAN-91) type 'improvement' at medium confidence: not applied
+[sample-1] C15 (KAN-92) type 'improvement' at medium confidence: not applied
+[sample-1] C16 (KAN-93) type 'fix' at medium confidence: not applied
+[sample-1] C17 (KAN-94) type 'fix' at medium confidence: not applied
+[sample-1] C18 (KAN-95) type 'fix' at medium confidence: not applied
+[sample-2] C1 (KAN-15) type 'breaking' at medium confidence: not applied
+[sample-2] C2 (KAN-16) type 'feature' at medium confidence: not applied
+[sample-2] C3 (KAN-17) type 'fix' at medium confidence: not applied
+[sample-2] C4 (KAN-18) type 'improvement' at medium confidence: not applied
+[sample-2] C6 (KAN-76) type 'feature' at medium confidence: not applied
+[sample-2] C5 (KAN-77) type 'feature' at medium confidence: not applied
+[sample-2] C7 (KAN-78) type 'feature' at medium confidence: not applied
+[sample-2] C8 (KAN-79) type 'improvement' at medium confidence: not applied
+[sample-2] C9 (KAN-80) type 'improvement' at medium confidence: not applied
+[sample-2] C10 (KAN-81) type 'fix' at medium confidence: not applied
+[sample-2] C11 (KAN-82) type 'improvement' at medium confidence: not applied
+[sample-2] C12 (KAN-83) type 'fix' at medium confidence: not applied
+[sample-2] C13 (KAN-84) type 'fix' at medium confidence: not applied
+[sample-2] C14 (KAN-85) type 'fix' at medium confidence: not applied
+[sample-3] C1 (KAN-19) type 'feature' at medium confidence: not applied
+[sample-3] C2 (KAN-20) type 'feature' at medium confidence: not applied
+[sample-3] C3 (KAN-21) type 'feature' at medium confidence: not applied
+[sample-3] C4 (KAN-22) type 'feature' at medium confidence: not applied
+[sample-3] C5 (KAN-23) type 'feature' at medium confidence: not applied
+[sample-3] C6 (KAN-24) type 'fix' at medium confidence: not applied
+[sample-3] C7 (KAN-25) type 'improvement' at medium confidence: not applied
+[sample-3] C8 (KAN-26) type 'improvement' at medium confidence: not applied
+[sample-3] C9 (KAN-27) type 'improvement' at medium confidence: not applied
+[sample-3] C10 (KAN-28) type 'improvement' at medium confidence: not applied
+[sample-3] C11 (KAN-29) type 'fix' at medium confidence: not applied
+[sample-3] C12 (KAN-30) type 'fix' at medium confidence: not applied
+[sample-3] C13 (KAN-31) type 'fix' at medium confidence: not applied
+[sample-3] C14 (KAN-32) type 'fix' at medium confidence: not applied
+[sample-3] C15 (KAN-33) type 'known_issue' at medium confidence: not applied
+[sample-4] C1 (KAN-37) type 'feature' at medium confidence: not applied
+[sample-4] C2 (KAN-38) type 'feature' at medium confidence: not applied
+[sample-4] C3 (KAN-39) type 'feature' at medium confidence: not applied
+[sample-4] C4 (KAN-40) type 'improvement' at medium confidence: not applied
+[sample-4] C5 (KAN-41) type 'improvement' at medium confidence: not applied
+[sample-4] C6 (KAN-42) type 'improvement' at medium confidence: not applied
+[sample-4] C7 (KAN-43) type 'improvement' at medium confidence: not applied
+[sample-4] C8 (KAN-44) type 'fix' at medium confidence: not applied
+[sample-4] C9 (KAN-45) type 'fix' at medium confidence: not applied
+[sample-4] C10 (KAN-46) type 'fix' at medium confidence: not applied
+[sample-4] C11 (KAN-73) type 'feature' at medium confidence: not applied
+[sample-4] C12 (KAN-74) type 'improvement' at medium confidence: not applied
+[sample-5] C1 (KAN-47) type 'feature' at medium confidence: not applied
+[sample-5] C2 (KAN-48) type 'feature' at medium confidence: not applied
+[sample-5] C3 (KAN-49) type 'improvement' at medium confidence: not applied
+[sample-5] C4 (KAN-50) type 'feature' at medium confidence: not applied
+[sample-5] C5 (KAN-51) type 'improvement' at medium confidence: not applied
+[sample-5] C6 (KAN-52) type 'improvement' at medium confidence: not applied
+[sample-5] C7 (KAN-53) type 'improvement' at medium confidence: not applied
+[sample-5] C8 (KAN-54) type 'fix' at medium confidence: not applied
+[sample-5] C9 (KAN-55) type 'fix' at medium confidence: not applied
+[sample-5] C10 (KAN-56) type 'fix' at medium confidence: not applied
+[sample-5] C25 (KAN-57) type 'feature' at medium confidence: not applied
+[sample-5] C11 (KAN-58) type 'feature' at medium confidence: not applied
+[sample-5] C12 (KAN-59) type 'feature' at medium confidence: not applied
+[sample-5] C13 (KAN-60) type 'feature' at medium confidence: not applied
+[sample-5] C14 (KAN-61) type 'improvement' at medium confidence: not applied
+[sample-5] C15 (KAN-62) type 'improvement' at medium confidence: not applied
+[sample-5] C16 (KAN-63) type 'improvement' at medium confidence: not applied
+[sample-5] C17 (KAN-64) type 'feature' at medium confidence: not applied
+[sample-5] C18 (KAN-65) type 'improvement' at medium confidence: not applied
+[sample-5] C19 (KAN-66) type 'fix' at medium confidence: not applied
+[sample-5] C20 (KAN-67) type 'improvement' at medium confidence: not applied
+[sample-5] C21 (KAN-68) type 'improvement' at medium confidence: not applied
+[sample-5] C22 (KAN-69) type 'fix' at medium confidence: not applied
+[sample-5] C23 (KAN-70) type 'fix' at medium confidence: not applied
+[sample-5] C24 (KAN-71) type 'known_issue' at medium confidence: not applied
+[sample-5] C26 (KAN-75) type 'improvement' at medium confidence: not applied
+[sample-1] completed 15/18; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 8/14; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 7/15; changes with no ticket: 0; unmapped tickets: 0
+[sample-4] completed 12/12; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 24/26; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-11T02:35:58Z end (exit 0) ===

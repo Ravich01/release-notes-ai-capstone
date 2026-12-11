@@ -98,6 +98,22 @@
       "audience": "Support agents",
       "action_required": "None",
       "jira": "KAN-74"
+    },
+    {
+      "id": "C13",
+      "type": "feature",
+      "summary": "Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion.",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-102"
+    },
+    {
+      "id": "C14",
+      "type": "fix",
+      "summary": "Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session.",
+      "audience": "Support agents",
+      "action_required": "None",
+      "jira": "KAN-103"
     }
   ]
 }

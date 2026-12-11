@@ -42,7 +42,10 @@
         "C11": "KAN-82",
         "C12": "KAN-83",
         "C13": "KAN-84",
-        "C14": "KAN-85"
+        "C14": "KAN-85",
+        "C15": "KAN-96",
+        "C16": "KAN-97",
+        "C17": "KAN-98"
       },
       "unmapped": []
     },
@@ -63,7 +66,9 @@
         "C12": "KAN-30",
         "C13": "KAN-31",
         "C14": "KAN-32",
-        "C15": "KAN-33"
+        "C15": "KAN-33",
+        "C16": "KAN-104",
+        "C17": "KAN-105"
       },
       "unmapped": []
     },
@@ -81,7 +86,9 @@
         "C9": "KAN-45",
         "C10": "KAN-46",
         "C11": "KAN-73",
-        "C12": "KAN-74"
+        "C12": "KAN-74",
+        "C13": "KAN-102",
+        "C14": "KAN-103"
       },
       "unmapped": []
     },
@@ -113,15 +120,18 @@
         "C22": "KAN-69",
         "C23": "KAN-70",
         "C24": "KAN-71",
-        "C26": "KAN-75"
+        "C26": "KAN-75",
+        "C27": "KAN-99",
+        "C28": "KAN-100",
+        "C29": "KAN-101"
       },
       "unmapped": []
     }
   },
-  "lastChecked": "2026-12-11T01:24:51Z",
+  "lastChecked": "2026-12-11T05:28:25Z",
   "missing": [],
   "statuses": {
-    "KAN-7": "Review",
+    "KAN-7": "Completed",
     "KAN-8": "Completed",
     "KAN-9": "Completed",
     "KAN-10": "Completed",
@@ -153,6 +163,9 @@
     "KAN-83": "To Do",
     "KAN-84": "Completed",
     "KAN-85": "Review",
+    "KAN-96": "Review",
+    "KAN-97": "Review",
+    "KAN-98": "Review",
     "KAN-19": "To Do",
     "KAN-20": "To Do",
     "KAN-21": "Completed",
@@ -168,6 +181,8 @@
     "KAN-31": "Completed",
     "KAN-32": "To Do",
     "KAN-33": "Completed",
+    "KAN-104": "Review",
+    "KAN-105": "Review",
     "KAN-37": "Completed",
     "KAN-38": "Completed",
     "KAN-39": "Completed",
@@ -180,6 +195,8 @@
     "KAN-46": "Completed",
     "KAN-73": "Completed",
     "KAN-74": "Completed",
+    "KAN-102": "Completed",
+    "KAN-103": "To Do",
     "KAN-47": "Completed",
     "KAN-48": "Completed",
     "KAN-49": "Completed",
@@ -205,6 +222,9 @@
     "KAN-69": "Completed",
     "KAN-70": "Completed",
     "KAN-71": "Completed",
-    "KAN-75": "Completed"
+    "KAN-75": "Completed",
+    "KAN-99": "Review",
+    "KAN-100": "Review",
+    "KAN-101": "Review"
   }
 }
