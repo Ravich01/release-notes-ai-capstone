@@ -10,6 +10,7 @@ Usage:
 """
 import argparse
 import html
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -176,12 +177,83 @@ pageSearch.addEventListener('input', () => {
   pageCount.textContent = searching ? total + (total === 1 ? ' match' : ' matches') : '';
 });
 """
+INCOMPLETE_JSON = ROOT / "outputs" / "incomplete-sentences.json"
+# A finished sentence never ends on one of these words. A sentence that does was cut off.
+DANGLING_ENDINGS = {
+    "during", "while", "before", "after", "until", "without", "when", "where", "of", "the", "a", "an",
+    "and", "or", "to", "with", "by", "from", "for", "on", "in", "at", "into", "if", "that", "which",
+    "than", "as", "between", "across", "instead", "despite", "including", "among",
+}
+# Sentences the word rule cannot see, because they have no main verb. Found by the
+# release-notes-updater check. Add a key here when the writer confirms another one.
+NO_VERB_KEYS = {
+    "KAN-46": "no main verb: the sentence is a noun phrase",
+}
+# A bullet on consolidreview.md: "- <sentence>. (C13, KAN-90). Action: ..."
+REVIEW_LINE = re.compile(r"^- (.*) \((C\d+), (KAN-\d+)\)\. Action:")
+
+
+def module_name(sample):
+    """The module shown for a sample, for example 'Northwind Admin staff Module'."""
+    product = json.loads((ROOT / "samples" / f"{sample}-changes.json").read_text(encoding="utf-8"))["product"]
+    spec = importlib.util.spec_from_file_location("build_outputs", ROOT / "src" / "build-outputs.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    return build.display_product(product)
+
+
+def incomplete_sentences():
+    """Items on the review page whose sentence is cut off or has no main verb, grouped by module."""
+    md = (CONSOLI_MD / "consolidreview.md").read_text(encoding="utf-8")
+    modules, sample = [], None
+    for line in md.splitlines():
+        heading = re.match(r"# (sample-\d+)\b", line)
+        if heading:
+            sample = heading.group(1)
+            continue
+        match = REVIEW_LINE.match(line)
+        if not match or sample is None:
+            continue
+        text, change_id, key = match.groups()
+        words = text.rstrip(".").split()
+        last = words[-1].lower().strip(",;:") if words else ""
+        if last in DANGLING_ENDINGS:
+            reason = f"cut off after '{last}'"
+        elif key in NO_VERB_KEYS:
+            reason = NO_VERB_KEYS[key]
+        else:
+            continue
+        if not modules or modules[-1]["sample"] != sample:
+            modules.append({"module": module_name(sample), "sample": sample, "items": []})
+        modules[-1]["items"].append({"key": key, "change_id": change_id, "text": text, "reason": reason})
+    return modules
+
+
+def incomplete_section(modules):
+    """The review page section: every incomplete item, grouped by module."""
+    if not modules:
+        return ""
+    total = sum(len(m["items"]) for m in modules)
+    parts = [f'<details id="incomplete-sentences">\n<summary>Incomplete Sentences ({total})</summary>']
+    for m in modules:
+        parts.append(f"<h2>{html.escape(m['module'])}</h2>\n<ul>")
+        for item in m["items"]:
+            parts.append(
+                f"  <li>{linkify(item['text'])} ({ticket_link(item['key'])}, {html.escape(item['change_id'])}) "
+                f"<em>{html.escape(item['reason'])}</em></li>"
+            )
+        parts.append("</ul>")
+    parts.append("</details>")
+    return "\n".join(parts)
+
+
 LIVE_FILE = "livecomplete.html"
 LIVE_BUTTON = f'    <button onclick="window.open(\'{LIVE_FILE}\', \'_blank\')">Open {LIVE_FILE}</button>\n'
 
 
-def render(md_path, live=False):
-    """Render one consolidated markdown file. live=True gives the live page (see md_to_body)."""
+def render(md_path, live=False, extra=""):
+    """Render one consolidated markdown file. live=True gives the live page (see md_to_body).
+    extra is HTML added after the product sections."""
     md = md_path.read_text(encoding="utf-8")
     sections = split_sections(md)
     title = sections[0][0] if sections else md_path.stem
@@ -194,6 +266,8 @@ def render(md_path, live=False):
         )
     else:
         content = '<p class="empty">No completed changes.</p>'
+    if extra:
+        content = f"{content}\n{extra}"
     status = STATUS_LABELS.get(md_path.stem)
     status_line = f'  <div class="status">{html.escape(status)}</div>\n' if status else ""
     # The complete page links to the live page. The live page does not link back.
@@ -264,10 +338,16 @@ def main():
         stale.unlink()
         print(f"Removed {stale}")
 
+    # Incomplete sentences: a JSON worklist for the writer, and a section on the review page.
+    modules = incomplete_sentences()
+    INCOMPLETE_JSON.write_text(json.dumps({"modules": modules}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {INCOMPLETE_JSON} ({sum(len(m['items']) for m in modules)} items)")
+
     for stem in CONSOLIDATED_MD:
         source = CONSOLI_MD / f"{stem}.md"
         target = out / f"{stem}.html"
-        target.write_text(render(source), encoding="utf-8")
+        extra = incomplete_section(modules) if stem == "consolidreview" else ""
+        target.write_text(render(source, extra=extra), encoding="utf-8")
         print(f"Wrote {target}")
 
     live = out / LIVE_FILE

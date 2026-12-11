@@ -717,3 +717,23 @@ draft: 7 new
   sample-4 C31 KAN-174 - Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates.
   sample-5 C45 KAN-175 - Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules.
 
+=== 2026-12-11T14:40:33Z update-outputs (manual) ===
+completed: 6 new
+  sample-1 C5 KAN-11 - Fixed crash when exporting empty reports (NW-988).
+  sample-1 C9 KAN-86 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click.
+  sample-1 C10 KAN-87 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes.
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
+  sample-1 C12 KAN-89 - Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range.
+  sample-1 C16 KAN-93 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs.
+smefeedback: 0 new
+review: 1 new
+  sample-4 C10 KAN-46 - The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.
+draft: 0 new
+
+=== 2026-12-11T14:45:40Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C12 KAN-59 - Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies.
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+

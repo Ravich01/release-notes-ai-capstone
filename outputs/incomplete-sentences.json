@@ -1,0 +1,76 @@
+{
+  "modules": [
+    {
+      "module": "Northwind Admin Staff Module",
+      "sample": "sample-1",
+      "items": [
+        {
+          "key": "KAN-125",
+          "change_id": "C23",
+          "text": "Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without.",
+          "reason": "cut off after 'without'"
+        }
+      ]
+    },
+    {
+      "module": "Northwind Retail Module",
+      "sample": "sample-2",
+      "items": [
+        {
+          "key": "KAN-127",
+          "change_id": "C19",
+          "text": "When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while.",
+          "reason": "cut off after 'while'"
+        },
+        {
+          "key": "KAN-128",
+          "change_id": "C20",
+          "text": "Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during.",
+          "reason": "cut off after 'during'"
+        },
+        {
+          "key": "KAN-162",
+          "change_id": "C28",
+          "text": "When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before.",
+          "reason": "cut off after 'before'"
+        }
+      ]
+    },
+    {
+      "module": "Northwind Customer Support Module",
+      "sample": "sample-4",
+      "items": [
+        {
+          "key": "KAN-46",
+          "change_id": "C10",
+          "text": "The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.",
+          "reason": "no main verb: the sentence is a noun phrase"
+        },
+        {
+          "key": "KAN-118",
+          "change_id": "C22",
+          "text": "When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until.",
+          "reason": "cut off after 'until'"
+        }
+      ]
+    },
+    {
+      "module": "Northwind Supply Chain Module",
+      "sample": "sample-5",
+      "items": [
+        {
+          "key": "KAN-120",
+          "change_id": "C36",
+          "text": "Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while.",
+          "reason": "cut off after 'while'"
+        },
+        {
+          "key": "KAN-167",
+          "change_id": "C43",
+          "text": "IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during.",
+          "reason": "cut off after 'during'"
+        }
+      ]
+    }
+  ]
+}
