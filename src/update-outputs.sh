@@ -17,12 +17,17 @@
 #      samples/jira-map.json and the changes files, then rebuilds every
 #      output markdown file under outputs/.
 #   3. Runs src/render-html.py. This writes the four consolidated HTML files.
+#   4. If a --pdf-* option is used, writes the selected consolidated PDF after
+#      the normal sync and output rebuild.
 #
 # Usage (from the repo root, in Git Bash):
 #   bash src/update-outputs.sh                  # full sync
 #   bash src/update-outputs.sh --existing-only  # update existing tickets only
 #   bash src/update-outputs.sh --confluence     # step 0 ingests only samples/rag/confluence-2612rnitems.md
 #   bash src/update-outputs.sh --pdf ERN2       # step 0 ingests only samples/rag/ERN2.md
+#   bash src/update-outputs.sh --pdf-complete   # full update, then replace consolidcomplete.pdf
+#   bash src/update-outputs.sh --pdf-review     # full update, then replace consolidreview.pdf
+#   bash src/update-outputs.sh --pdf-smefeedback # full update, then replace consolismefeedback.pdf
 #
 # --confluence and --pdf need the rag file already written (by Claude, from the
 # Confluence page or the PDF; see handycommands). They skip the samples/inputbase
@@ -37,17 +42,21 @@ cd "$(dirname "$0")/.."
 EXISTING_ONLY=0
 NEW_ONLY=0
 INGEST_FILES=()
+PDF_TYPES=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --existing-only) EXISTING_ONLY=1 ;;
     --new-only) NEW_ONLY=1 ;;
     --confluence) INGEST_FILES+=("samples/rag/confluence-2612rnitems.md") ;;
+    --pdf-complete) PDF_TYPES+=("complete") ;;
+    --pdf-review) PDF_TYPES+=("review") ;;
+    --pdf-smefeedback) PDF_TYPES+=("smefeedback") ;;
     --pdf)
       [ $# -ge 2 ] || { echo "--pdf needs a name, for example: --pdf ERN2" >&2; exit 2; }
       INGEST_FILES+=("samples/rag/$2.md")
       shift
       ;;
-    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name> or no option)" >&2; exit 2 ;;
+    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name>, --pdf-complete, --pdf-review, --pdf-smefeedback or no option)" >&2; exit 2 ;;
   esac
   shift
 done
@@ -86,6 +95,10 @@ claude -p "$PROMPT" \
 
 python src/build-outputs.py --log logs/manual-update-outputs.log || exit 1
 python src/render-html.py || exit 1
+
+for pdf_type in "${PDF_TYPES[@]}"; do
+  python src/render-pdf.py "$pdf_type" || exit 1
+done
 
 if [ "$status" -ne 0 ]; then
   echo "WARNING: release-notes-updater exited with status $status. Outputs were rebuilt from the last known Jira state." >&2

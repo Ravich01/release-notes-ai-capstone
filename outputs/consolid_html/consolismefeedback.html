@@ -39,6 +39,18 @@
   summary::-webkit-details-marker { display: none; }
   summary::before { content: "\25B8"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
   details[open] > summary::before { transform: rotate(90deg); }
+  @media print {
+    body { background: #fff; }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); }
+    main { max-width: none; margin: 1rem 0; padding: 0; }
+    .toolbar, footer { display: none; }
+    .card { box-shadow: none; padding: 0; }
+    details, li { break-inside: avoid-page; }
+    h2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+  /* Bold only where the text has <b>. Headings, summaries, links and labels are normal weight. */
+  body * { font-weight: 400 !important; }
+  body b { font-weight: 700 !important; }
 </style>
 </head>
 <body>
@@ -85,6 +97,7 @@
 function setAll(open) {
   document.querySelectorAll('details').forEach(d => d.open = open);
 }
+if (new URLSearchParams(location.search).has('print')) setAll(true);
 // Opened from a search result: open that product section and scroll to it.
 if (location.hash) {
   const target = document.getElementById(location.hash.slice(1));

@@ -41,8 +41,18 @@ One command refreshes everything: it runs the pipeline for every `samples/*-chan
 
 ```bash
 bash src/update-outputs.sh
+bash src/update-outputs.sh --pdf-complete
+bash src/update-outputs.sh --pdf-review
+bash src/update-outputs.sh --pdf-smefeedback
+bash src/generate-pdf.sh complete
+bash src/generate-pdf.sh review
+bash src/generate-pdf.sh smefeedback
 bash src/update-html.sh
 ```
+
+Each `--pdf-complete`, `--pdf-review`, and `--pdf-smefeedback` command runs the normal update, including its Jira sync and Markdown/HTML rebuild, then replaces only the selected PDF in `outputs/consolid_pdf/`. No Draft PDF is generated. These commands require Google Chrome or Chromium.
+
+The `bash src/generate-pdf.sh <type>` commands generate a PDF from the existing consolidated Markdown. They refresh HTML but do not call `update-outputs.sh`, sync Jira, or rebuild/modify the Markdown files. Supported types are `complete`, `review`, and `smefeedback`.
 
 Before syncing Jira, `update-outputs.sh` imports `samples/inputbase` into the matching `samples/sample-N-changes.json` file. The importer accepts both `Heading:` records and Markdown sections, inheriting category and module context from section headings. Incomplete items are marked for Review; unmatched modules, unsupported categories, and changed duplicate text are reported rather than guessed. The Jira sync can create or update tickets, so the full command has Jira side effects.
 
@@ -60,6 +70,8 @@ Before syncing Jira, `update-outputs.sh` imports `samples/inputbase` into the ma
    6. Rebuilds the four consolidated markdown files in `outputs/consoli_md/`: `consolidcomplete.md`, `consolidreview.md`, `consoliddraft.md`, and `consolismefeedback.md`.
 3. `src/render-html.py` runs and writes the four consolidated HTML pages. It does not open them.
 4. If the agent failed, it prints a warning. Steps 2 and 3 still run, using the statuses already stored in `jira-map.json`, and the script exits with the agent's exit status.
+
+The `--pdf-complete`, `--pdf-review`, and `--pdf-smefeedback` options add PDF generation to the normal update: after the Jira sync and Markdown/HTML rebuild, the command replaces only the requested PDF.
 
 ### Update HTML only
 

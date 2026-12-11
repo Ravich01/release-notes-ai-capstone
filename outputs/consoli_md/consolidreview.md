@@ -1,9 +1,13 @@
 # sample-1 In Review
 
 ## Changes in Review (Jira status: Review)
+- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes. (C10, KAN-87). Action: Connect HRIS directory sync in Identity Settings.
+- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (C11, KAN-88). Action: None.
+- Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range. (C12, KAN-89). Action: None.
 - Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles. (C13, KAN-90). Action: None.
 - Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed. (C14, KAN-91). Action: Set inactivity threshold in License Management.
 - Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking. (C15, KAN-92). Action: None.
+- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs. (C16, KAN-93). Action: None.
 - Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes. (C17, KAN-94). Action: None.
 - Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, KAN-95). Action: None.
 - Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, KAN-124). Action: None.
@@ -16,7 +20,6 @@
 - Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout. (C12, KAN-83). Action: None.
 - Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (C14, KAN-85). Action: None.
 - Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (C15, KAN-96). Action: None.
-- Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations. (C16, KAN-97). Action: None.
 - Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (C17, KAN-98). Action: None.
 - When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while. (C19, KAN-127). Action: None.
 - Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (C20, KAN-128). Action: None.
@@ -43,7 +46,6 @@
 # sample-4 In Review
 
 ## Changes in Review (Jira status: Review)
-- The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (C10, KAN-46). Action: None.
 - Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation. (C11, KAN-73). Action: None.
 - Omnichannel Ticket Merge & Split. (C15, KAN-111). Action: None.
 - Live SLA Countdown Indicators. (C16, KAN-112). Action: None.
@@ -61,6 +63,7 @@
 - Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints. (C7, KAN-53). Action: None.
 - Fixed inventory allocation locks that remained active after a backordered transfer request was canceled. (C10, KAN-56). Action: None.
 - Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours. (C11, KAN-58). Action: None.
+- Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies. (C12, KAN-59). Action: None.
 - Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch. (C13, KAN-60). Action: Enable HS Code Pre-Check in Compliance Settings.
 - The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds. (C14, KAN-61). Action: None.
 - Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags. (C15, KAN-62). Action: None.
@@ -84,5 +87,4 @@
 - Backorder Allocation Queue. (C34, KAN-110). Action: None.
 - Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, KAN-119). Action: Publish dock availability windows in Warehouse Settings > Dock Schedule.
 - Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (C36, KAN-120). Action: None.
-- IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (C43, KAN-167). Action: Set temperature thresholds in Warehouse > Telemetry Rules.
 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, KAN-178). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.

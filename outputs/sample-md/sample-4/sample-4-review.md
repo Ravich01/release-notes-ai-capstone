@@ -1,7 +1,6 @@
 # sample-4 In Review
 
 ## Changes in Review (Jira status: Review)
-- The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (C10, KAN-46). Action: None.
 - Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation. (C11, KAN-73). Action: None.
 - Omnichannel Ticket Merge & Split. (C15, KAN-111). Action: None.
 - Live SLA Countdown Indicators. (C16, KAN-112). Action: None.

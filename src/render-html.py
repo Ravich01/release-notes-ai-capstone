@@ -9,6 +9,7 @@ Usage:
     python src/render-html.py --out some/dir  # write the HTML elsewhere
 """
 import argparse
+import functools
 import html
 import importlib.util
 import json
@@ -59,6 +60,18 @@ STYLE = """
   summary::-webkit-details-marker { display: none; }
   summary::before { content: "\\25B8"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
   details[open] > summary::before { transform: rotate(90deg); }
+  @media print {
+    body { background: #fff; }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); }
+    main { max-width: none; margin: 1rem 0; padding: 0; }
+    .toolbar, footer { display: none; }
+    .card { box-shadow: none; padding: 0; }
+    details, li { break-inside: avoid-page; }
+    h2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+  /* Bold only where the text has <b>. Headings, summaries, links and labels are normal weight. */
+  body * { font-weight: 400 !important; }
+  body b { font-weight: 700 !important; }
 """
 
 
@@ -73,6 +86,11 @@ def ticket_link(key):
     return f'<a href="{JIRA_BROWSE}/{key}" target="_blank" rel="noopener">{key}</a>'
 
 
+def escape_text(text):
+    """Escape text, but let <b> and </b> through as real bold tags. They are the only bold in the HTML."""
+    return html.escape(text).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+
+
 def linkify(text, linked=True):
     """Escape text, then turn each KAN-n ticket key into a link to Jira.
 
@@ -82,10 +100,10 @@ def linkify(text, linked=True):
     "(KAN-n)" text are removed.
     """
     if not linked:
-        return html.escape(TICKET_REF.sub("", JIRA_TAG.sub("", text)).strip())
+        return escape_text(TICKET_REF.sub("", JIRA_TAG.sub("", text)).strip())
     tag = JIRA_TAG.search(text)
     text = JIRA_TAG.sub("", text)
-    body = TICKET_KEY.sub(lambda m: ticket_link(m.group(1)), html.escape(text))
+    body = TICKET_KEY.sub(lambda m: ticket_link(m.group(1)), escape_text(text))
     if tag and not TICKET_KEY.search(text):
         body += f" ({ticket_link(tag.group(1))})"
     return body
@@ -202,9 +220,50 @@ def module_name(sample):
     return build.display_product(product)
 
 
+JIRA_CACHE = ROOT / "build-tmp" / "jira-cache.json"
+# The writer's marker: the sentence has been rephrased and is correct. Set in the Jira description.
+REPHRASE_MARKER = re.compile(r"\brephrase\s*=\s*true\b", re.IGNORECASE)
+
+
+def rephrased_keys():
+    """Stories whose Jira description has rephrase=true (from the last full sync's cache)."""
+    if not JIRA_CACHE.exists():
+        return set()
+    cache = json.loads(JIRA_CACHE.read_text(encoding="utf-8"))
+    return {key for key, entry in cache.items() if REPHRASE_MARKER.search(entry.get("description") or "")}
+
+
+GRAMMAR_FILE = ROOT / "build-tmp" / "grammar-check.json"
+
+
+@functools.lru_cache(maxsize=None)
+def grammar_module():
+    """src/run-pipeline.py, loaded for its grammar_checks rules (capital, full stop, Action, spelling.csv)."""
+    spec = importlib.util.spec_from_file_location("run_pipeline", ROOT / "src" / "run-pipeline.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def grammar_problems(line):
+    """Short reasons for the grammar and spelling problems in one bullet, from the build's check."""
+    return [fail.split(": ", 1)[0] for fail in grammar_module().grammar_checks(line)[1]]
+
+
+def updater_grammar():
+    """Grammar and spelling findings the release-notes-updater saved (step 6c): {key: [reason, ...]}."""
+    if not GRAMMAR_FILE.exists():
+        return {}
+    return json.loads(GRAMMAR_FILE.read_text(encoding="utf-8"))
+
+
 def incomplete_sentences():
-    """Items on the review page whose sentence is cut off or has no main verb, grouped by module."""
+    """Review items whose sentence is cut off or has no main verb, or that fail the grammar and
+    spelling check, grouped by module. Items the writer marked rephrase=true are correct now, so
+    they are left out."""
     md = (CONSOLI_MD / "consolidreview.md").read_text(encoding="utf-8")
+    done = rephrased_keys()
+    from_updater = updater_grammar()
     modules, sample = [], None
     for line in md.splitlines():
         heading = re.match(r"# (sample-\d+)\b", line)
@@ -215,17 +274,24 @@ def incomplete_sentences():
         if not match or sample is None:
             continue
         text, change_id, key = match.groups()
+        if key in done:
+            continue
+        reasons = []
         words = text.rstrip(".").split()
         last = words[-1].lower().strip(",;:") if words else ""
         if last in DANGLING_ENDINGS:
-            reason = f"cut off after '{last}'"
-        elif key in NO_VERB_KEYS:
-            reason = NO_VERB_KEYS[key]
-        else:
+            reasons.append(f"cut off after '{last}'")
+        if key in NO_VERB_KEYS:
+            reasons.append(NO_VERB_KEYS[key])
+        reasons += grammar_problems(line)
+        reasons += from_updater.get(key, [])
+        if not reasons:
             continue
         if not modules or modules[-1]["sample"] != sample:
             modules.append({"module": module_name(sample), "sample": sample, "items": []})
-        modules[-1]["items"].append({"key": key, "change_id": change_id, "text": text, "reason": reason})
+        modules[-1]["items"].append({
+            "key": key, "change_id": change_id, "text": text, "reason": "; ".join(dict.fromkeys(reasons)),
+        })
     return modules
 
 
@@ -234,7 +300,7 @@ def incomplete_section(modules):
     if not modules:
         return ""
     total = sum(len(m["items"]) for m in modules)
-    parts = [f'<details id="incomplete-sentences">\n<summary>Incomplete Sentences ({total})</summary>']
+    parts = [f'<details id="incomplete-sentences">\n<summary>Incomplete Sentences and Grammar Checks ({total})</summary>']
     for m in modules:
         parts.append(f"<h2>{html.escape(m['module'])}</h2>\n<ul>")
         for item in m["items"]:
@@ -306,6 +372,7 @@ def render(md_path, live=False, extra=""):
 function setAll(open) {{
   document.querySelectorAll('details').forEach(d => d.open = open);
 }}
+if (new URLSearchParams(location.search).has('print')) setAll(true);
 // Opened from a search result: open that product section and scroll to it.
 if (location.hash) {{
   const target = document.getElementById(location.hash.slice(1));
@@ -442,6 +509,9 @@ INDEX_STYLE = """
     .grid { grid-template-columns: 1fr; }
     .card { aspect-ratio: auto; min-height: 180px; }
   }
+  /* Bold only where the text has <b>. */
+  body * { font-weight: 400 !important; }
+  body b { font-weight: 700 !important; }
 """
 
 # The command that refreshes Jira status and rebuilds every output. The page only copies it.

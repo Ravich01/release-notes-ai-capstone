@@ -16,3 +16,4 @@
 ## Fixed
 - Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients. (Support agents). Action: None. <!--jira:KAN-44-->
 - Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues. (Support administrators). Action: None. <!--jira:KAN-45-->
+- The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (Support agents). Action: None. <!--jira:KAN-46-->

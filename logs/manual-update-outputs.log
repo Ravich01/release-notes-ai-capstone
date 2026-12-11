@@ -737,3 +737,34 @@ smefeedback: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-11T15:11:51Z update-outputs (manual) ===
+completed: 5 new
+  sample-2 C19 KAN-127 - When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while.
+  sample-2 C28 KAN-162 - When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before.
+  sample-4 C10 KAN-46 - The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.
+  sample-4 C22 KAN-118 - When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until.
+  sample-5 C43 KAN-167 - IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during.
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-11T16:45:40Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 8 new
+  sample-1 C10 KAN-87 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes.
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
+  sample-1 C12 KAN-89 - Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range.
+  sample-1 C16 KAN-93 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs.
+  sample-2 C19 KAN-127 - When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while.
+  sample-2 C28 KAN-162 - When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before.
+  sample-4 C22 KAN-118 - When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until.
+  sample-5 C12 KAN-59 - Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies.
+draft: 0 new
+
+=== 2026-12-11T16:46:36Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+

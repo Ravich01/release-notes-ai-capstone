@@ -39,6 +39,18 @@
   summary::-webkit-details-marker { display: none; }
   summary::before { content: "\25B8"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
   details[open] > summary::before { transform: rotate(90deg); }
+  @media print {
+    body { background: #fff; }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); }
+    main { max-width: none; margin: 1rem 0; padding: 0; }
+    .toolbar, footer { display: none; }
+    .card { box-shadow: none; padding: 0; }
+    details, li { break-inside: avoid-page; }
+    h2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+  /* Bold only where the text has <b>. Headings, summaries, links and labels are normal weight. */
+  body * { font-weight: 400 !important; }
+  body b { font-weight: 700 !important; }
 </style>
 </head>
 <body>
@@ -62,9 +74,13 @@
 <summary>sample-1 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <ul>
+  <li>Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes. (C10, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-87" target="_blank" rel="noopener">KAN-87</a>). Action: Connect HRIS directory sync in Identity Settings.</li>
+  <li>Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (C11, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-88" target="_blank" rel="noopener">KAN-88</a>). Action: None.</li>
+  <li>Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range. (C12, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-89" target="_blank" rel="noopener">KAN-89</a>). Action: None.</li>
   <li>Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles. (C13, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-90" target="_blank" rel="noopener">KAN-90</a>). Action: None.</li>
   <li>Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-91" target="_blank" rel="noopener">KAN-91</a>). Action: Set inactivity threshold in License Management.</li>
   <li>Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-92" target="_blank" rel="noopener">KAN-92</a>). Action: None.</li>
+  <li>Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs. (C16, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-93" target="_blank" rel="noopener">KAN-93</a>). Action: None.</li>
   <li>Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes. (C17, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-94" target="_blank" rel="noopener">KAN-94</a>). Action: None.</li>
   <li>Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-95" target="_blank" rel="noopener">KAN-95</a>). Action: None.</li>
   <li>Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-124" target="_blank" rel="noopener">KAN-124</a>). Action: None.</li>
@@ -79,7 +95,6 @@
   <li>Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout. (C12, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-83" target="_blank" rel="noopener">KAN-83</a>). Action: None.</li>
   <li>Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-85" target="_blank" rel="noopener">KAN-85</a>). Action: None.</li>
   <li>Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-96" target="_blank" rel="noopener">KAN-96</a>). Action: None.</li>
-  <li>Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations. (C16, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-97" target="_blank" rel="noopener">KAN-97</a>). Action: None.</li>
   <li>Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (C17, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-98" target="_blank" rel="noopener">KAN-98</a>). Action: None.</li>
   <li>When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer&#x27;s existing loyalty profile, which captures lost store demand while. (C19, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-127" target="_blank" rel="noopener">KAN-127</a>). Action: None.</li>
   <li>Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (C20, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-128" target="_blank" rel="noopener">KAN-128</a>). Action: None.</li>
@@ -110,7 +125,6 @@
 <summary>sample-4 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <ul>
-  <li>The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (C10, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-46" target="_blank" rel="noopener">KAN-46</a>). Action: None.</li>
   <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation. (C11, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-73" target="_blank" rel="noopener">KAN-73</a>). Action: None.</li>
   <li>Omnichannel Ticket Merge &amp; Split. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-111" target="_blank" rel="noopener">KAN-111</a>). Action: None.</li>
   <li>Live SLA Countdown Indicators. (C16, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-112" target="_blank" rel="noopener">KAN-112</a>). Action: None.</li>
@@ -130,6 +144,7 @@
   <li>Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints. (C7, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-53" target="_blank" rel="noopener">KAN-53</a>). Action: None.</li>
   <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled. (C10, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-56" target="_blank" rel="noopener">KAN-56</a>). Action: None.</li>
   <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours. (C11, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-58" target="_blank" rel="noopener">KAN-58</a>). Action: None.</li>
+  <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies. (C12, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-59" target="_blank" rel="noopener">KAN-59</a>). Action: None.</li>
   <li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch. (C13, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-60" target="_blank" rel="noopener">KAN-60</a>). Action: Enable HS Code Pre-Check in Compliance Settings.</li>
   <li>The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-61" target="_blank" rel="noopener">KAN-61</a>). Action: None.</li>
   <li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-62" target="_blank" rel="noopener">KAN-62</a>). Action: None.</li>
@@ -153,31 +168,18 @@
   <li>Backorder Allocation Queue. (C34, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-110" target="_blank" rel="noopener">KAN-110</a>). Action: None.</li>
   <li>Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-119" target="_blank" rel="noopener">KAN-119</a>). Action: Publish dock availability windows in Warehouse Settings &gt; Dock Schedule.</li>
   <li>Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (C36, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-120" target="_blank" rel="noopener">KAN-120</a>). Action: None.</li>
-  <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (C43, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-167" target="_blank" rel="noopener">KAN-167</a>). Action: Set temperature thresholds in Warehouse &gt; Telemetry Rules.</li>
   <li>When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-178" target="_blank" rel="noopener">KAN-178</a>). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.</li>
 </ul>
 </details>
 <details id="incomplete-sentences">
-<summary>Incomplete Sentences (8)</summary>
+<summary>Incomplete Sentences and Grammar Checks (2)</summary>
 <h2>Northwind Admin Staff Module</h2>
 <ul>
   <li>Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-125" target="_blank" rel="noopener">KAN-125</a>, C23) <em>cut off after &#x27;without&#x27;</em></li>
 </ul>
 <h2>Northwind Retail Module</h2>
 <ul>
-  <li>When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer&#x27;s existing loyalty profile, which captures lost store demand while. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-127" target="_blank" rel="noopener">KAN-127</a>, C19) <em>cut off after &#x27;while&#x27;</em></li>
   <li>Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-128" target="_blank" rel="noopener">KAN-128</a>, C20) <em>cut off after &#x27;during&#x27;</em></li>
-  <li>When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-162" target="_blank" rel="noopener">KAN-162</a>, C28) <em>cut off after &#x27;before&#x27;</em></li>
-</ul>
-<h2>Northwind Customer Support Module</h2>
-<ul>
-  <li>The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-46" target="_blank" rel="noopener">KAN-46</a>, C10) <em>no main verb: the sentence is a noun phrase</em></li>
-  <li>When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-118" target="_blank" rel="noopener">KAN-118</a>, C22) <em>cut off after &#x27;until&#x27;</em></li>
-</ul>
-<h2>Northwind Supply Chain Module</h2>
-<ul>
-  <li>Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-120" target="_blank" rel="noopener">KAN-120</a>, C36) <em>cut off after &#x27;while&#x27;</em></li>
-  <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-167" target="_blank" rel="noopener">KAN-167</a>, C43) <em>cut off after &#x27;during&#x27;</em></li>
 </ul>
 </details>
   </div>
@@ -187,6 +189,7 @@
 function setAll(open) {
   document.querySelectorAll('details').forEach(d => d.open = open);
 }
+if (new URLSearchParams(location.search).has('print')) setAll(true);
 // Opened from a search result: open that product section and scroll to it.
 if (location.hash) {
   const target = document.getElementById(location.hash.slice(1));

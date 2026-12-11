@@ -1337,3 +1337,55 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_ht
 === 2026-12-11T11:33:25Z end (exit 0) ===
 === 2026-12-11T12:37:13Z start ===
 === 2026-12-11T14:41:36Z start ===
+=== 2026-12-11T15:21:00Z start ===
+I wrote `build-tmp/jira-state.json` and stopped. No other files were written and nothing was changed in Jira.
+
+**What the state file contains**
+- **statuses:** all 166 mapped Story keys, read from one status search (two pages). None are missing.
+- **created:** empty, since `Create missing tickets: no`.
+- **types:** cached types for unchanged keys, plus 14 re-read keys.
+- **epic_children:** children for all five epics (31, 30, 29, 32, 46 entries). Two of them, KAN-137 and KAN-138 in sample-3, are unmapped and have no change ID yet.
+
+**Limits of this run**
+- **Comments were not read.** The `listJiraIssueComments` permission was not granted, so I did not work around it. The 14 keys that needed comments are KAN-11, 46, 86, 87, 88, 89, 93, 118, 125, 127, 162, 137, 138 and 167. Their types come from the description `Type:` line at `medium` confidence, so the build will not apply them. Writer markers in comments for those keys are unchecked.
+- **`jira-cache.json` was not updated.** The procedure calls for it, but you said to write nothing else. The next run will re-read the same changed keys.
+- **Steps 2b, 3b–3f, and 6–10 were not run.** Those are checks, reports, and writes. The state file does not depend on them, and you asked me to stop after the state file. That includes the due-date ceiling check, incomplete-sentence and full-stop checks, the review register, category resolution, and the report.
+
+**Things the report should flag**
+- KAN-118's description has duplicated text ("…until When an active…"), and the summary is cut off.
+- KAN-46, 118, 127, 162 and 167 contain a literal `rephrase=true` line in their descriptions.
+- KAN-137 and KAN-131 have the same text, and KAN-138 and KAN-132 do too.
+- KAN-14's summary has the typo "intenal".
+[sample-1] C5 (KAN-11) type 'fix' at medium confidence: not applied
+[sample-1] C9 (KAN-86) type 'feature' at medium confidence: not applied
+[sample-1] C10 (KAN-87) type 'feature' at medium confidence: not applied
+[sample-1] C11 (KAN-88) type 'feature' at medium confidence: not applied
+[sample-1] C12 (KAN-89) type 'improvement' at medium confidence: not applied
+[sample-1] C16 (KAN-93) type 'fix' at medium confidence: not applied
+[sample-1] C23 (KAN-125) type 'known_issue' at medium confidence: not applied
+[sample-2] C19 (KAN-127) type 'feature' at medium confidence: not applied
+[sample-2] C28 (KAN-162) type 'improvement' at medium confidence: not applied
+[sample-3] C15 (KAN-33) type 'known_issue' at medium confidence: not applied
+[sample-4] C10 (KAN-46) type 'fix' at medium confidence: not applied
+[sample-4] C20 (KAN-116) type 'feature' at medium confidence: not applied
+[sample-4] C21 (KAN-117) type 'fix' at medium confidence: not applied
+[sample-4] C22 (KAN-118) type 'improvement' at medium confidence: not applied
+[sample-5] C24 (KAN-71) type 'known_issue' at medium confidence: not applied
+[sample-5] C35 (KAN-119) type 'feature' at medium confidence: not applied
+[sample-5] C36 (KAN-120) type 'improvement' at medium confidence: not applied
+[sample-5] C43 (KAN-167) type 'feature' at medium confidence: not applied
+[sample-1] completed 13/31; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 13/30; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/27; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 13/32; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 11/46; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\incomplete-sentences.json (3 items)
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-11T15:31:36Z end (exit 0) ===
+=== 2026-12-11T17:01:31Z start ===
