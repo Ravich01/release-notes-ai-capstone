@@ -1,0 +1,69 @@
+{
+  "description": "Jira tickets created from the latest PDF inputs (Enterprise Release Notes PDFs). Two runs created duplicates; duplicate_of marks the earlier ticket for the same item. Nothing is deleted.",
+  "tickets": [
+    {
+      "key": "KAN-131",
+      "created": "2026-12-11T16:40+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Finance"],
+      "summary": "Consolidation engine now detects matching intercompany receivables and payables",
+      "duplicate_of": null
+    },
+    {
+      "key": "KAN-132",
+      "created": "2026-12-11T16:40+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Finance"],
+      "summary": "Accounts payable clerks now receive inline warning badges on",
+      "duplicate_of": null
+    },
+    {
+      "key": "KAN-133",
+      "created": "2026-12-11T16:40+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Customer-Support"],
+      "summary": "Support agents can now merge duplicate customer inquiries from",
+      "duplicate_of": null
+    },
+    {
+      "key": "KAN-134",
+      "created": "2026-12-11T16:40+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Customer-Support"],
+      "summary": "Ticket queues now display color-coded SLA countdown badges that",
+      "duplicate_of": null
+    },
+    {
+      "key": "KAN-135",
+      "created": "2026-12-11T16:40+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Supply-Chain"],
+      "summary": "Shipping engine now compares real-time freight quotes across integrated",
+      "duplicate_of": null
+    },
+    {
+      "key": "KAN-136",
+      "created": "2026-12-11T16:40+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Supply-Chain"],
+      "summary": "Mobile handheld scanners now validate bin-to-bin transfer scans offline",
+      "duplicate_of": null
+    },
+    {
+      "key": "KAN-137",
+      "created": "2026-12-11T16:45+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Finance"],
+      "summary": "Consolidation engine now detects matching intercompany receivables and payables",
+      "duplicate_of": "KAN-131"
+    },
+    {
+      "key": "KAN-138",
+      "created": "2026-12-11T16:45+0530",
+      "status": "To Do",
+      "labels": ["26.12-Release-Notes", "Finance"],
+      "summary": "Accounts payable clerks now receive inline warning badges on",
+      "duplicate_of": "KAN-132"
+    }
+  ]
+}

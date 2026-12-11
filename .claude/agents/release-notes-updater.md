@@ -27,6 +27,7 @@ Repo root: `D:\release-notes-ai-capstone\release-notes-ai-capstone`. Use relativ
 - `review-register`: checks `samples/review-register.json` against Jira (step 7).
 - `resolve-category-reviews`: sorts flagged Stories into resolved, waiting, or conflict (step 8). Do not invoke `update-release-outputs` from inside this agent. The sync is steps 1 to 5 here. If a state fix needs a re-sync, rerun steps 3 to 5 once.
 - `classify-orphan-stories`: finds Stories with no epic and classifies them. Use its find, read, and classify steps. Do not write its report file. Put the classifications in your report.
+- `samples/pdf-inputs/` and `samples/rag/`: PDFs with release-note items. Read each PDF with the Read tool, write its items to `samples/rag/<pdf-name>.md` (see `inputbase-intake` section 7), then the ingest adds them to the samples. Create Jira tickets for them under the module's epic.
 - `inputbase-intake`: rules for each `samples/inputbase` item before it becomes a Story: module → sample, category, labels, starting status (Draft or Review), and incomplete items to Review at High priority. Read it at the start of the run and follow it in step 2 for every inputbase change.
 - `release-notes-style`: house style for release-note items. Its examples are the reference for step 6c: `.claude/skills/release-notes-style/examples/good.md` is the target, and `.claude/skills/release-notes-style/examples/bad.md` shows what to avoid. Read both at the start of the run.
 

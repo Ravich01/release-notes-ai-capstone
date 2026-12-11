@@ -1,5 +1,8 @@
 
 bash src/update-outputs.sh
+bash src/update-outputs.sh --existing-only
+bash src/update-outputs.sh --new-only
+
 bash src/update-html.sh
 
 git push origin docs/readme-use-python:master

@@ -1,0 +1,53 @@
+inputbase: 0 added, 30 already present, 0 skipped
+## Narrow Jira sync: report
+
+**Scope:** The search `project = KAN AND issuetype in (Story, Task) AND updated >= "2026-12-11 11:33"` returned 118 issues over two pages (100 + 18). The prior sync time came from `build-tmp/last-sync.json`. Tasks (KAN-57, 73, 74, 75) were checked with the Stories, as section 11 requires. No tickets were created, mapped, or changed beyond the one move below. No review register, epic children, or category decisions were touched.
+
+### Status differences against `samples/jira-map.json`
+
+| Key | Stored | Jira (at search) | Action |
+|---|---|---|---|
+| KAN-89 | Review | Completed | Moved back to **Review** (see below) |
+
+All other 117 keys matched their stored status.
+
+### Rule changes made
+
+- **KAN-89: Completed → Review.** Its description has a `Summary:` line and a `Type: Improvement` line, but no `Audience:` or `Action required:` line. Section 7 makes that an incomplete item, which must be in Review at High priority. Its priority was already High, so only the status changed. The description was not edited.
+
+### Checks with no change needed
+
+- **Summary line:** Every checked description has a `Summary:` line. KAN-137 and KAN-138 were read directly and are complete.
+- **Full stops:** Every summary ends with a full stop, except KAN-56. That summary is cut off after "backordered", so it is an incomplete sentence, not a missing stop. I did not add a stop to it.
+- **Incomplete sentences (section 9):** These are already in Review at High: KAN-56, KAN-118 ("…until."), KAN-120 ("…while."), KAN-125 ("…without."), KAN-127 ("…while."), KAN-128 ("…during.").
+- **Summary-only items (section 7):** KAN-116, 117, 118, 119, 120 have only a `Summary:` line. All are in Review at High, which is correct.
+- **Due dates:** No violations. Every High item with a due date is set to 18 Dec 2026, and no due date is later than 21 Dec 2026.
+- **Bold tags (section 4):** No `<b>` tags were found in any checked `Summary:` line.
+- **Draft to Review (section 1):** No checked item is in Draft.
+
+### Observations (no change made)
+
+- **Descriptions from cache:** For 116 keys, the search `updated` value matched `build-tmp/jira-cache.json`, so the cached description was used. KAN-89, KAN-137 and KAN-138 were fetched directly.
+- **Metadata inside JSON-style blobs:** KAN-57, 73, 74 and 75 have their audience and action values inside a JSON-style blob, not as `Audience:` / `Action required:` lines. I treated them as present. KAN-57 is in Review at Medium priority. If the writer reads the blob as missing, it would need High priority.
+- **Possible fragment:** KAN-46 ("The filter pagination on…") has no main verb. Grammar correction could fix it, so I did not treat it as incomplete. It is Completed at High priority.
+- **"Not given in inputbase" audience:** KAN-106 to 115 and 124, 129, 130 carry this placeholder. All are already in Review at High, so no change was needed.
+
+### Files written
+
+- `build-tmp/jira-state.json`: `statuses` covers all 118 keys, with KAN-89 recorded as Review after the move. `epic_children` is `{}`.
+- `build-tmp/last-sync.json`: `{"time": "2026-12-11T11:52:00Z"}`.
+
+No other files were written. Nothing was committed.
+[sample-1] completed 7/23; changes with no ticket: 4; unmapped tickets: 0
+[sample-2] completed 8/22; changes with no ticket: 4; unmapped tickets: 0
+[sample-3] completed 6/19; changes with no ticket: 4; unmapped tickets: 2
+[sample-4] completed 11/24; changes with no ticket: 4; unmapped tickets: 0
+[sample-5] completed 7/38; changes with no ticket: 4; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+EXIT 0

@@ -1,0 +1,132 @@
+inputbase: 0 added, 10 already present, 0 skipped
+## Sync report, 2026-12-11 (checked 11:25:34Z)
+
+Apply fixes: yes. Create missing tickets: yes. Six Stories were created earlier in this run. In this pass I set their missing due dates and wrote the state, cache and register files. The PDFs could not be read, so no `samples/rag` file was written.
+
+## Admin Staff Module Updates
+
+No changes.
+
+## Retail Module Updates
+
+- KAN-129 (sample-2 C21): still in Review. Its target is To Do, but Review has no transition to To Do, so it was not moved.
+- KAN-128 (C20) stays in Review because its sentence is cut off ("...ensuring promotional tags remain accurate during.").
+
+## Finance Module Updates
+
+- Created KAN-131 (sample-3 C18, New feature) and KAN-132 (C19, Improvement): To Do, Medium, labels `26.12-Release-Notes` and `Finance`. Due date set to 2026-12-21 (was blank).
+- Unmapped duplicates KAN-137 and KAN-138 sit under epic KAN-6 with the same descriptions as KAN-131 and KAN-132. They are not in the map and were not deleted. They are listed in the epic children for this sample.
+- KAN-33 (C15): Known issue at medium, because its heading starts "Fixed". Still in Review.
+
+## Supply Chain Module Updates
+
+- Created KAN-135 (sample-5 C37, New feature) and KAN-136 (C38, Improvement): To Do, Medium, labels `26.12-Release-Notes` and `Supply-Chain`. Due date set to 2026-12-21 (was blank).
+- KAN-119 (C35) and KAN-120 (C36): medium, summary-only categories. Both stay in Review. KAN-120's sentence is cut off ("...while.").
+- KAN-71 (C24): Known issue at medium, because its heading starts "Fixed". Still in Review.
+- Full-stop edits: none needed in `samples/sample-5-changes.json`. The four lines reported earlier already have full stops. KAN-56 and KAN-70 are cut off, so they were left without a changed ending.
+
+## Customer Support Module Updates
+
+- Created KAN-133 (sample-4 C23, New feature) and KAN-134 (C24, Improvement): To Do, Medium, labels `26.12-Release-Notes` and `Customer-Support`. Due date set to 2026-12-21 (was blank).
+- KAN-116 (C20), KAN-117 (C21), KAN-118 (C22): medium, summary-only categories, kept in Review. KAN-118's sentence is cut off ("...until.").
+- KAN-46 (C10): the sentence is a fragment with no verb ("The filter pagination on ... when viewing more than 500 open records."). It is a grammar fix, not an incomplete item, so it stays Completed. Suggested fix: start with "Fixed".
+
+### Per-sample counts
+
+| Module | Sample | Stories checked | Created | Children under epic | Errors |
+|---|---|---|---|---|---|
+| Admin Staff | sample-1 (KAN-4) | 23 | 0 | 23 | 0 |
+| Retail | sample-2 (KAN-5) | 22 | 0 | 22 | 0 |
+| Finance | sample-3 (KAN-6) | 19 (17 mapped + 2 created) | 2 | 21 (includes KAN-137, KAN-138) | 0 |
+| Supply Chain | sample-5 (KAN-36) | 38 (36 + 2 created) | 2 | 38 | 0 |
+| Customer Support | sample-4 (KAN-34) | 24 (22 + 2 created) | 2 | 24 | 0 |
+
+## Checks
+
+- **Due dates (3c):** no violations. High or Highest items are at or before 2026-12-18. Other items are at or before 2026-12-21. Many High items have no due date; that is not a violation and was not changed.
+- **Incomplete sentences (3e):** all incomplete items are already in Review at High. No changes.
+- **Draft to Review (3b):** no Draft items, so no moves.
+- **Inputbase status (3d):** KAN-129 and KAN-116/119 are pending, as above.
+- **Bold tags (6b):** no `<b>` tags. Bold headings in KAN-51, 57, 60, 63 and 65 are followed by a new paragraph. No change.
+- **Summary lines (6):** all 126 Stories have a `Summary:` line. Nothing to fix. Not synced to changes files (outside this run's write set): KAN-51, 56, 57, 60, 63, 65, 70.
+- **Headings over 9 counted words:** KAN-116, 117, 118, 119 and 120 use full sentences as headings. Not shortened, since that needs your request. I did not count every heading.
+- **Grammar and spelling (6c), reported only:**
+  - KAN-14 heading has "intenal" (a spelling.csv entry). The item text is correct.
+  - KAN-46 is a fragment (above).
+  - KAN-55: "due to which" is awkward.
+  - KAN-54 "fulfilment" and KAN-65 "synchronisations" are British spellings, not in spelling.csv.
+  - KAN-71 "ageing" conflicts with its heading "aging".
+  - KAN-97 and KAN-25 use passive-style openings.
+- **Types (4b):** all 126 typed. Medium: KAN-33, 71, 116, 117, 118, 119, 120. Several Sample lines still show build values (for example "Type: feature" in KAN-76 to 85). KAN-81 has a leftover "Type: improvement" against its Type: Fixed issue and writer marker (Fixed issue).
+
+## Review register and category resolution
+
+**Register (`samples/review-register.json`):** 35 entries. Nine have writer markers, and each marker agrees with its `Type:` line. The other 26 are in Review. No status moves were needed. Only `last_checked` changed, to 2026-12-11T11:25:34Z. No entries added or removed.
+
+**Resolution (resolve-category-reviews):**
+
+| Key | Sample / change | State | Candidate | Status |
+|---|---|---|---|---|
+| KAN-33 | sample-3 C15 | C (conflict) | Known issue (writer marker present; Fixed-start rule) | Review |
+| KAN-71 | sample-5 C24 | C (conflict) | Known issue (writer marker present; Fixed-start rule) | Review |
+| KAN-116 | sample-4 C20 | D (text only) | New feature | Review |
+| KAN-117 | sample-4 C21 | D (text only) | Fixed issue | Review |
+| KAN-118 | sample-4 C22 | D (text only) | Improvement | Review |
+| KAN-119 | sample-5 C35 | D (text only) | New feature | Review |
+| KAN-120 | sample-5 C36 | D (text only) | Improvement | Review |
+
+Resolved with a marker and applied: KAN-86, 81, 74, 67, 68, 70, 75, 49 and 51.
+
+**Writer's question list:**
+- KAN-33: Confirm Known issue. The heading starts "Fixed". Rephrase the summary, or add `rncatdecided: Known issue`.
+- KAN-71: Confirm Known issue. The heading starts "Fixed". Rephrase the summary.
+- KAN-116: Add `rncatdecided: New feature`, or give the correct category.
+- KAN-117: Add `rncatdecided: Fixed issue`, or give the correct category.
+- KAN-118: Confirm Improvement or give the correct category. Its sentence is cut off.
+- KAN-119: Add `rncatdecided: New feature`, or give the correct category.
+- KAN-120: Confirm Improvement or give the correct category. Its sentence is cut off.
+
+## Errors
+
+- Jira returned "Too many requests" many times. I retried, and every description and comment was read.
+- One call to a nonexistent tool name ("getJiraIssue_placeholder_never_called"). No effect.
+- A blocked `sleep` command. No effect.
+- `pdftoppm` is not installed, so `samples/pdf-inputs/ERN.pdf` and "Enterprise Release Notes (1).pdf" could not be read. `samples/rag` has no new file from this run.
+- KAN-129: no transition from Review to To Do.
+- KAN-137 and KAN-138: duplicates under KAN-6, created outside this run. Not in the map. Not deleted.
+- `samples/jira-map.json` was not updated. Its statuses are stale, and created keys are not in its stories map. The new keys are in `build-tmp/jira-state.json`.
+
+## Missing keys
+
+None. All 126 mapped and created keys were returned.
+
+## Writes skipped
+
+- No Jira Type lines changed, as required.
+- No writer markers written.
+- `samples/rag/*.md` not written: PDFs unreadable.
+- `samples/jira-map.json` not written: outside the allowed write set.
+- Changes files not edited: no full-stop fixes were needed.
+- KAN-129 transition not applied: no route to To Do.
+- Headings for KAN-116 to KAN-120 not shortened: needs your request.
+- Files written: `build-tmp/jira-state.json`, `build-tmp/jira-cache.json`, and `samples/review-register.json` (`last_checked` only).
+[sample-3] C15 (KAN-33) type 'known_issue' at medium confidence: not applied
+[sample-4] C20 (KAN-116) type 'feature' at medium confidence: not applied
+[sample-4] C21 (KAN-117) type 'fix' at medium confidence: not applied
+[sample-4] C22 (KAN-118) type 'improvement' at medium confidence: not applied
+[sample-5] C24 (KAN-71) type 'known_issue' at medium confidence: not applied
+[sample-5] C35 (KAN-119) type 'feature' at medium confidence: not applied
+[sample-5] C36 (KAN-120) type 'improvement' at medium confidence: not applied
+[sample-1] completed 7/23; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 8/22; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/19; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 12/24; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 9/38; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+EXIT 0

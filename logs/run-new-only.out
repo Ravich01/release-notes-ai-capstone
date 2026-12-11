@@ -1,0 +1,32 @@
+inputbase: 0 added, 30 already present, 0 skipped
+Created 20 Stories, KAN-139 to KAN-158, all in To Do, Medium priority, due 2026-12-21, under their sample epics. I wrote `build-tmp/jira-state.json` with only `created` and `statuses`. No existing ticket or changes file was touched.
+
+| Sample | Module | Epic | Created |
+|---|---|---|---|
+| sample-1 | Admin staff | KAN-4 | C24→KAN-139, C25→KAN-140, C26→KAN-141, C27→KAN-142 |
+| sample-2 | Retail | KAN-5 | C23→KAN-143, C24→KAN-144, C25→KAN-145, C26→KAN-146 |
+| sample-3 | Finance | KAN-6 | C20→KAN-147, C21→KAN-148, C22→KAN-149, C23→KAN-150 |
+| sample-4 | Customer Support | KAN-34 | C25→KAN-151, C26→KAN-152, C27→KAN-153, C28→KAN-154 |
+| sample-5 | Supply Chain | KAN-36 | C39→KAN-155, C40→KAN-156, C41→KAN-157, C42→KAN-158 |
+
+**Things you should know:**
+
+- **Module labels missing on 12 Stories.** Jira rejects labels with spaces. Admin staff, Customer Support, and Supply Chain Stories (KAN-139 to KAN-142, KAN-151 to KAN-158) have only `26.12-Release-Notes`. Retail and Finance Stories have both labels. I did not invent a different spelling; a writer needs to decide how these labels should look.
+- **Due dates were set after creation.** The create call did not apply them, so I set each to 2026-12-21 with an edit. Confirmed on all 20.
+- **Some headings end on a dangling word.** These follow the 9-word rule but read badly: KAN-139 ("…managers to"), KAN-142 ("…took up to"), KAN-147 ("…straight-line or"), KAN-150 ("…inflows and"), KAN-151 ("…directly from"), KAN-152 ("…frustration or"), KAN-154 ("…configured in support"). I did not change them.
+- **Duplicate check was a targeted search.** For each new heading I searched KAN Stories and Tasks by summary phrase, not by listing every epic child. All 20 searches returned no match. I confirmed the search works by finding KAN-19 with a known heading.
+- **Sample-2 C5–C14 are not new.** They have no `jira` key in the changes file, but `samples/jira-map.json` already maps them to KAN-76 to KAN-85. I did not create duplicates for them. The changes file still lacks their keys, which a writer may want to fix.
+- **Two earlier errors, both corrected.** The first create for KAN-139 failed on the label, and I retried it with the release label only. Re-reading statuses showed no other problems.
+[sample-1] completed 0/27; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 0/26; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 0/23; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 0/28; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 0/42; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+EXIT 0

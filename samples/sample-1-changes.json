@@ -6,7 +6,7 @@
     {
       "id": "C1",
       "type": "feature",
-      "summary": "Added dark mode option in Settings (NW-1042)",
+      "summary": "Added dark mode option in Settings (NW-1042).",
       "audience": "All users",
       "action_required": "None",
       "jira": "KAN-7"
@@ -14,7 +14,7 @@
     {
       "id": "C2",
       "type": "feature",
-      "summary": "Added dark mode option in admin system settings (NW-1042)",
+      "summary": "Added dark mode option in admin system settings (NW-1042).",
       "audience": "All users",
       "action_required": "None",
       "jira": "KAN-8"
@@ -22,7 +22,7 @@
     {
       "id": "C3",
       "type": "improvement",
-      "summary": "Faster login on slow networks",
+      "summary": "Faster login on slow networks.",
       "audience": "Mobile users",
       "action_required": "None",
       "jira": "KAN-9"
@@ -30,7 +30,7 @@
     {
       "id": "C4",
       "type": "improvement",
-      "summary": "Dashboard loads 40% faster for large teams",
+      "summary": "Dashboard loads 40% faster for large teams.",
       "audience": "Team admins",
       "action_required": "None",
       "jira": "KAN-10"
@@ -38,7 +38,7 @@
     {
       "id": "C5",
       "type": "fix",
-      "summary": "Fixed crash when exporting empty reports (NW-988)",
+      "summary": "Fixed crash when exporting empty reports (NW-988).",
       "audience": "Analysts",
       "action_required": "None",
       "jira": "KAN-11"
@@ -46,7 +46,7 @@
     {
       "id": "C6",
       "type": "fix",
-      "summary": "Fixed control panel not saving preferences",
+      "summary": "Fixed control panel not saving preferences.",
       "audience": "All users",
       "action_required": "None",
       "jira": "KAN-12"
@@ -54,7 +54,7 @@
     {
       "id": "C7",
       "type": "known_issue",
-      "summary": "Notifications may arrive up to 5 minutes late on Android",
+      "summary": "Notifications may arrive up to 5 minutes late on Android.",
       "audience": "Android users",
       "action_required": "Check notification settings after update",
       "jira": "KAN-13"
@@ -62,7 +62,7 @@
     {
       "id": "C8",
       "type": "improvement",
-      "summary": "Improved search relevance (see https://wiki.internal.northwind.example/search-v3)",
+      "summary": "Improved search relevance.",
       "audience": "All users",
       "action_required": "None",
       "jira": "KAN-14"
@@ -70,7 +70,7 @@
     {
       "id": "C9",
       "type": "feature",
-      "summary": "Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click",
+      "summary": "Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click.",
       "audience": "System administrators",
       "action_required": "None",
       "jira": "KAN-86"
@@ -78,7 +78,7 @@
     {
       "id": "C10",
       "type": "feature",
-      "summary": "Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes",
+      "summary": "Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes.",
       "audience": "IT administrators",
       "action_required": "Connect HRIS directory sync in Identity Settings",
       "jira": "KAN-87"
@@ -86,7 +86,7 @@
     {
       "id": "C11",
       "type": "feature",
-      "summary": "Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy",
+      "summary": "Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.",
       "audience": "Office administrators",
       "action_required": "None",
       "jira": "KAN-88"
@@ -94,7 +94,7 @@
     {
       "id": "C12",
       "type": "improvement",
-      "summary": "Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range",
+      "summary": "Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range.",
       "audience": "Security administrators",
       "action_required": "None",
       "jira": "KAN-89"
@@ -102,7 +102,7 @@
     {
       "id": "C13",
       "type": "improvement",
-      "summary": "Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles",
+      "summary": "Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles.",
       "audience": "HR administrators",
       "action_required": "None",
       "jira": "KAN-90"
@@ -110,7 +110,7 @@
     {
       "id": "C14",
       "type": "improvement",
-      "summary": "Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed",
+      "summary": "Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed.",
       "audience": "System administrators",
       "action_required": "Set inactivity threshold in License Management",
       "jira": "KAN-91"
@@ -118,7 +118,7 @@
     {
       "id": "C15",
       "type": "improvement",
-      "summary": "Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking",
+      "summary": "Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking.",
       "audience": "Facilities coordinators",
       "action_required": "None",
       "jira": "KAN-92"
@@ -126,7 +126,7 @@
     {
       "id": "C16",
       "type": "fix",
-      "summary": "Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs",
+      "summary": "Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs.",
       "audience": "IT administrators",
       "action_required": "None",
       "jira": "KAN-93"
@@ -134,7 +134,7 @@
     {
       "id": "C17",
       "type": "fix",
-      "summary": "Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes",
+      "summary": "Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes.",
       "audience": "HR administrators",
       "action_required": "None",
       "jira": "KAN-94"
@@ -142,7 +142,7 @@
     {
       "id": "C18",
       "type": "fix",
-      "summary": "Fixed custom email notification templates reverting to default branding after system maintenance updates",
+      "summary": "Fixed custom email notification templates reverting to default branding after system maintenance updates.",
       "audience": "System administrators",
       "action_required": "None",
       "jira": "KAN-95"
@@ -156,7 +156,8 @@
       "module": "Admin staff",
       "inputbase_status": null,
       "incomplete": false,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-121"
     },
     {
       "id": "C20",
@@ -167,7 +168,8 @@
       "module": "Admin staff",
       "inputbase_status": null,
       "incomplete": false,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-122"
     },
     {
       "id": "C21",
@@ -178,7 +180,8 @@
       "module": "Admin staff",
       "inputbase_status": null,
       "incomplete": false,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-123"
     },
     {
       "id": "C22",
@@ -189,7 +192,8 @@
       "module": "Admin staff",
       "inputbase_status": "Review",
       "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-124"
     },
     {
       "id": "C23",
@@ -200,7 +204,80 @@
       "module": "Admin staff",
       "inputbase_status": "Review",
       "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-125"
+    },
+    {
+      "id": "C24",
+      "type": "feature",
+      "summary": "Super administrators can now assign regional branch managers to manage user password resets, device enrollments, and group memberships strictly within their designated regional branch without exposing global tenant settings.",
+      "audience": "Super Admins, Regional IT Leads",
+      "action_required": "Define regional scopes in Admin > Organizational Units",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-139"
+    },
+    {
+      "id": "C25",
+      "type": "improvement",
+      "summary": "Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay.",
+      "audience": "System Admins, Integration Engineers",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-140"
+    },
+    {
+      "id": "C26",
+      "type": "feature",
+      "summary": "Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration.",
+      "audience": "Security Admins, Compliance Officers",
+      "action_required": "Configure approval workflows in Security > Privileged Access",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-141"
+    },
+    {
+      "id": "C27",
+      "type": "fix",
+      "summary": "Fixed an issue where nested identity provider groups took up to 30 minutes to propagate newly added members into downstream application role assignments.",
+      "audience": "System Admins, IT Operations",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-142"
+    },
+    {
+      "id": "C28",
+      "type": "feature",
+      "summary": "System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard.",
+      "audience": "Identity Admins, IT Security",
+      "action_required": "Verify notification recipients in Security > SSO Certificates",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-159"
+    },
+    {
+      "id": "C29",
+      "type": "improvement",
+      "summary": "The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports.",
+      "audience": "System Admins",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-160"
     }
   ]
 }

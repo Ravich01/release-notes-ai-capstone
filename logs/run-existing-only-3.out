@@ -1,0 +1,49 @@
+## Incremental Jira check (no Apply fixes)
+
+The prompt did not include `Apply fixes: yes`, so nothing in Jira was changed. Every move below is pending.
+
+**Search:** `project = KAN AND issuetype in (Story, Task) AND updated >= "2026/12/11 13:01"` returned 148 issues across two pages. All 148 had their description read. No comments were fetched, because this mode does not need them.
+
+**Window caveat:** Some returned items have `updated` times before the last sync (for example 18:05+0530, which is 12:35Z). The JQL date is probably being read in a different timezone from UTC. The window is wider than the last sync, but every returned Story was still checked.
+
+**Files written:** `build-tmp/jira-state.json` (148 statuses, `epic_children` empty) and `build-tmp/last-sync.json` (`2026-12-11T13:08:53Z`). No other file was written. No file under `samples/` was read.
+
+## Incomplete sentences (skills.md section 9)
+
+| Key | Status now | Priority | Problem | Action |
+|---|---|---|---|---|
+| KAN-167 | Review | High | Cut off: "...during." | None needed |
+| KAN-162 | Review | High | Cut off: "...before." | None needed |
+| KAN-128 | Review | High | Cut off: "...during." | None needed |
+| KAN-127 | Review | High | Cut off: "...while." | None needed |
+| KAN-125 | Review | High | Cut off: "...without." | None needed |
+| KAN-120 | Review | High | Cut off: "...while." | None needed |
+| KAN-118 | Review | High | Cut off: "...until." | None needed |
+| KAN-56 | Review | High | Cut off: "...after backordered" (no full stop) | None needed |
+| KAN-130 | Review | High | Missing verb: "...duplicate point deductions occasionally." | None needed |
+| KAN-46 | **Completed** | High | Missing verb: "The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records." | **Pending: move Completed → Review** |
+
+KAN-130 and KAN-46 are a judgment call. Restoring the missing verb would mean guessing what went wrong, so I treated them as incomplete. Those with the grammar fix in view are not moved.
+
+Pending priority or due-date changes: none. All ten are already High, and the nine in Review already have a due date of 2026-12-18.
+
+## Other findings (report only, not changed)
+
+- **Missing full stop:** none in the Summary lines. KAN-56 lacks one, but it is already listed as cut off.
+- **Missing Type, Audience or Action lines** (section 7; this mode only moves sentences): KAN-116, KAN-117, KAN-118, KAN-119 and KAN-120 have a Summary line but no `Type:` line.
+- **Heading-only Summary lines** (the Summary is a title, not a release-note sentence): KAN-106 to KAN-115 have Summary text like "Escalation Tier Routing." Nothing is cut off, so I did not move them. The writer should supply the sentence.
+- **Duplicate headings** (section 10): KAN-138 and KAN-132 have the same Summary, as do KAN-137 and KAN-131. Not changed.
+- **Type mismatch seen in passing:** KAN-81 has `Type: Fixed issue`, but its sample text says `type: improvement`. Not checked further, because category work is out of scope for this mode.
+[sample-1] completed 7/29; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 11/28; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/25; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 12/30; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 9/44; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+EXIT 0

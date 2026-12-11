@@ -78,3 +78,13 @@ A High priority Story's due date is no later than 18 December 2026.
 - Never invent a module, category, or status. An unclear value is reported, not guessed.
 - The Jira summary and the description follow `jira-ticket-heading` and `ensure-jira-summary`.
 - A Story already in Jira is not created again. Its labels and status are updated, and the update is reported.
+
+## 7. PDF inputs
+
+Release-note items can also come from PDFs in `samples/pdf-inputs/`.
+
+- The release-notes-updater reads each PDF with the Read tool, page by page.
+- It writes the items it finds to `samples/rag/<pdf-name>.md`, in the same layout as `samples/inputbase`: `## <Section>` headings and `### Title - module` entries, or `Heading:` blocks. The text is copied as written; no sentence is rewritten.
+- `src/ingest-inputbase.py` then reads every `samples/rag/*.md` file, except `README.md`, and applies sections 1 to 6 to each item.
+- An item from a PDF with no module that matches one of the five modules is reported and not added. The PDF name and page are given in the report.
+- A PDF item that is already in its sample (same text, ignoring case and punctuation) is not added again.

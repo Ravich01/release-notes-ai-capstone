@@ -146,7 +146,10 @@ def apply_state(m, state):
             samples[sample]["stories"][change_id] = key
             set_change_jira(sample, change_id, key)
 
-    statuses = dict(state.get("statuses", {}))
+    # Start from the stored statuses, so a partial state file (--new-only,
+    # --existing-only) updates only the keys it lists and keeps the rest.
+    statuses = dict(m.get("statuses", {}))
+    statuses.update(state.get("statuses", {}))
     epic_children = state.get("epic_children", {})
 
     # 2. Tickets that someone created by hand under an epic.

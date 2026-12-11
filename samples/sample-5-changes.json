@@ -6,7 +6,7 @@
     {
       "id": "C1",
       "type": "feature",
-      "summary": "Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan",
+      "summary": "Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-47"
@@ -14,7 +14,7 @@
     {
       "id": "C2",
       "type": "feature",
-      "summary": "Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers",
+      "summary": "Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers.",
       "audience": "Procurement specialists",
       "action_required": "None",
       "jira": "KAN-48"
@@ -22,7 +22,7 @@
     {
       "id": "C3",
       "type": "improvement",
-      "summary": "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim",
+      "summary": "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim.",
       "audience": "Warehouse operators",
       "action_required": "Configure default carrier return accounts in Warehouse Settings",
       "jira": "KAN-49"
@@ -30,7 +30,7 @@
     {
       "id": "C4",
       "type": "feature",
-      "summary": "Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs",
+      "summary": "Introducing the Purchase order discrepancy resolver to highlight quantity and unit-price mismatches between ASN manifests and warehouse receiving logs.",
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-50"
@@ -38,7 +38,7 @@
     {
       "id": "C5",
       "type": "improvement",
-      "summary": "Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes",
+      "summary": "Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes.",
       "audience": "Inventory planners",
       "action_required": "Review and update lead-time buffers in Inventory Rules",
       "jira": "KAN-51"
@@ -46,7 +46,7 @@
     {
       "id": "C6",
       "type": "improvement",
-      "summary": "Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates",
+      "summary": "Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-52"
@@ -54,7 +54,7 @@
     {
       "id": "C7",
       "type": "improvement",
-      "summary": "Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints",
+      "summary": "Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-53"
@@ -62,7 +62,7 @@
     {
       "id": "C8",
       "type": "fix",
-      "summary": "Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal",
+      "summary": "Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-54"
@@ -70,7 +70,7 @@
     {
       "id": "C9",
       "type": "fix",
-      "summary": "Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes",
+      "summary": "Resolved EDI 856 parsing failures, due to which you can now have alphanumeric prefixes in supplier tracking numbers.",
       "audience": "Supply chain administrators",
       "action_required": "None",
       "jira": "KAN-55"
@@ -86,7 +86,7 @@
     {
       "id": "C11",
       "type": "feature",
-      "summary": "Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours",
+      "summary": "Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-58"
@@ -94,7 +94,7 @@
     {
       "id": "C12",
       "type": "feature",
-      "summary": "Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies",
+      "summary": "Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies.",
       "audience": "Procurement specialists",
       "action_required": "None",
       "jira": "KAN-59"
@@ -102,7 +102,7 @@
     {
       "id": "C13",
       "type": "feature",
-      "summary": "Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch",
+      "summary": "Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch.",
       "audience": "Trade compliance specialists",
       "action_required": "Enable HS Code Pre-Check in Compliance Settings",
       "jira": "KAN-60"
@@ -110,7 +110,7 @@
     {
       "id": "C14",
       "type": "improvement",
-      "summary": "Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds",
+      "summary": "The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds.",
       "audience": "Quality assurance teams",
       "action_required": "None",
       "jira": "KAN-61"
@@ -118,7 +118,7 @@
     {
       "id": "C15",
       "type": "improvement",
-      "summary": "Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags",
+      "summary": "Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags.",
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-62"
@@ -126,7 +126,7 @@
     {
       "id": "C16",
       "type": "improvement",
-      "summary": "Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration",
+      "summary": "Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration.",
       "audience": "Logistics coordinators",
       "action_required": "Configure carrier free-time thresholds in Freight Rules",
       "jira": "KAN-63"
@@ -134,7 +134,7 @@
     {
       "id": "C17",
       "type": "feature",
-      "summary": "Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs",
+      "summary": "Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs.",
       "audience": "Inventory planners",
       "action_required": "None",
       "jira": "KAN-64"
@@ -142,7 +142,7 @@
     {
       "id": "C18",
       "type": "improvement",
-      "summary": "Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates",
+      "summary": "Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates.",
       "audience": "Supply chain administrators",
       "action_required": "Update ERP webhook mapping if consuming batch metadata",
       "jira": "KAN-65"
@@ -150,7 +150,7 @@
     {
       "id": "C19",
       "type": "fix",
-      "summary": "Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule",
+      "summary": "Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule.",
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-66"
@@ -158,7 +158,7 @@
     {
       "id": "C20",
       "type": "improvement",
-      "summary": "Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD",
+      "summary": "Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD.",
       "audience": "Procurement specialists",
       "action_required": "None",
       "jira": "KAN-67"
@@ -166,7 +166,7 @@
     {
       "id": "C21",
       "type": "improvement",
-      "summary": "Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map",
+      "summary": "Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-68"
@@ -174,7 +174,7 @@
     {
       "id": "C22",
       "type": "fix",
-      "summary": "Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows",
+      "summary": "Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows.",
       "audience": "Supply chain administrators",
       "action_required": "None",
       "jira": "KAN-69"
@@ -198,7 +198,7 @@
     {
       "id": "C25",
       "type": "feature",
-      "summary": "Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners",
+      "summary": "Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners.",
       "audience": "Warehouse operators",
       "action_required": "None",
       "jira": "KAN-57"
@@ -206,7 +206,7 @@
     {
       "id": "C26",
       "type": "improvement",
-      "summary": "Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers",
+      "summary": "Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers.",
       "audience": "Logistics coordinators",
       "action_required": "None",
       "jira": "KAN-75"
@@ -238,7 +238,7 @@
     {
       "id": "C30",
       "type": "feature",
-      "summary": "Automated Carrier Rate Shopping",
+      "summary": "Automated Carrier Rate Shopping.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -249,7 +249,7 @@
     {
       "id": "C31",
       "type": "feature",
-      "summary": "Predictive Low-Stock Reorder Alerts",
+      "summary": "Predictive Low-Stock Reorder Alerts.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -260,7 +260,7 @@
     {
       "id": "C32",
       "type": "improvement",
-      "summary": "Warehouse Bin-Location Barcode Scanning",
+      "summary": "Warehouse Bin-Location Barcode Scanning.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -271,7 +271,7 @@
     {
       "id": "C33",
       "type": "fix",
-      "summary": "Split-Shipment Customs Invoice Totals",
+      "summary": "Split-Shipment Customs Invoice Totals.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -282,7 +282,7 @@
     {
       "id": "C34",
       "type": "known_issue",
-      "summary": "Backorder Allocation Queue",
+      "summary": "Backorder Allocation Queue.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -313,6 +313,102 @@
       "incomplete": true,
       "jira": "KAN-120",
       "inputbase_category_inferred": false
+    },
+    {
+      "id": "C37",
+      "type": "feature",
+      "summary": "The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in Shipping Preferences.",
+      "audience": "Logistics Coordinators, Warehouse Leads",
+      "action_required": "Set carrier priority rules in Shipping Preferences",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-135"
+    },
+    {
+      "id": "C38",
+      "type": "improvement",
+      "summary": "Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers.",
+      "audience": "Warehouse Operators",
+      "action_required": "Update handheld app to v4.2",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-136"
+    },
+    {
+      "id": "C39",
+      "type": "feature",
+      "summary": "Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock.",
+      "audience": "Warehouse Pickers, Quality Assurance Leads",
+      "action_required": "Enable FEFO rules on tracked item categories in Inventory > Lot Controls",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-155"
+    },
+    {
+      "id": "C40",
+      "type": "fix",
+      "summary": "Fixed an issue where canceled purchase orders were inadvertently included in vendor on-time delivery metrics, artificially skewing supplier scorecard lead-time averages.",
+      "audience": "Procurement Specialists, Buyers",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-156"
+    },
+    {
+      "id": "C41",
+      "type": "feature",
+      "summary": "Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores.",
+      "audience": "Receiving Supervisors, Quality Engineers",
+      "action_required": "Set inspection percentages in Procurement > Vendor Quality",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-157"
+    },
+    {
+      "id": "C42",
+      "type": "improvement",
+      "summary": "Outbound load planning now calculates three-dimensional pallet stacking volume across multi-stop delivery routes to maximize trailer cube utilization and reduce partial truckload shipments.",
+      "audience": "Transportation Planners, Dispatchers",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-158"
+    },
+    {
+      "id": "C43",
+      "type": "feature",
+      "summary": "IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during.",
+      "audience": "Cold-Chain Logistics, Quality Assurance",
+      "action_required": "Set temperature thresholds in Warehouse > Telemetry Rules",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-167"
+    },
+    {
+      "id": "C44",
+      "type": "fix",
+      "summary": "Fixed a validation bug that allowed receiving clerks to confirm inbound pallet quantities exceeding the open purchase order line tolerance without supervisor override.",
+      "audience": "Receiving Clerks, Warehouse Supervisors",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-168"
     }
   ]
 }

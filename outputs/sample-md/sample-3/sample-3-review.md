@@ -9,6 +9,6 @@
 - Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports. (C11, KAN-29). Action: None.
 - Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end. (C12, KAN-30). Action: None.
 - Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars. (C14, KAN-32). Action: None.
-- Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items. (C15, KAN-33). Action: None.
+- Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (C15, KAN-33). Action: None.
 - Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing. (C16, KAN-104). Action: None.
 - Fixed multi-department budget variance reports. (C17, KAN-105). Action: None.

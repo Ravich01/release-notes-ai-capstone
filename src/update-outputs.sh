@@ -4,18 +4,23 @@
 #   0. Runs src/ingest-inputbase.py. It adds every item in samples/inputbase
 #      that is not yet in a sample's changes file, with its status and whether
 #      it is incomplete. A changed heading is reported, not added.
-#   1. Runs the release-notes-updater agent with "Create missing tickets: yes"
-#      and "Apply fixes: yes", so every check in the agent runs and its Jira
-#      changes are made on every run. It creates a Story for every change that
-#      has none, applies the skills.md rules, and writes build-tmp/jira-state.json
-#      and samples/review-register.json where its rules say so.
+#   1. Runs the release-notes-updater agent. Two modes:
+#      - Full (default): "Create missing tickets: yes" and "Apply fixes: yes", so
+#        every check in the agent runs on every run. It reads every mapped Story
+#        and epic child, and writes build-tmp/jira-state.json,
+#        build-tmp/jira-cache.json and samples/review-register.json.
+#      - --existing-only: updates existing Jira tickets only. It creates no
+#        Story. It checks only the Stories that Jira reports as updated since
+#        build-tmp/last-sync.json (status and description rules). It does not
+#        read other Stories, epic children or the review register.
 #   2. Runs src/build-outputs.py. This applies the Jira state to
 #      samples/jira-map.json and the changes files, then rebuilds every
 #      output markdown file under outputs/.
 #   3. Runs src/render-html.py. This writes the four consolidated HTML files.
 #
 # Usage (from the repo root, in Git Bash):
-#   bash src/update-outputs.sh
+#   bash src/update-outputs.sh                  # full sync
+#   bash src/update-outputs.sh --existing-only  # update existing tickets only
 #
 # Step 2 and 3 always run, even if the agent fails. If the agent fails, the
 # build uses the statuses already stored in samples/jira-map.json.
@@ -23,13 +28,33 @@ set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
+EXISTING_ONLY=0
+NEW_ONLY=0
+for arg in "$@"; do
+  case "$arg" in
+    --existing-only) EXISTING_ONLY=1 ;;
+    --new-only) NEW_ONLY=1 ;;
+    *) echo "Unknown option: $arg (use --existing-only, --new-only or no option)" >&2; exit 2 ;;
+  esac
+done
+
 # Headless (-p) runs deny any tool that is not pre-approved, so the agent needs
 # an explicit allowlist. The prompt comes first: --allowedTools is variadic and
 # would swallow it.
 status=0
-python src/ingest-inputbase.py || echo "WARNING: samples/inputbase has items that were not added. See the CHANGED or SKIP lines above." >&2
+if [ "$EXISTING_ONLY" -eq 0 ]; then
+  python src/ingest-inputbase.py || echo "WARNING: samples/inputbase has items that were not added. See the CHANGED or SKIP lines above." >&2
+fi
 
-claude -p "Run the Jira sync procedure now, with every check. Create missing tickets: yes. Apply fixes: yes. Write build-tmp/jira-state.json, build-tmp/jira-cache.json, samples/review-register.json, and samples/<sample>-changes.json (for the full-stop fix, step 3f) where the rules say so. Write no other file." \
+if [ "$NEW_ONLY" -eq 1 ]; then
+  PROMPT="Create Jira tickets for new items only. Do not run the full checks and do not change any existing ticket. Find every change in samples/*-changes.json that has no jira key. For each one, create its Story using the skills.md rules (labels, starting status, duplicate-heading check; search for an existing Story with the same heading first and map it instead of creating a second one). Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"created\", in the form {\"sample-N\": {\"C18\": \"KAN-n\"}}, and \"statuses\", in the form {\"KAN-n\": \"Status name\"}, both covering only the Stories you created. Write no other file."
+elif [ "$EXISTING_ONLY" -eq 1 ]; then
+  PROMPT="Update existing Jira tickets only. Do not create any Story or Task, and do not map any change to a new ticket. Do not read any file under samples/ (not the changes files, jira-map.json, inputbase, rag or pdf-inputs). Do not run the full checks. Search Jira with searchJiraIssuesUsingJql: project = KAN AND issuetype in (Story, Task) AND updated >= the time in build-tmp/last-sync.json (if that file is missing, use updated >= -1d). For each Story it returns, record its current Jira status. Also fetch its description. Move a Story to Review only when its sentence is incomplete (skills.md section 9). Report a missing summary line or full stop, but change nothing for it, because that fix needs the changes files, which this mode does not read. Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"statuses\", in the form {\"KAN-n\": \"Status name\"}, covering the Stories you checked; and \"epic_children\", an empty object. Then write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}. Write no other file."
+else
+  PROMPT="Run the Jira sync procedure now, with every check. Create missing tickets: yes. Apply fixes: yes. Write build-tmp/jira-state.json, build-tmp/jira-cache.json, samples/review-register.json, and samples/<sample>-changes.json (for the full-stop fix, step 3f), and samples/rag/<pdf-name>.md for each PDF in samples/pdf-inputs, where the rules say so. Also write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}, so that --existing-only can find the Jira changes since this run. Write no other file."
+fi
+
+claude -p "$PROMPT" \
   --agent release-notes-updater \
   --allowedTools "Read,Write,Edit,Glob,Grep,Skill,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,mcp__atlassian__listJiraIssueComments,mcp__atlassian__transitionJiraIssue,mcp__atlassian__editJiraIssue,Bash(date:*),Bash(mkdir:*)" \
   || status=$?

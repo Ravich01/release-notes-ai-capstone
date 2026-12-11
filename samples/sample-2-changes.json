@@ -6,7 +6,7 @@
     {
       "id": "C1",
       "type": "breaking",
-      "summary": "Removed legacy v1 export API; use the v2 export endpoint instead",
+      "summary": "Removed legacy v1 export API; use the v2 export endpoint instead.",
       "audience": "Integration developers",
       "action_required": "Migrate to v2 export endpoint before upgrading",
       "jira": "KAN-15"
@@ -14,7 +14,7 @@
     {
       "id": "C2",
       "type": "feature",
-      "summary": "Added scheduled exports (NW-1101)",
+      "summary": "Added scheduled exports (NW-1101).",
       "audience": "Team admins",
       "action_required": "None",
       "jira": "KAN-16"
@@ -22,7 +22,7 @@
     {
       "id": "C3",
       "type": "fix",
-      "summary": "Fixed incorrect time zone on weekly reports",
+      "summary": "Fixed incorrect time zone on weekly reports.",
       "audience": "Analysts",
       "action_required": "None",
       "jira": "KAN-17"
@@ -30,7 +30,7 @@
     {
       "id": "C4",
       "type": "improvement",
-      "summary": "Sign in now remembers device for 30 days",
+      "summary": "Sign in now remembers device for 30 days.",
       "audience": "All users",
       "action_required": "None",
       "jira": "KAN-18"
@@ -38,70 +38,70 @@
     {
       "id": "C5",
       "type": "feature",
-      "summary": "Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers",
+      "summary": "Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers.",
       "audience": "Store associates",
       "action_required": "None"
     },
     {
       "id": "C6",
       "type": "feature",
-      "summary": "Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store",
+      "summary": "Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store.",
       "audience": "Store associates",
       "action_required": "Pair NFC card readers in POS Device Settings"
     },
     {
       "id": "C7",
       "type": "feature",
-      "summary": "Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels",
+      "summary": "Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels.",
       "audience": "Merchandisers",
       "action_required": "None"
     },
     {
       "id": "C8",
       "type": "improvement",
-      "summary": "Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers",
+      "summary": "Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers.",
       "audience": "Marketing specialists",
       "action_required": "None"
     },
     {
       "id": "C9",
       "type": "improvement",
-      "summary": "Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags",
+      "summary": "Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags.",
       "audience": "Store managers",
       "action_required": "None"
     },
     {
       "id": "C10",
       "type": "fix",
-      "summary": "Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment",
+      "summary": "Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment.",
       "audience": "Store associates",
       "action_required": "Enable Ship-to-Home Routing in Store Fulfillment Settings"
     },
     {
       "id": "C11",
       "type": "improvement",
-      "summary": "End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift",
+      "summary": "End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift.",
       "audience": "Store managers",
       "action_required": "None"
     },
     {
       "id": "C12",
       "type": "fix",
-      "summary": "Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout",
+      "summary": "Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout.",
       "audience": "Store associates",
       "action_required": "None"
     },
     {
       "id": "C13",
       "type": "fix",
-      "summary": "Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags",
+      "summary": "Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags.",
       "audience": "Store associates",
       "action_required": "None"
     },
     {
       "id": "C14",
       "type": "fix",
-      "summary": "Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages",
+      "summary": "Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages.",
       "audience": "Retail administrators",
       "action_required": "None"
     },
@@ -138,7 +138,8 @@
       "module": "Retail",
       "inputbase_status": null,
       "incomplete": false,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-126"
     },
     {
       "id": "C19",
@@ -149,7 +150,8 @@
       "module": "Retail",
       "inputbase_status": "Review",
       "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-127"
     },
     {
       "id": "C20",
@@ -160,18 +162,20 @@
       "module": "Retail",
       "inputbase_status": null,
       "incomplete": false,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-128"
     },
     {
       "id": "C21",
       "type": "fix",
       "summary": "Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout.",
-      "audience": "None",
+      "audience": "Store Associates, Cashiers",
       "action_required": "None",
       "module": "Retail",
-      "inputbase_status": "Review",
-      "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-129"
     },
     {
       "id": "C22",
@@ -182,7 +186,80 @@
       "module": "Retail",
       "inputbase_status": "Review",
       "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-130"
+    },
+    {
+      "id": "C23",
+      "type": "feature",
+      "summary": "Customers completing in-store checkouts can now scan a terminal QR code to receive an itemized digital receipt and automatically register serialized electronics for manufacturer warranty tracking without sharing personal email addresses at the counter.",
+      "audience": "Cashiers, Store Managers",
+      "action_required": "Enable QR receipt prompts in POS Terminal Settings > Customer Receipts",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-143"
+    },
+    {
+      "id": "C24",
+      "type": "improvement",
+      "summary": "Store fulfillment tablets now trigger an audible chime and pin customer order details to the top of the dispatch queue the moment a shopper enters the store parking geofence.",
+      "audience": "Fulfillment Associates, Store Supervisors",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-144"
+    },
+    {
+      "id": "C25",
+      "type": "feature",
+      "summary": "Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations.",
+      "audience": "Regional Merchandisers, Store Managers",
+      "action_required": "Enable transfer thresholds in Store Inventory > Rebalancing",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-145"
+    },
+    {
+      "id": "C26",
+      "type": "known_issue",
+      "summary": "When a customer pays with two separate physical gift cards in a single transaction, the thermal receipt footer displays the remaining balance for only the second card. Workaround: Verify the first card balance via the POS balance inquiry shortcut.",
+      "audience": "Cashiers, Store Supervisors",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-146"
+    },
+    {
+      "id": "C27",
+      "type": "feature",
+      "summary": "Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels.",
+      "audience": "Sales Associates, Store Managers",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-161"
+    },
+    {
+      "id": "C28",
+      "type": "improvement",
+      "summary": "When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before.",
+      "audience": "Store Associates, Inventory Leads",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-162"
     }
   ]
 }

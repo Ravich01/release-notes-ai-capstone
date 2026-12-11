@@ -1,0 +1,48 @@
+[sample-1] C24 <- Super administrators can now assign regional branch managers (status: none)
+[sample-2] C23 <- Customers completing in-store checkouts can now scan a termi (status: none)
+[sample-3] C20 <- Capitalized equipment purchases now automatically generate m (status: none)
+[sample-5] C39 <- Warehouse pick lists for perishable and batch-tracked SKUs n (status: none)
+[sample-4] C25 <- Customers can now initiate self-service warranty exchanges d (status: none)
+[sample-1] C25 <- Outbound system event webhooks now automatically retry faile (status: none)
+[sample-2] C24 <- Store fulfillment tablets now trigger an audible chime and p (status: none)
+[sample-4] C26 <- Incoming email and chat replies expressing repeated frustrat (status: none)
+[sample-3] C21 <- Resolved a calculation error where early-payment net-10 disc (status: none)
+[sample-5] C40 <- Fixed an issue where canceled purchase orders were inadverte (status: none)
+[sample-1] C26 <- Administrators can now grant time-bound elevated permissions (status: none)
+[sample-2] C25 <- Regional merchandisers can now trigger automated inter-branc (status: none)
+[sample-3] C22 <- Employees uploading mobile photos of travel and meal receipt (status: none)
+[sample-5] C41 <- Receiving clerks are now automatically prompted to divert a  (status: none)
+[sample-4] C27 <- Support specialists can now request a one-click browser co-b (status: none)
+[sample-3] C23 <- Treasury teams can now model weekly cash inflows and outflow (status: none)
+[sample-5] C42 <- Outbound load planning now calculates three-dimensional pall (status: none)
+[sample-1] C27 <- Fixed an issue where nested identity provider groups took up (status: none)
+[sample-4] C28 <- Resolved an issue where regional public holidays configured  (status: none)
+[sample-2] C26 <- When a customer pays with two separate physical gift cards i (status: none)
+inputbase: 20 added, 10 already present, 0 skipped
+No Jira changes were needed, so I made none. The state files are written.
+
+- **Search window:** `build-tmp/last-sync.json` was missing, so I used `updated >= -1d`. The search returned 132 Stories and Tasks across two pages.
+- **Status differences:** none. Every returned key that is in `samples/jira-map.json` has the same status in Jira as in the map.
+- **Summary line:** every checked description has a `Summary:` line.
+- **Full stops:** none missing.
+- **Incomplete sentences:** all of them are already in Review at High priority, so no change was needed:
+  - KAN-56 ("…after backordered"), KAN-118 ("…until."), KAN-120 ("…while."), KAN-125 ("…without."), KAN-127 ("…while."), KAN-128 ("…during.") and KAN-70 ("…instead of individual.", arguably cut off).
+- **Left alone, not incomplete:** KAN-119 is a complete sentence in Review at High, and KAN-46 is a sentence fragment in Completed at High that is fixable by grammar, so neither needed a move.
+- **Heading-only summaries:** KAN-110 to KAN-115 have a title-only `Summary:` line. They are already in Review at High, so I left them.
+- **Not in scope, noticed in passing:** KAN-81's description says `Type: Fixed issue` but its sample line says `Type: improvement`. I did not change it.
+- **Unmapped:** KAN-137 and KAN-138 are not in the map. I read them, found them complete, and did not map them.
+
+I wrote `build-tmp/jira-state.json` with `statuses` for all 132 keys (including Tasks KAN-57, 73, 74 and 75) and `epic_children` as `{}`. I wrote `build-tmp/last-sync.json` with `{"time": "2026-12-11T11:33:08Z"}`, so the next run's window starts there. I wrote no other file and no changes to any Jira ticket.
+[sample-1] completed 7/23; changes with no ticket: 4; unmapped tickets: 0
+[sample-2] completed 8/22; changes with no ticket: 4; unmapped tickets: 0
+[sample-3] completed 6/19; changes with no ticket: 4; unmapped tickets: 2
+[sample-4] completed 12/24; changes with no ticket: 4; unmapped tickets: 0
+[sample-5] completed 7/38; changes with no ticket: 4; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+EXIT 0

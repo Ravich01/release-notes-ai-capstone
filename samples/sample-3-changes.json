@@ -6,7 +6,7 @@
     {
       "id": "C1",
       "type": "feature",
-      "summary": "Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals",
+      "summary": "Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals.",
       "audience": "Accounts payable specialists",
       "action_required": "None",
       "jira": "KAN-19"
@@ -14,7 +14,7 @@
     {
       "id": "C2",
       "type": "feature",
-      "summary": "Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements",
+      "summary": "Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements.",
       "audience": "Treasury analysts",
       "action_required": "Connect corporate bank feeds in Treasury Settings",
       "jira": "KAN-20"
@@ -22,7 +22,7 @@
     {
       "id": "C3",
       "type": "feature",
-      "summary": "ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts",
+      "summary": "ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts.",
       "audience": "Revenue accountants",
       "action_required": "None",
       "jira": "KAN-21"
@@ -30,7 +30,7 @@
     {
       "id": "C4",
       "type": "feature",
-      "summary": "Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations",
+      "summary": "Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations.",
       "audience": "Finance controllers",
       "action_required": "None",
       "jira": "KAN-22"
@@ -38,7 +38,7 @@
     {
       "id": "C5",
       "type": "feature",
-      "summary": "Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments",
+      "summary": "Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments.",
       "audience": "Financial planners",
       "action_required": "None",
       "jira": "KAN-23"
@@ -46,7 +46,7 @@
     {
       "id": "C6",
       "type": "fix",
-      "summary": "Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts",
+      "summary": "Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts.",
       "audience": "Finance controllers",
       "action_required": "None",
       "jira": "KAN-24"
@@ -54,7 +54,7 @@
     {
       "id": "C7",
       "type": "improvement",
-      "summary": "Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions",
+      "summary": "Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions.",
       "audience": "Tax specialists",
       "action_required": "Enable regional e-invoicing templates in Tax Configuration",
       "jira": "KAN-25"
@@ -62,7 +62,7 @@
     {
       "id": "C8",
       "type": "improvement",
-      "summary": "Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores",
+      "summary": "Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores.",
       "audience": "Accounts receivable specialists",
       "action_required": "None",
       "jira": "KAN-26"
@@ -70,7 +70,7 @@
     {
       "id": "C9",
       "type": "improvement",
-      "summary": "General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting",
+      "summary": "General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting.",
       "audience": "Staff accountants",
       "action_required": "None",
       "jira": "KAN-27"
@@ -78,7 +78,7 @@
     {
       "id": "C10",
       "type": "improvement",
-      "summary": "Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings",
+      "summary": "Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings.",
       "audience": "Staff accountants",
       "action_required": "None",
       "jira": "KAN-28"
@@ -86,7 +86,7 @@
     {
       "id": "C11",
       "type": "fix",
-      "summary": "Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports",
+      "summary": "Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports.",
       "audience": "Accounts receivable specialists",
       "action_required": "None",
       "jira": "KAN-29"
@@ -94,7 +94,7 @@
     {
       "id": "C12",
       "type": "fix",
-      "summary": "Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end",
+      "summary": "Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end.",
       "audience": "Staff accountants",
       "action_required": "None",
       "jira": "KAN-30"
@@ -102,7 +102,7 @@
     {
       "id": "C13",
       "type": "fix",
-      "summary": "Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses",
+      "summary": "Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses.",
       "audience": "Treasury analysts",
       "action_required": "None",
       "jira": "KAN-31"
@@ -110,7 +110,7 @@
     {
       "id": "C14",
       "type": "fix",
-      "summary": "Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars",
+      "summary": "Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars.",
       "audience": "Finance controllers",
       "action_required": "None",
       "jira": "KAN-32"
@@ -118,7 +118,7 @@
     {
       "id": "C15",
       "type": "known_issue",
-      "summary": "Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items",
+      "summary": "Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items.",
       "audience": "Finance administrators",
       "action_required": "None",
       "jira": "KAN-33"
@@ -134,10 +134,106 @@
     {
       "id": "C17",
       "type": "fix",
-      "summary": "Fixed multi-department budget variance reports",
+      "summary": "Fixed multi-department budget variance reports.",
       "audience": "Financial planners",
       "action_required": "None",
       "jira": "KAN-105"
+    },
+    {
+      "id": "C18",
+      "type": "feature",
+      "summary": "The consolidation engine now detects matching intercompany receivables and payables across subsidiary ledgers and generates draft elimination journal entries at month-end close.",
+      "audience": "Controllers, Senior Accountants",
+      "action_required": "Map intercompany account pairs in Accounting > Consolidation Setup",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-131"
+    },
+    {
+      "id": "C19",
+      "type": "improvement",
+      "summary": "Accounts payable clerks now receive inline warning badges on vendor bills whenever cumulative year-to-date payments approach statutory tax reporting thresholds.",
+      "audience": "Accounts Payable",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-132"
+    },
+    {
+      "id": "C20",
+      "type": "feature",
+      "summary": "Capitalized equipment purchases now automatically generate monthly straight-line or declining-balance depreciation journal entries upon asset activation and post directly to designated expense accounts.",
+      "audience": "Fixed Asset Accountants, Controllers",
+      "action_required": "Assign default asset class lifespans in Finance > Fixed Assets",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-147"
+    },
+    {
+      "id": "C21",
+      "type": "fix",
+      "summary": "Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal.",
+      "audience": "Accounts Payable",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-148"
+    },
+    {
+      "id": "C22",
+      "type": "feature",
+      "summary": "Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines.",
+      "audience": "Expense Auditors, Accounts Payable",
+      "action_required": "Enable OCR matching in Expenses > Card Feeds",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-149"
+    },
+    {
+      "id": "C23",
+      "type": "improvement",
+      "summary": "Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view.",
+      "audience": "Treasury Managers, CFOs",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-150"
+    },
+    {
+      "id": "C24",
+      "type": "feature",
+      "summary": "The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached.",
+      "audience": "Tax Managers, Controllers",
+      "action_required": "Review jurisdiction alerts in Finance > Tax Compliance",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-163"
+    },
+    {
+      "id": "C25",
+      "type": "fix",
+      "summary": "Resolved an issue where 12-month prepaid software subscription schedules left a $0.02 residual balance in the final recognition period.",
+      "audience": "General Ledger Accountants",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": null,
+      "incomplete": false,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-164"
     }
   ]
 }

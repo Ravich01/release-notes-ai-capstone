@@ -325,6 +325,10 @@ def main():
     args = p.parse_args()
 
     items = parse(Path(args.input).read_text(encoding="utf-8"))
+    # Text extracted from PDFs (samples/pdf-inputs) is read the same way; see samples/rag/README.md.
+    if Path(args.input) == SAMPLES / "inputbase":
+        for rag_file in sorted(f for f in (SAMPLES / "rag").glob("*.md") if f.name != "README.md"):
+            items.extend(parse(rag_file.read_text(encoding="utf-8")))
     added = skipped = problems = 0
     touched = {}
     dirty = set()

@@ -9,7 +9,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": "New feature",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:32:37Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review in the sync run: grammar errors (no full stop, no Action text) with no grnspell=true marker (skills.md section 5 and 6c). Time is the run's check time. Writer marker kept as rn_final."}
       ],
@@ -23,7 +23,7 @@
       "category_at_move": "New feature",
       "reason": "no Type line; indirect text",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -38,7 +38,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -53,7 +53,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -68,7 +68,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -83,7 +83,7 @@
       "category_at_move": "New feature",
       "reason": "no Type line; indirect text",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -98,7 +98,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -113,7 +113,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -128,7 +128,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -143,7 +143,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:55:44Z", "from_status": "Review", "to_status": "Completed", "note": "moved to Completed by the user; kept in Completed by the user decision (no writer marker)"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -158,7 +158,7 @@
       "category_at_move": "Improvement",
       "reason": "Type says improvement; summary reads as new feature",
       "rn_final": "Fixed issue",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:32:37Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review in the sync run: grammar errors (no full stop, no Action text) with no grnspell=true marker (skills.md section 5 and 6c). Time is the run's check time. Leftover 'Type: improvement' in the Sample line disagrees with Type: Fixed issue; writer to remove it."}
       ],
@@ -172,7 +172,7 @@
       "category_at_move": "Known issue",
       "reason": "Type: fix conflicts with comment",
       "rn_final": "Known issue",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:43:32Z", "from_status": "Review", "to_status": "Completed", "note": "status moved by someone else; writer marker present, status left as is"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "under review: Known issue whose heading starts with Fixed (resolve-category-reviews state C); writer marker kept"},
@@ -188,7 +188,7 @@
       "category_at_move": "Improvement",
       "reason": "Type says improvement; summary reads as new feature",
       "rn_final": "Improvement",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:32:37Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review in the sync run: grammar errors (no full stop, no Action text) with no grnspell=true marker (skills.md section 5 and 6c). Time is the run's check time. Writer marker kept as rn_final."}
       ],
@@ -202,7 +202,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -216,7 +216,7 @@
       "category_at_move": "New feature",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -230,7 +230,7 @@
       "category_at_move": "New feature",
       "reason": "no Type line; indirect text",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -244,7 +244,7 @@
       "category_at_move": "Improvement",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -258,7 +258,7 @@
       "category_at_move": "Improvement",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -272,7 +272,7 @@
       "category_at_move": "New feature",
       "reason": "no Type line; indirect text",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -286,7 +286,7 @@
       "category_at_move": "Improvement",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -300,7 +300,7 @@
       "category_at_move": "Improvement",
       "reason": "no Type line; indirect text",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review (review-register check)"}
@@ -314,7 +314,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": []
     },
     {
@@ -325,7 +325,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": "Improvement",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:32:37Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review in the sync run: grammar errors (no full stop, no Action text) with no grnspell=true marker (skills.md section 5 and 6c). Time is the run's check time. Writer marker kept as rn_final."}
       ],
@@ -339,7 +339,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": "Improvement",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:32:37Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review in the sync run: grammar errors (no full stop, no Action text) with no grnspell=true marker (skills.md section 5 and 6c). Time is the run's check time. Writer marker kept as rn_final."}
       ],
@@ -353,7 +353,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:36:37Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved back to Review"},
@@ -368,7 +368,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": "Fixed issue",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "incomplete sentence (Summary cut off after 'individual'); step 3e moved to Review at High priority; writer marker kept"},
         {"when": "2026-12-11T09:54:58Z", "from_status": "Completed", "to_status": "Review", "note": "incomplete sentence: Jira summary cut off after 'individual.'; step 3e, High priority already set; writer marker kept (review-register check)"}
@@ -383,7 +383,7 @@
       "category_at_move": "Fixed issue",
       "reason": "summary only",
       "rn_final": "Known issue",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T03:28:16Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review: Known issue cannot start with Fixed/Resolved; held value was Known issue"},
         {"when": "2026-12-08T03:40:01Z", "from_status": "Review", "to_status": "Completed", "note": "moved back to Completed after the summary was changed; writer marker restored as rn_final"},
@@ -400,7 +400,7 @@
       "category_at_move": "Improvement",
       "reason": "Type says improvement; summary reads as new feature",
       "rn_final": "Improvement",
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T09:32:37Z", "from_status": "Completed", "to_status": "Review", "note": "moved to Review in the sync run: grammar errors (no full stop, no Action text) with no grnspell=true marker (skills.md section 5 and 6c). Time is the run's check time. Writer marker kept as rn_final. Now a Task, not a Story."}
       ],
@@ -414,7 +414,7 @@
       "category_at_move": "New feature",
       "reason": "text only: description says \"The type is a new feature\"",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:36:37Z", "from_status": "Completed", "to_status": "Review", "note": "added to register; no writer marker"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
@@ -429,7 +429,7 @@
       "category_at_move": "New feature",
       "reason": "text only: change JSON type feature, no Type line",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-08T02:36:37Z", "from_status": "Completed", "to_status": "Review", "note": "added to register; no writer marker"},
         {"when": "2026-12-11T09:28:00Z", "from_status": "Completed", "to_status": "Review", "note": "no writer marker; moved to Review"},
@@ -444,7 +444,7 @@
       "category_at_move": "New feature",
       "reason": "no Type line; text only (inputbase heading has no Category Type)",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T10:15:55Z", "from_status": "To Do", "to_status": "Review", "note": "moved to Review in step 3d: inputbase heading has no Category Type (skills.md section 6); category from text, writer to confirm"}
       ]
@@ -457,7 +457,7 @@
       "category_at_move": "Fixed issue",
       "reason": "no Type line; text only (inputbase heading has no Category Type)",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T10:15:55Z", "from_status": "To Do", "to_status": "Review", "note": "moved to Review in step 3d: inputbase heading has no Category Type (skills.md section 6); category from text, writer to confirm"}
       ]
@@ -470,10 +470,32 @@
       "category_at_move": "New feature",
       "reason": "no Type line; text only (inputbase heading has no Category Type)",
       "rn_final": null,
-      "last_checked": "2026-12-11T10:15:55Z",
+      "last_checked": "2026-12-11T11:25:34Z",
       "history": [
         {"when": "2026-12-11T10:15:55Z", "from_status": "To Do", "to_status": "Review", "note": "moved to Review in step 3d: inputbase heading has no Category Type (skills.md section 6); category from text, writer to confirm"}
       ]
+    },
+    {
+      "key": "KAN-118",
+      "sample": "sample-4",
+      "moved_on": "2026-12-11T11:06:30Z",
+      "status_at_move": "Review",
+      "category_at_move": "Improvement",
+      "reason": "no Type line; text only (inputbase heading has no Category Type; Audience and Action missing)",
+      "rn_final": null,
+      "last_checked": "2026-12-11T11:25:34Z",
+      "history": []
+    },
+    {
+      "key": "KAN-120",
+      "sample": "sample-5",
+      "moved_on": "2026-12-11T11:06:30Z",
+      "status_at_move": "Review",
+      "category_at_move": "Improvement",
+      "reason": "no Type line; text only (inputbase heading has no Category Type; Audience and Action missing)",
+      "rn_final": null,
+      "last_checked": "2026-12-11T11:25:34Z",
+      "history": []
     }
   ]
 }
