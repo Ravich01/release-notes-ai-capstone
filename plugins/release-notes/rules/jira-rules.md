@@ -123,3 +123,8 @@ A release-notes ticket can be a Story or a Task. Both are mapped in `samples/jir
 - **Default labels.** Every Story or Task mapped to a release-notes change carries two labels: the release label `26.12-Release-Notes` and the module label (`Admin staff`, `Retail`, `Finance`, `Supply Chain` or `Customer Support`, as in `inputbase-intake` section 3). These are set when the ticket is created. Any other label the ticket has is kept.
 - **Existing tickets.** A mapped ticket that lacks either default label gets it added on the next sync run with `Apply fixes: yes`. Without that, the missing label is reported only.
 - **Complete description.** The description holds the `Summary:`, `Audience:` and `Action required:` lines, and each one must have text. The `Summary:` line is shown on the HTML pages, so it must be a clear, complete sentence. A sentence that cannot be made complete goes to Review under section 9. A missing line, or an empty one, makes the item incomplete under section 7.
+
+## 15. Excluded tickets are not considered
+
+- The tickets listed in `samples/excluded-tickets.json` are excluded. Every sync and SME or check skill skips them: no read, no update, no status move, no label change, no duplicate check, and no creation in their place. Each is named once in the report under "Excluded tickets", with its reason.
+- The list is changed only by the `excluded-tickets` skill and only on the writer's instruction. The exclusion does not close or delete a ticket in Jira.

@@ -1,0 +1,15 @@
+{
+  "description": "Jira tickets that the release-notes sync and every SME or check skill must not read, update, move, label or count. Managed by the excluded-tickets skill. Add or remove an entry only on the writer's instruction. Nothing here closes or deletes a ticket in Jira.",
+  "excluded": [
+    {
+      "key": "KAN-132",
+      "reason": "Duplicate ticket for the same release-note item. Writer instruction, 2026-12-12: not to be considered or updated.",
+      "added_on": "2026-12-12"
+    },
+    {
+      "key": "KAN-138",
+      "reason": "Duplicate of KAN-132 (created in a second run). Writer instruction, 2026-12-12: not to be considered or updated.",
+      "added_on": "2026-12-12"
+    }
+  ]
+}

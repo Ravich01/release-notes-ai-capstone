@@ -1,0 +1,176 @@
+1|C1|KAN-7|SMEFee|M|Added dark mode option in Settings (NW-1042).
+1|C2|KAN-8|SMEFee|M|Added dark mode option in admin system settings (NW-1042).
+1|C3|KAN-9|SMEFee|M|Faster login on slow networks.
+1|C4|KAN-10|Comple|M|Dashboard loads 40% faster for large teams.
+1|C5|KAN-11|SMEFee|M|Fixed crash when exporting empty reports (NW-988).
+1|C6|KAN-12|SMEFee|M|Fixed control panel not saving preferences.
+1|C7|KAN-13|SMEFee|M|Notifications may arrive up to 5 minutes late on Android.
+1|C8|KAN-14|SMEFee|M|Improved search relevance.
+1|C9|KAN-86|SMEFee|H|Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click.
+1|C10|KAN-87|SMEFee|H|Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes.
+1|C11|KAN-88|SMEFee|H|Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
+1|C12|KAN-89|SMEFee|H|Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range.
+1|C13|KAN-90|SMEFee|H|Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles.
+1|C14|KAN-91|SMEFee|H|Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed.
+1|C15|KAN-92|SMEFee|H|Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking.
+1|C16|KAN-93|SMEFee|H|Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs.
+1|C17|KAN-94|SMEFee|H|Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes.
+1|C18|KAN-95|SMEFee|H|Fixed custom email notification templates reverting to default branding after system maintenance updates.
+1|C19|KAN-121|To Do|M|System administrators can now set mandatory expiration lifespans on service account tokens and trigger automated email reminders to token owners 14 days prior to revocation.
+1|C20|KAN-122|To Do|M|System audit trails now record before-and-after values whenever privileged administrators modify user email addresses, tax IDs, or bank routing fields across master records.
+1|C21|KAN-123|To Do|M|HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager.
+1|C22|KAN-124|SMEFee|H|Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on.
+1|C23|KAN-125|SMEFee|H|Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers.
+1|C24|KAN-139|To Do|M|Super administrators can now assign regional branch managers to manage user password resets, device enrollments, and group memberships strictly within their designated regional branch without exposing global tenant settings.
+1|C25|KAN-140|To Do|M|Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay.
+1|C26|KAN-141|To Do|M|Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration.
+1|C27|KAN-142|To Do|M|Fixed an issue where nested identity provider groups took up to 30 minutes to propagate newly added members into downstream application role assignments.
+1|C28|KAN-159|To Do|M|System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard.
+1|C29|KAN-160|To Do|M|The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports.
+1|C30|KAN-169|To Do|M|System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation.
+1|C31|KAN-170|To Do|M|Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation.
+1|C32|KAN-188|SMEFee|H|Automated SCIM Group-to-Role Synchronization.
+1|C33|KAN-181|SMEFee|H|Granular Session IP Binding for Privileged Roles.
+2|C1|KAN-15|SMEFee|M|Removed legacy v1 export API; use the v2 export endpoint instead.
+2|C2|KAN-16|SMEFee|M|Added scheduled exports (NW-1101).
+2|C3|KAN-17|SMEFee|M|Fixed incorrect time zone on weekly reports.
+2|C4|KAN-18|SMEFee|M|Sign in now remembers device for 30 days.
+2|C5|KAN-77|Review|M|Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers.
+2|C6|KAN-76|SMEFee|M|Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store.
+2|C7|KAN-78|SMEFee|M|Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels.
+2|C8|KAN-79|Comple|M|Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers.
+2|C9|KAN-80|Comple|M|Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags.
+2|C10|KAN-81|Comple|M|Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment.
+2|C11|KAN-82|SMEFee|M|End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift.
+2|C12|KAN-83|Review|M|Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout.
+2|C13|KAN-84|Comple|M|Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags.
+2|C14|KAN-85|Review|M|Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages.
+2|C15|KAN-96|Review|M|Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor.
+2|C16|KAN-97|SMEFee|M|Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations.
+2|C17|KAN-98|Review|M|Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions.
+2|C18|KAN-126|To Do|M|Store cashiers now submit end-of-shift till counts without viewing expected system totals beforehand, reducing reconciliation bias and automatically flagging variance discrepancies above regional thresholds.
+2|C19|KAN-127|Review|H|When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand **while streamlining checkout with pre-filled shipping details.**
+2|C20|KAN-128|Review|H|Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during.
+2|C21|KAN-129|Review|H|Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout.
+2|C22|KAN-130|Review|H|When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally.
+2|C23|KAN-143|To Do|M|Customers completing in-store checkouts can now scan a terminal QR code to receive an itemized digital receipt and automatically register serialized electronics for manufacturer warranty tracking without sharing personal email addresses at the counter.
+2|C24|KAN-144|To Do|M|Store fulfillment tablets now trigger an audible chime and pin customer order details to the top of the dispatch queue the moment a shopper enters the store parking geofence.
+2|C25|KAN-145|To Do|M|Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations.
+2|C26|KAN-146|To Do|M|When a customer pays with two separate physical gift cards in a single transaction, the thermal receipt footer displays the remaining balance for only the second card. Workaround: Verify the first card balance via the POS balance inquiry shortcut.
+2|C27|KAN-161|To Do|M|Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels.
+2|C28|KAN-162|SMEFee|H|When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before.
+2|C29|KAN-171|To Do|M|Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth.
+2|C30|KAN-176|Review|H|Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery.
+2|C31|KAN-179|Review|H|Dynamic Curbside Arrival Geofencing.
+2|C32|KAN-180|Review|H|Real-Time Multi-Store Inventory Lookup at POS.
+3|C1|KAN-19|Review|M|Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals.
+3|C2|KAN-20|Review|M|Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements.
+3|C3|KAN-21|Comple|M|ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts.
+3|C4|KAN-22|Review|M|Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations.
+3|C5|KAN-23|Comple|M|Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments.
+3|C6|KAN-24|Comple|M|Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts.
+3|C7|KAN-25|Review|M|Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions.
+3|C8|KAN-26|Comple|M|Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores.
+3|C9|KAN-27|Comple|M|General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting.
+3|C10|KAN-28|Review|M|Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings.
+3|C11|KAN-29|Review|M|Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports.
+3|C12|KAN-30|Review|M|Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end.
+3|C13|KAN-31|Comple|M|Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses.
+3|C14|KAN-32|Review|M|Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars.
+3|C15|KAN-33|Review|M|Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items.
+3|C16|KAN-104|Review|H|Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing.
+3|C17|KAN-105|Review|H|Fixed multi-department budget variance reports.
+3|C18|KAN-131|To Do|M|The consolidation engine now detects matching intercompany receivables and payables across subsidiary ledgers and generates draft elimination journal entries at month-end close.
+3|C19|KAN-132|To Do|M|Accounts payable clerks now receive inline warning badges on vendor bills whenever cumulative year-to-date payments approach statutory tax reporting thresholds.
+3|C20|KAN-147|To Do|M|Capitalized equipment purchases now automatically generate monthly straight-line or declining-balance depreciation journal entries upon asset activation and post directly to designated expense accounts.
+3|C21|KAN-148|To Do|M|Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal.
+3|C22|KAN-149|To Do|M|Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines.
+3|C23|KAN-150|To Do|M|Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view.
+3|C24|KAN-163|To Do|M|The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached.
+3|C25|KAN-164|To Do|M|Resolved an issue where 12-month prepaid software subscription schedules left a $0.02 residual balance in the final recognition period.
+3|C26|KAN-172|To Do|M|Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication.
+3|C27|KAN-173|To Do|M|The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions.
+3|C28|KAN-182|Review|H|Automated Vendor W-9 & Tax Certificate Expiration Tracking.
+3|C29|KAN-183|Review|H|Multi-Currency Credit Memo FX Rate Lock.
+4|C1|KAN-37|Comple|M|AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue.
+4|C2|KAN-38|Comple|M|Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline.
+4|C3|KAN-39|Comple|M|New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket.
+4|C4|KAN-40|Comple|M|SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply.
+4|C5|KAN-41|Comple|M|Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours.
+4|C6|KAN-42|Comple|H|CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure.
+4|C7|KAN-43|Comple|M|Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously.
+4|C8|KAN-44|Comple|M|Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients.
+4|C9|KAN-45|Comple|M|Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues.
+4|C10|KAN-46|SMEFee|H|The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.
+4|C11|KAN-73|SMEFee|M|Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation.
+4|C12|KAN-74|SMEFee|M|Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages.
+4|C13|KAN-102|Comple|M|Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion.
+4|C14|KAN-103|To Do|M|Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session.
+4|C15|KAN-111|Review|H|Omnichannel Ticket Merge & Split.
+4|C16|KAN-112|Review|H|Live SLA Countdown Indicators.
+4|C17|KAN-113|Review|H|Canned Response Macro Variables.
+4|C18|KAN-114|Review|H|CSAT Survey Link Expiration.
+4|C19|KAN-115|Review|H|Escalation Tier Routing.
+4|C20|KAN-116|SMEFee|H|During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click.
+4|C21|KAN-117|Review|H|Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline.
+4|C22|KAN-118|SMEFee|H|When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until.
+4|C23|KAN-133|To Do|M|Support agents can now merge duplicate customer inquiries from email, live chat, and social channels into a single chronological thread, or split multi-issue tickets into separate child cases without losing attachment history.
+4|C24|KAN-134|To Do|M|Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration.
+4|C25|KAN-151|To Do|M|Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case.
+4|C26|KAN-152|To Do|M|Incoming email and chat replies expressing repeated frustration or urgent cancellation intent are now automatically flagged with a high-priority sentiment indicator for rapid supervisor review.
+4|C27|KAN-153|To Do|M|Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen.
+4|C28|KAN-154|To Do|M|Resolved an issue where regional public holidays configured in the support schedule were ignored when calculating automated out-of-office email replies.
+4|C29|KAN-165|To Do|M|Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline.
+4|C30|KAN-166|To Do|M|Running a bulk tag-removal macro on more than 500 closed tickets simultaneously leaves up to 10% of records unchanged until the search index refreshes. Workaround: Run bulk tag edits in batches of 200 tickets or fewer.
+4|C31|KAN-174|To Do|M|Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates.
+4|C32|KAN-177|Review|H|Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline.
+4|C33|KAN-184|Review|H|Automated Sentiment-Driven Escalation Routing.
+4|C34|KAN-185|Review|H|Custom SLA Holiday Calendar Override.
+5|C1|KAN-47|Comple|M|Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan.
+5|C2|KAN-48|Comple|M|Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers.
+5|C3|KAN-49|Comple|M|Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim.
+5|C4|KAN-50|Comple|M|Introducing the Purchase order discrepancy resolver to highlight quantity and unit-price mismatches between ASN manifests and warehouse receiving logs.
+5|C5|KAN-51|SMEFee|M|Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes.
+5|C6|KAN-52|Comple|M|Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates.
+5|C7|KAN-53|SMEFee|M|Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints.
+5|C8|KAN-54|Comple|M|Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal.
+5|C9|KAN-55|SMEFee|M|Resolved EDI 856 parsing failures, due to which you can now have alphanumeric prefixes in supplier tracking numbers.
+5|C10|KAN-56|SMEFee|H|Fixed inventory allocation locks that remained active after a backordered transfer request was canceled.
+5|C11|KAN-58|SMEFee|H|Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours.
+5|C12|KAN-59|SMEFee|H|Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies.
+5|C13|KAN-60|SMEFee|H|Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch.
+5|C14|KAN-61|SMEFee|H|The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds.
+5|C15|KAN-62|SMEFee|H|Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags.
+5|C16|KAN-63|SMEFee|H|Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration.
+5|C17|KAN-64|SMEFee|H|Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs.
+5|C18|KAN-65|SMEFee|H|Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates.
+5|C19|KAN-66|SMEFee|H|Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule.
+5|C20|KAN-67|SMEFee|H|Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD.
+5|C21|KAN-68|SMEFee|H|Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map.
+5|C22|KAN-69|SMEFee|H|Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows.
+5|C23|KAN-70|SMEFee|H|Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches.
+5|C24|KAN-71|SMEFee|H|Fixed an issue where dead-stock aging reports excluded quarantined inventory held in bonded storage locations.
+5|C25|KAN-57|SMEFee|M|Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners.
+5|C26|KAN-75|SMEFee|M|Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers.
+5|C27|KAN-99|Review|M|Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit.
+5|C28|KAN-100|Review|M|Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance.
+5|C29|KAN-101|Review|M|Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests.
+5|C30|KAN-106|SMEFee|H|Automated carrier rate shopping compares real-time LTL and FTL freight quotes across contracted carriers prior to shipment tender.
+5|C31|KAN-107|SMEFee|H|Predictive low-stock reorder alerts calculate replenishment triggers using rolling 30-day consumption velocity and supplier lead times.
+5|C32|KAN-108|SMEFee|H|Warehouse Bin-Location Barcode Scanning.
+5|C33|KAN-109|SMEFee|H|Split-Shipment Customs Invoice Totals.
+5|C34|KAN-110|SMEFee|H|Backorder Allocation Queue.
+5|C35|KAN-119|SMEFee|H|Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts.
+5|C36|KAN-120|SMEFee|H|Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs.
+5|C37|KAN-135|To Do|M|The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in Shipping Preferences.
+5|C38|KAN-136|To Do|M|Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers.
+5|C39|KAN-155|To Do|M|Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock.
+5|C40|KAN-156|To Do|M|Fixed an issue where canceled purchase orders were inadvertently included in vendor on-time delivery metrics, artificially skewing supplier scorecard lead-time averages.
+5|C41|KAN-157|To Do|M|Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores.
+5|C42|KAN-158|To Do|M|Outbound load planning now calculates three-dimensional pallet stacking volume across multi-stop delivery routes to maximize trailer cube utilization and reduce partial truckload shipments.
+5|C43|KAN-167|SMEFee|H|IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during cold-chain transport.
+5|C44|KAN-168|To Do|M|Fixed a validation bug that allowed receiving clerks to confirm inbound pallet quantities exceeding the open purchase order line tolerance without supervisor override.
+5|C45|KAN-175|To Do|M|Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules.
+5|C46|KAN-178|Review|H|When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet.
+5|C47|KAN-186|SMEFee|H|Automated carrier detention and demurrage fee auditing validates invoiced waiting charges against GPS gate-in and gate-out timestamps before approval.
+5|C48|KAN-187|Comple|H|Fixed partial pallet label reprint sequences that duplicated master serial shipping container codes (SSCC) when reprinting damaged thermal labels.
