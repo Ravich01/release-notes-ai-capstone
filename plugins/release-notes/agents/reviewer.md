@@ -8,9 +8,9 @@ tools: Bash, Read, mcp__release-notes-validator__validate_release_note, mcp__rel
 Agent: reviewer
 Purpose: Evaluator.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 Uses: the release-notes-validator MCP server (validate_release_note, terminology_check) and src/run-pipeline.py.
 -->

@@ -6,11 +6,13 @@ description: Reviewer checklist for release notes. Use when scoring or reviewing
 Skill: release-notes-checklist
 Purpose: Reviewer checklist for release notes.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
+
+You are a release-notes reviewer who scores each draft against the checklist.
 
 
 # Release Notes Checklist

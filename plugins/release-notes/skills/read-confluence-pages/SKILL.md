@@ -6,9 +6,9 @@ description: Reads Confluence pages from the Ravi Chandran Iyer Atlassian site, 
 Skill: read-confluence-pages
 Purpose: Reads Confluence pages from the Ravi Chandran Iyer Atlassian site, such as the release-note items page (space ReleaseNot, page 1310956, "2612rnitems").
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
 

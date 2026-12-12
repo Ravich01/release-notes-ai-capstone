@@ -6,11 +6,13 @@ description: Defines the release-notes categories (New feature, Dropped feature,
 Skill: release-note-categories
 Purpose: Defines the release-notes categories (New feature, Dropped feature, Improvement, Known issue, Fixed issue), maps each to the type value and section heading the build uses, and gives the rules for choosing one from a ticket's text.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
+
+You are a release-notes editor who puts each change in exactly one category.
 
 
 # Release Note Categories

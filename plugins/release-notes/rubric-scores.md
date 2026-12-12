@@ -1,6 +1,6 @@
 # Rubric scores: one pass over each skill and agent
 
-Scored once with `rubric.md` (7 criteria, 1 to 3 each, out of 21). Scores come from each file's text: its description, its headings, its length, its output wording, its "do not" rules, whether it takes an argument, and whether it names a step that can run now. Testability is 3 if the file names a runnable script, 2 if it needs Jira or another server, and 1 if it has no runnable step.
+Scored once with `peer-review-rubric.md` (7 criteria, 1 to 3 each, out of 21). Scores come from each file's text: its description, its headings, its length, its output wording, its "do not" rules, whether it takes an argument, and whether it names a step that can run now. Testability is 3 if the file names a runnable script, 2 if it needs Jira or another server, and 1 if it has no runnable step.
 
 | File | Clarity | Role | Rules | Output | Boundaries | Arguments | Testability | Total |
 |---|---|---|---|---|---|---|---|---|

@@ -9035,3 +9035,19 @@ AN-20"}, "name": "getJiraIssue"}
 2026-12-12T02:37:06Z	e3acab16	mcp	mcp__atlassian__transitionJiraIssue	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-76", "transition": {"id": "21"}}
 2026-12-12T02:37:55Z	e3acab16	mcp	mcp__atlassian__transitionJiraIssue	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-7", "transition": {"id": "21"}}
 2026-12-12T02:37:58Z	e3acab16	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"expand": "transitions.fields", "includeUnavailableTransitions": true, "issueIdOrKey": "KAN-7"}, "name": "listJiraIssueTransitions"}
+2026-12-12T03:30:23Z	93a3bfb0	mcp	mcp__release-notes-validator__validate_release_note	{"draftPath": "outputs/sample-md/sample-1/sample-1-draft.md", "hasBreaking": false, "termsPath": "plugins/release-notes/skills/terminology-guard/terms.csv"}
+2026-12-12T03:30:24Z	93a3bfb0	mcp	mcp__release-notes-validator__terminology_check	{"draftPath": "outputs/sample-md/sample-1/sample-1-draft.md", "termsPath": "plugins/release-notes/skills/terminology-guard/terms.csv"}
+2026-12-12T03:30:37Z	d29fe587	mcp	mcp__release-notes-validator__validate_release_note	{"draftPath": "outputs/sample-md/sample-1/sample-1-draft.md", "hasBreaking": false, "termsPath": "plugins/release-notes/skills/terminology-guard/terms.csv"}
+2026-12-12T03:30:37Z	d29fe587	mcp	mcp__release-notes-validator__terminology_check	{"draftPath": "outputs/sample-md/sample-1/sample-1-draft.md", "termsPath": "plugins/release-notes/skills/terminology-guard/terms.csv"}
+2026-12-12T03:34:27Z	d9c02b7d	skill	Skill	release-notes:release-notes-style
+2026-12-12T03:34:45Z	b5b2df84	skill	Skill	release-notes:terminology-guard
+2026-12-12T03:34:59Z	6f9650fd	skill	Skill	release-notes:release-notes-checklist | Test input: plugins/release-notes/skills/release-notes-checklist/test/input.md. Do not call any Jira or Confluence tool. Do not write or edit any file.
+2026-12-12T03:35:20Z	51ecefad	skill	Skill	release-notes:release-notes-style
+2026-12-12T03:35:34Z	84392050	skill	Skill	release-notes:terminology-guard
+2026-12-12T03:35:43Z	c951b666	skill	Skill	release-notes:release-notes-checklist | Test input: plugins/release-notes/skills/release-notes-checklist/test/input.md. Do not call Jira or Confluence tools. Do not write or edit any file.
+2026-12-12T03:35:59Z	283fe7cc	skill	Skill	release-notes:jira-ticket-heading | Test input: plugins/release-notes/skills/jira-ticket-heading/test/input.txt. Do not call any Jira or Confluence tool. Do not write or edit any file. Reply with the ...
+2026-12-12T03:36:12Z	97d6c003	skill	Skill	release-notes:release-note-categories
+2026-12-12T03:36:23Z	e8b67635	skill	Skill	release-notes:inputbase-intake | Test input: plugins/release-notes/skills/inputbase-intake/test/input.md. Do not call any Jira or Confluence tool. Do not write or edit any file. Return the skill's res...
+2026-12-12T03:36:40Z	d7fa1bc2	skill	Skill	release-notes:resolve-category-reviews | Test input: plugins/release-notes/skills/resolve-category-reviews/test/input.json. Do not call any Jira or Confluence tool. Do not write or edit any file. Repl...
+2026-12-12T03:36:56Z	fcb1f7a9	skill	Skill	release-notes:rag-search-sme-feedback | plugins/release-notes/skills/rag-search-sme-feedback/test/query.txt
+2026-12-12T03:37:08Z	86a84e75	skill	Skill	release-notes:update-release-outputs | plugins/release-notes/skills/update-release-outputs/test/request.txt

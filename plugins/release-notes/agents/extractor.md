@@ -8,9 +8,9 @@ tools: Bash, Read, Write
 Agent: extractor
 Purpose: Reads raw change data, removes duplicates, and classifies changes.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 Uses: python src/run-pipeline.py (the existing script). The MCP tools this agent used are not provided by any server, so they are no longer called.
 -->

@@ -6,11 +6,13 @@ description: Keeps Jira ticket headings (the Summary field) to at most 9 words, 
 Skill: jira-ticket-heading
 Purpose: Keeps Jira ticket headings (the Summary field) to at most 9 words, not counting a, an and the.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
+
+You are a Jira editor who keeps ticket headings short and accurate. The script in plugins/release-notes/scripts/heading_count.py does the counting.
 
 
 # Jira Ticket Heading
@@ -22,7 +24,7 @@ Two rules, one skill:
 
 ## Making a long heading short
 
-The heading is the first 9 counted words of the Summary line in the ticket's description, with `a`, `an` and `the` skipped. Skipped articles do not count, so keep reading past them until 9 counted words are collected. Example: "Fixed an issue where SAML 2.0 single sign-on sessions expired" becomes "Fixed issue where SAML 2.0 single sign-on sessions expired prematurely" (Fixed, issue, where, SAML, 2.0, single, sign-on, sessions, expired). The `Sample N Cx:` prefix is dropped, because it is a label and not part of the heading.
+The heading is the first 9 counted words of the Summary line in the ticket's description, with `a`, `an` and `the` skipped. Skipped articles do not count, so keep reading past them until 9 counted words are collected. Example: "Fixed an issue where SAML 2.0 single sign-on sessions expired" becomes "Fixed issue where SAML 2.0 single sign-on sessions expired" (Fixed, issue, where, SAML, 2.0, single, sign-on, sessions, expired: 9 counted words). The `Sample N Cx:` prefix is dropped, because it is a label and not part of the heading.
 
 - Use the description's Summary line, never the old heading. The description is the source for sample summaries too.
 - Every mapped Story's heading is set to this form, not only the long ones. A heading that already matches the first 9 counted words of its Summary line is left alone.
@@ -33,10 +35,18 @@ Run everything from the repo root: the repo root (the folder that holds `src/`, 
 
 ## Counting
 
+Do not count by eye. Run the script from the repo root and use its output:
+
+```
+python plugins/release-notes/scripts/heading_count.py "<heading>"
+```
+
+It prints `count` (counted words), `words`, `too_long`, and `short_heading` (the first 9 counted words, with any `Sample N Cx:` label removed; only set when too long). The rules below are what the script does. Report the script's `count`, `too_long` and `short_heading` exactly as printed. Do not restate or recount the words in your answer.
+
 - Split the heading on spaces. Drop tokens that are only punctuation. Keep ticket ids such as `NW-1042` and numbers such as `40%` as words.
 - Drop `a`, `an` and `the` (case-insensitive) before counting.
 - Example: "Added dark mode option in Settings" counts 6 words: Added, dark, mode, option, in, Settings. It passes.
-- Example: "Sample 1 C1: Added dark mode option in Settings (NW-1042)" counts 10 words, so it is too long. Its new heading is "Added dark mode option in Settings".
+- Example: "Sample 1 C1: Added dark mode option in Settings (NW-1042)" counts 10 words, so it is too long. Its new heading is "Added dark mode option in Settings (NW-1042)": the label is dropped and the ticket id is kept.
 - Example: "The audit log viewer and filters" counts 5 words. "The" is dropped. "and" is kept, because only a, an and the are dropped.
 
 ## Checking the headings

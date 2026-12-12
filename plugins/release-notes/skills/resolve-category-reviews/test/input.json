@@ -1,0 +1,18 @@
+{
+  "flagged": [
+    {
+      "key": "KAN-33",
+      "reason": "conflict",
+      "type_in_jira": "known_issue",
+      "comment_category": "fix",
+      "confidence": "medium"
+    },
+    {
+      "key": "KAN-125",
+      "reason": "text only",
+      "type_in_jira": "fix",
+      "comment_category": null,
+      "confidence": "low"
+    }
+  ]
+}

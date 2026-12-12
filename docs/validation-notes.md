@@ -60,6 +60,12 @@ A 100 means the note passes the checks. It does not mean the note is accurate or
 
 Each review ends with "Status: Awaiting human approval." No note has been approved or published. Approval is a manual step that the pipeline does not perform.
 
+### Validator sign-off
+
+- Approved for use on 2026-12-12 by the project owner, as the release validator (`release-notes-validator` MCP server).
+- The approval covers the structural and terminology checks only. It does not certify that note content is accurate.
+- Known gaps at approval: `validate.ts` is not yet type-checked with `tsc --strict`, and the validator has not been tested on five or more additional synthetic releases. Both stay open.
+
 ## Open questions
 
 - Should the Fixer be an LLM sub-agent or stay deterministic?

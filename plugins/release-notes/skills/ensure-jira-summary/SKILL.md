@@ -6,9 +6,9 @@ description: Makes sure every KAN Story and Task that maps to a release-notes ch
 Skill: ensure-jira-summary
 Purpose: Makes sure every KAN Story and Task that maps to a release-notes change has the change's summary in its Jira description, as a line "Summary: <text>".
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
 

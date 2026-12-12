@@ -97,3 +97,9 @@ The Jira summary (the heading, the Summary field) of a release-notes Story must 
 ## 11. Stories and Tasks both count
 
 A release-notes ticket can be a Story or a Task. Both are mapped in `samples/jira-map.json`, both are read for status, both count as children of their epic, and both are checked for duplicate headings (section 10). New tickets are created as Stories.
+
+## 12. Decisions the team has made
+
+- **A status set by a full Jira sync is final.** If the sync moves a ticket to a new status, keep it there. Do not move it back to Completed or any earlier status, and do not offer to revert it. Rebuild the outputs and report the status the sync set.
+- **PDF of Jira tickets goes to the smefeed folder.** When such a PDF is given, its SME feedback goes into `smefeed/smefeedback.md`. Do not change those tickets' status in Jira unless the user asks. The name SMENote means the existing SMEFeedback status (there is no status called SMENote).
+

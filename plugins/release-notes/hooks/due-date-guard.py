@@ -102,6 +102,7 @@ def main():
         print(f"Due date guard blocked the write: {error}.", file=sys.stderr)
         return 2
 
+    known = any(priorities)
     is_high = any(p in ("High", "Highest") for p in priorities)
     limit = min(ceiling, high) if is_high else ceiling
     for raw in dates:
@@ -109,6 +110,15 @@ def main():
             due = parse_date(str(raw))
         except ValueError as error:
             print(f"Due date guard blocked the write: {error}.", file=sys.stderr)
+            return 2
+        if not known and due > high:
+            print(
+                f"Due date guard blocked the write: {due} is later than {high}, the High-priority limit, "
+                "and the priority is not in this call, so the limit cannot be checked. Include the priority "
+                "in the same call (Standard or High), or set the due date to "
+                f"{high} or earlier.",
+                file=sys.stderr,
+            )
             return 2
         if due > limit:
             kind = "High-priority" if is_high else "ceiling"

@@ -7,9 +7,9 @@ tools: Bash(date:*), Bash(mkdir:*), Read, Write, Edit, Glob, Grep, Skill, mcp__a
 Agent: release-notes-updater
 Purpose: Syncs Jira for the release-notes samples and runs the release-notes skills' checks.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
 
@@ -63,7 +63,7 @@ Never create a ticket to record a category.
 
    For every new ticket, follow `jira-ticket-heading`: set the Jira Summary to the first 9 counted words of the change summary (skip `a`, `an`, and `the`), but keep the full change summary in its `Summary:` description line and in the changes file. For an inputbase item, create the description with `Source`, `Type`, `Audience`, `Action required`, and the full `Summary` fields from the change. Map the build type to the category name (`feature` → `New feature`, `improvement` → `Improvement`, `fix` → `Fixed issue`, `known_issue` → `Known issue`, `breaking` → `Dropped feature`). Do not add a writer-confirmation marker.
 
-   For an inputbase change, the desired status is Review if `incomplete` is true or `inputbase_status` is Review; otherwise it is To Do (`Draft`, `To Do`, or no status all start in To Do). Incomplete inputbase changes are High priority and due 2026-12-18. Move newly created inputbase issues to their desired status immediately. Record status, label, and priority changes.
+   For an inputbase change, the desired status and priority follow inputbase-intake sections 4 and 5 and jira-rules.md sections 2 and 7 (the due-date limit for High priority is in jira-rules.md section 2). Move newly created inputbase issues to their desired status immediately. Record status, label, and priority changes.
 
 2b. **Existing inputbase tickets.** With `Apply fixes: yes`, apply the inputbase label, status, and incomplete-item priority rules in step 2 to existing mapped inputbase issues. Keep all unrelated labels. Never change unrelated fields. Without `Apply fixes: yes`, report the requested updates without applying them.
 

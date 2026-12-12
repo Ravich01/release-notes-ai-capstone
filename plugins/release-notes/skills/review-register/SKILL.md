@@ -6,9 +6,9 @@ description: Keeps a saved register (samples/review-register.json) of every Stor
 Skill: review-register
 Purpose: Keeps a saved register (samples/review-register.json) of every Story moved to Review for a release-notes category decision.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
 

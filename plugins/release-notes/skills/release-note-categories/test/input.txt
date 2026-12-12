@@ -1,0 +1,4 @@
+1. Added dark mode option in Settings.
+2. Removed the legacy v1 export API; use the v2 endpoint instead.
+3. Notifications may arrive up to 5 minutes late on Android.
+4. Fixed crash when exporting empty reports.

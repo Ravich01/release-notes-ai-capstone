@@ -1,0 +1,1 @@
+Sample 1 C1: Added dark mode option in Settings (NW-1042)

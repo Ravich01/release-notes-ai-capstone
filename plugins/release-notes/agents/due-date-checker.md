@@ -7,9 +7,9 @@ tools: Bash, Read, Glob, Grep, Skill, mcp__atlassian__executeRead, mcp__atlassia
 Agent: due-date-checker
 Purpose: Checks the due dates of the KAN release-notes Stories against the rules in plugins/release-notes/rules/jira-rules.md.
 Author: Release notes capstone
-Version: 1.0.0
+Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see rubric.md)
+Last reviewed: not yet reviewed (see peer-review-rubric.md)
 Tested against: not yet recorded
 -->
 
@@ -42,7 +42,7 @@ The effective limit for a Story is the High-priority limit if it is high priorit
 3. For each Story, work out:
    - `priority` name (use `none` if missing)
    - `duedate` (or `none`)
-   - `limit`: `2026-12-18` if priority is `High` or `Highest`, otherwise `2026-12-21`
+   - `limit`: the High-priority limit if priority is `High` or `Highest`, otherwise the ceiling (both from jira-rules.md sections 2 and 3)
    - `result`: `ok` if there is no due date or it is on or before the limit, otherwise `violation`
 
    Show the table with columns: sample, key, priority, due date, limit, result.
