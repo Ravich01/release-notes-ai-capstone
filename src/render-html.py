@@ -553,11 +553,14 @@ def main():
     print(f"Wrote {items}")
 
 
+# Order of the square cards on rnitems.html: Draft, Review, SME Feedback, Complete.
+CARD_ORDER = ["consoliddraft", "consolidreview", "consolismefeedback", "consolidcomplete"]
+
 PAGE_CARDS = {
     "consolidcomplete": ("Complete", "Items finished and ready to publish.", "#2e7d32"),
     "consolidreview": ("In Review", "Items waiting for a writer's decision.", "#ef6c00"),
     "consoliddraft": ("In Draft", "Items in the draft, not started yet.", "#1565c0"),
-    "consolismefeedback": ("SME Feedback Waiting", "Items waiting for SME feedback.", "#6a1b9a"),
+    "consolismefeedback": ("SME Feedback", "Items waiting for SME feedback.", "#6a1b9a"),
 }
 
 
@@ -570,6 +573,8 @@ def search_entries():
         for product, body in split_sections(md):
             for line in body.splitlines():
                 if line.startswith("- "):
+                    # The Jira keys are searchable but not shown. Complete items keep them only in a hidden tag.
+                    keys = " ".join(sorted(set(TICKET_KEY.findall(line))))
                     entries.append({
                         "page": stem,
                         "pageTitle": page_title,
@@ -577,6 +582,7 @@ def search_entries():
                         "product": product,
                         "anchor": slug(product),
                         "text": JIRA_TAG.sub("", line[2:]).strip(),
+                        "keys": keys,
                     })
     return entries
 
@@ -686,7 +692,7 @@ function run() {
     return;
   }
   const hits = ENTRIES.filter(e => {
-    const haystack = (e.text + ' ' + e.product + ' ' + e.pageTitle).toLowerCase();
+    const haystack = (e.text + ' ' + e.keys + ' ' + e.product + ' ' + e.pageTitle).toLowerCase();
     return words.every(w => haystack.includes(w));
   });
   grid.classList.add('hidden');
@@ -713,15 +719,24 @@ function run() {
 """
 
 
+def release_info_style():
+    """The CSS the release information block needs on the entry page: the colour variables and
+    the .release-info rules from STYLE, so both pages show the block the same way."""
+    root = re.search(r":root\s*\{[^}]*\}", STYLE).group(0)
+    rules = [line for line in STYLE.splitlines() if ".release-info" in line]
+    return "\n".join([root, *rules])
+
+
 def render_index():
-    """The entry page: a search box over every item, and one square card per consolidated page."""
+    """The entry page: the release information (as on livecomplete.html), a search box over every
+    item, and one square card per consolidated page."""
     cards = "\n".join(
         f'    <a class="card" href="{stem}.html" style="--accent: {color}">\n'
         f'      <span class="label">{html.escape(title)}</span>\n'
         f'      <span class="desc">{html.escape(desc)}</span>\n'
         f'      <span class="open">Open &rarr;</span>\n'
         f'    </a>'
-        for stem in CONSOLIDATED_MD
+        for stem in CARD_ORDER
         for title, desc, color in [PAGE_CARDS[stem]]
     )
     # The data is plain JSON. "</" is escaped so the text cannot close the script tag early.
@@ -734,6 +749,7 @@ def render_index():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(HEADER_TEXT)} - Release Notes</title>
 <style>{INDEX_STYLE}</style>
+<style>{release_info_style()}</style>
 </head>
 <body>
 <h1>{html.escape(HEADER_TEXT)} Release Notes</h1>
@@ -750,6 +766,7 @@ def render_index():
   <p id="count" class="count"></p>
   <ul id="list"></ul>
 </div>
+{release_info_html()}
 <div id="grid" class="grid">
 {cards}
 </div>

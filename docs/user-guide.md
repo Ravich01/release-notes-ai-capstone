@@ -170,7 +170,7 @@ The entry page contains the following elements from top to bottom:
 * **Title and Search Box:** Searches across all items on the four consolidated pages (up to 100 results). Every entered word must match the item text, product name, or page name. Searching by ticket key (for example, `KAN-97`) is not supported.
 * **Open `livecomplete.html`:** Opens the live Complete page in a new browser tab.
 * **Copy update command:** Copies `bash src/update-outputs.sh` to the clipboard. If clipboard access is blocked, the page displays the command for manual copying.
-* **Four Status Cards:** *Complete*, *In Review*, *In Draft*, and *SME Feedback Waiting*. Clicking a card opens its consolidated page. Cards are hidden while search results are displayed.
+* **Four Status Cards:** *Complete*, *In Review*, *In Draft*, and *SME Feedback*. Clicking a card opens its consolidated page. Cards are hidden while search results are displayed.
 
 Each consolidated page includes:
 
