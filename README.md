@@ -161,6 +161,17 @@ or, in Claude Code, `/release-notes:smefeed <pdf-file-name>`. The run changes a 
 
 SME feedback can also come from a Confluence page: `bash src/update-outputs.sh --smefeed-confluence <page ID or URL>`, or `/release-notes:smefeed-confluence <page ID or URL>`. The page is read into `smefeed/confluence-<id>.md`, then applied the same way.
 
+### Delete processed or old SME PDFs
+
+The `pdf-cleanup` skill (script `plugins/release-notes/scripts/pdf_cleanup.py`) removes PDFs from `smefeed/` that are either listed as processed in a `processed-*.json` file, or more than 3 days old. `samples/pdf-inputs/` is not touched. The script only reports unless you add `--apply`:
+
+```bash
+python plugins/release-notes/scripts/pdf_cleanup.py          # list what would be deleted
+python plugins/release-notes/scripts/pdf_cleanup.py --apply  # delete the listed PDFs
+```
+
+The `processed-*.json` records are not changed, so a deleted PDF is still skipped if it is run again. Files tracked in git can be restored with `git checkout -- <file>`.
+
 The other slash commands are `/release-notes:update-outputs` (full sync and rebuild) and `/release-notes:update-existing` (existing tickets only). They are defined in `plugins/release-notes/commands/`.
 
 ## Tests
@@ -171,7 +182,7 @@ From the repo root:
 python -I -m unittest discover -s tests -p "test_*.py"
 ```
 
-The suite covers the inputbase ingest, the PDF render, the intake server (including `add_changes` on a temporary copy of the samples), and the validator server (started from `mcp-server/validator/dist/`, so run `npm install` and `npm run build` there first). The suite has 23 tests.
+The suite covers the inputbase ingest, the PDF render, the intake server (including `add_changes` on a temporary copy of the samples), and the validator server (started from `mcp-server/validator/dist/`, so run `npm install` and `npm run build` there first), and the PDF cleanup (on temporary folders only). The suite has 34 tests.
 
 For inputs, samples, outputs and working with SMEs, see [docs/faq.md](docs/faq.md). For agents, guardrails, MCP servers, the plugin, skills and hooks, see [docs/faq-components.md](docs/faq-components.md).
 
@@ -198,6 +209,7 @@ For inputs, samples, outputs and working with SMEs, see [docs/faq.md](docs/faq.m
 | Skill | `smefeed-pdf-update` | Applies an SME feedback PDF to Jira | plugin `skills/` | In use; tested offline |
 | Skill | `terminology-guard` | Approved terms and banned terms | plugin `skills/` | In use; tested |
 | Skill | `update-release-outputs` | Pointer to `/release-notes:update-outputs` | plugin `skills/` | In use |
+| Skill | `pdf-cleanup` | Deletes processed or over-3-day-old PDFs in `smefeed/` (dry run unless `--apply`) | plugin `skills/`, `scripts/pdf_cleanup.py` | In use; tested offline |
 | Agent | `release-notes-updater` | Jira sync; called by `update-outputs.sh` and `run-hourly.sh` | plugin `agents/` | In use |
 | Agent | `due-date-checker` | Checks due dates against the limits; the sync follows its steps | plugin `agents/` | In use (within the sync) |
 | Agent | `reviewer` | Scores drafts with the validator tools | plugin `agents/` | Connected; tested headlessly |

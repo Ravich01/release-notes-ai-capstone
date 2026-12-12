@@ -9338,3 +9338,124 @@ AN-20"}, "name": "getJiraIssue"}
 2026-12-12T09:33:20Z	e7623469	mcp	mcp__atlassian__getJiraIssue	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-186", "view": "evidence"}
 2026-12-12T09:33:21Z	e7623469	mcp	mcp__atlassian__getJiraIssue	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-187", "view": "evidence"}
 2026-12-12T09:33:56Z	e7623469	skill	Skill	release-notes:smefeed-findings | Source: smefeed/confluence-2064385.md (sample-5 review page, content-id 2064385). Findings for this run, with ticket keys: Incomplete Sentences (heading or title only,...
+2026-12-12T09:58:55Z	956a90c5	agent	Agent	release-notes:release-notes-updater | Run Jira sync with Apply fixes
+2026-12-12T09:59:16Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["key", "status", "created", "duedate", "priority", "updated"], "jql": "key in (KAN-7,KAN-8,KAN-9,KAN-10,KAN-11,KAN-12,KAN-13,K...
+2026-12-12T09:59:32Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["key", "status", "created", "duedate", "priority", "updated"], "jql": "key in (KAN-7,KAN-8,KAN-9,KAN-10,KAN-11,KAN-12,KAN-13,K...
+2026-12-12T10:00:35Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status", "updated"], "jql": "parent = KAN-36", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:00:35Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status", "updated"], "jql": "parent = KAN-6", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:00:35Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status", "updated"], "jql": "parent = KAN-4", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:00:35Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status", "updated"], "jql": "parent = KAN-34", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:00:35Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status", "updated"], "jql": "parent = KAN-5", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:01:20Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-181"}, "name": "getJiraIssue"}
+2026-12-12T10:01:20Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-188"}, "name": "getJiraIssue"}
+2026-12-12T10:01:20Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-187"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-167"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-119"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-97"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-186"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-116"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-110"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-118"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-108"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-124"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-120"}, "name": "getJiraIssue"}
+2026-12-12T10:01:21Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-125"}, "name": "getJiraIssue"}
+2026-12-12T10:01:22Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-106"}, "name": "getJiraIssue"}
+2026-12-12T10:01:22Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-95"}, "name": "getJiraIssue"}
+2026-12-12T10:01:22Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-107"}, "name": "getJiraIssue"}
+2026-12-12T10:01:22Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-109"}, "name": "getJiraIssue"}
+2026-12-12T10:01:22Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-162"}, "name": "getJiraIssue"}
+2026-12-12T10:01:22Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-94"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-78"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-75"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-68"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-92"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-73"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-89"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-76"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-82"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-88"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-90"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-66"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-71"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-74"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-87"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-91"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-69"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-93"}, "name": "getJiraIssue"}
+2026-12-12T10:01:48Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-70"}, "name": "getJiraIssue"}
+2026-12-12T10:01:49Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-67"}, "name": "getJiraIssue"}
+2026-12-12T10:01:49Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-86"}, "name": "getJiraIssue"}
+2026-12-12T10:01:52Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-65"}, "name": "getJiraIssue"}
+2026-12-12T10:02:08Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-57"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-60"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-13"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-46"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-15"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-16"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-63"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-14"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-59"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-53"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-55"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-17"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-64"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-18"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-58"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-51"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-56"}, "name": "getJiraIssue"}
+2026-12-12T10:02:09Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-61"}, "name": "getJiraIssue"}
+2026-12-12T10:02:10Z	7c7edcfb	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["key", "status", "created", "duedate", "priority", "updated"], "jql": "key in (KAN-7,KAN-8,KAN-9,KAN-10,KAN-11,KAN-12,KAN-13,K...
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-12"}, "name": "getJiraIssue"}
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-9"}, "name": "getJiraIssue"}
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-11"}, "name": "getJiraIssue"}
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-137"}, "name": "getJiraIssue"}
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-138"}, "name": "getJiraIssue"}
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-7"}, "name": "getJiraIssue"}
+2026-12-12T10:02:17Z	956a90c5	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["description"], "issueIdOrKey": "KAN-8"}, "name": "getJiraIssue"}
+2026-12-12T10:02:20Z	14ab96a6	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["key", "status", "created", "duedate", "priority", "updated"], "jql": "key in (KAN-7,KAN-8,KAN-9,KAN-10,KAN-11,KAN-12,KAN-13,K...
+2026-12-12T10:02:20Z	14ab96a6	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status"], "jql": "parent = KAN-4", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:02:21Z	14ab96a6	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status"], "jql": "parent = KAN-5", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:02:21Z	14ab96a6	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status"], "jql": "parent = KAN-6", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:02:22Z	14ab96a6	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status"], "jql": "parent = KAN-34", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:02:22Z	14ab96a6	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["summary", "status"], "jql": "parent = KAN-36", "maxResults": 100}, "name": "searchJiraIssuesUsingJql"}
+2026-12-12T10:02:24Z	7c7edcfb	mcp	mcp__atlassian__executeRead	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "inputs": {"fields": ["key", "status", "created", "duedate", "priority", "updated"], "jql": "key in (KAN-7,KAN-8,KAN-9,KAN-10,KAN-11,KAN-12,KAN-13,K...
+2026-12-12T10:02:36Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-119", "view": "compact"}
+2026-12-12T10:02:36Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-95", "view": "compact"}
+2026-12-12T10:02:36Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-109", "view": "compact"}
+2026-12-12T10:02:36Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-110", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-118", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-125", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-181", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-162", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-167", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-97", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-120", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-108", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-124", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-106", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-187", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-188", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-186", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-107", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-116", "view": "compact"}
+2026-12-12T10:02:37Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-94", "view": "compact"}
+2026-12-12T10:02:54Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-78", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-69", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-73", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-92", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-70", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-68", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-71", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-66", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-76", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-82", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-90", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-93", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-87", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-74", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-91", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-86", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-88", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-67", "view": "compact"}
+2026-12-12T10:02:55Z	956a90c5	mcp	mcp__atlassian__listJiraIssueComments	{"cloudId": "ed5d6f55-7292-4ebf-bd5e-f910d4fefe95", "issueIdOrKey": "KAN-75", "view": "compact"}

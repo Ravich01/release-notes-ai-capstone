@@ -202,7 +202,29 @@ These are set in `plugins/release-notes/rules/jira-rules.md`. The updater applie
 - **Sync changes apply:** When a full sync changes a Story's status, the new status is final. For example, a Completed Story that the sync moves to Review stays in Review, and the outputs show Review after the next rebuild. Writers can change it back in Jira, and the next sync picks up that change.
 - **Due dates:** No due date may be later than 21 December 2026. Medium-priority Stories are due on 21 December 2026, and High-priority Stories are due on 18 December 2026 (see section 4, "Priority and due date").
 - **Headings:** Each Story's heading must be unique in the KAN project.
+- **Heading length:** A Jira heading (the Summary field) cannot be more than 9 words. The words `a`, `an` and `the` are not counted. A longer heading is shortened to the first 9 counted words of the description's `Summary:` line, and the report lists each one changed. The outputs never show the Jira heading; they show the change summary from `samples/<sample>-changes.json`.
 - **Summary line:** Each Story's description must have a `Summary:` line. A missing final full stop is added automatically.
+- **Default labels:** Every release-notes Story or Task carries the release label `26.12-Release-Notes` and its module label (`Admin staff`, `Retail`, `Finance`, `Supply Chain` or `Customer Support`). New tickets get both when created. An existing ticket that is missing one gets it added on a sync run with `Apply fixes: yes`. Other labels are kept.
+- **Complete text:** The `Summary:`, `Audience:` and `Action required:` lines must each have text, and the Summary must be a clear, complete sentence, because these texts appear on the HTML pages. An incomplete sentence goes to Review (section 9 of the Jira rules).
+
+### What the Jira ticket description contains
+
+Each release-notes Story has a description, which the application reads and updates. It holds these lines, in this order:
+
+| Line | Meaning | Who changes it |
+|---|---|---|
+| `Source:` | Where the item came from, for example the changes ID (C1, C2, ...) or the PDF or Confluence page | Set when the Story is created; not changed by SME updates |
+| `Type:` | The release-notes category (New feature, Dropped feature, Improvement, Known issue, Fixed issue) | Set when the Story is created |
+| `Summary:` | The release-note sentence. It ends with a full stop, and it is the source for the output text and for a shortened heading | Updated by the sync and by an SME update |
+| `Audience:` | Who the change is for, for example All users | Updated by an SME update |
+| `Action required:` | What the reader must do, or `None` | Updated by an SME update |
+
+Rules for the description:
+
+- An SME update (a PDF, a Confluence page or PDF comments) changes only the `Summary:`, `Audience:` and `Action required:` lines. The `Source:` and `Type:` lines are never changed by an update.
+- A description is changed only when its values differ from the changes file. A ticket whose values already match is left as it is.
+- Do not put the output text in the heading. The heading is shortened from the `Summary:` line, not replaced by it.
+- A Story whose description has no `Summary:` line is incomplete and goes to Review (section 7 of the Jira rules).
 
 ### What `samples/jira-map.json` stores
 

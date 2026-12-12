@@ -117,3 +117,9 @@ A release-notes ticket can be a Story or a Task. Both are mapped in `samples/jir
 - It moves to **Review** automatically (section 1) or manually, as a writer decides.
 - The rule for a module applies to the item text, not to Jira: an item with no matching module in `samples/inputbase` is reported and left out, never guessed.
 
+
+## 14. Labels and complete text on every release-notes ticket
+
+- **Default labels.** Every Story or Task mapped to a release-notes change carries two labels: the release label `26.12-Release-Notes` and the module label (`Admin staff`, `Retail`, `Finance`, `Supply Chain` or `Customer Support`, as in `inputbase-intake` section 3). These are set when the ticket is created. Any other label the ticket has is kept.
+- **Existing tickets.** A mapped ticket that lacks either default label gets it added on the next sync run with `Apply fixes: yes`. Without that, the missing label is reported only.
+- **Complete description.** The description holds the `Summary:`, `Audience:` and `Action required:` lines, and each one must have text. The `Summary:` line is shown on the HTML pages, so it must be a clear, complete sentence. A sentence that cannot be made complete goes to Review under section 9. A missing line, or an empty one, makes the item incomplete under section 7.
