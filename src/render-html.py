@@ -20,8 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONSOLI_MD = ROOT / "outputs" / "consoli_md"
 HEADER_TEXT = "Northwind App"
-# Version of this release-notes document, shown on the complete pages.
-DOC_VERSION = "1.0"
+# The product version shown on the complete pages. It is the only version on them.
+# The version in each samples/*-changes.json file is not shown.
+PRODUCT_VERSION = "26.12"
 # Release date of the Northwind App release shown on the complete pages (ISO date).
 RELEASE_DATE = "2026-12-28"
 NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
@@ -55,6 +56,15 @@ STYLE = """
   .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; }
   .release-info th, .release-info td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #dbe3f5; }
   .release-info th { color: var(--brand-dark); }
+  .release-info { background: linear-gradient(135deg, #f8faff, #eef4ff); border: 1px solid #dbe3f5; border-radius: 10px; padding: 1.25rem 1.5rem; border-bottom: 1px solid #dbe3f5; }
+  .release-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0 1rem; }
+  .release-info .stat { background: #fff; border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(15,23,42,.06); border-top: 3px solid var(--brand); }
+  .release-info .stat .label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+  .release-info .stat .value { display: block; color: var(--brand-dark); font-size: 1.3rem; margin-top: .2rem; }
+  .release-info table { background: #fff; border-radius: 8px; overflow: hidden; }
+  .release-info thead th { background: var(--accent); }
+  .release-info tbody tr:nth-child(even) td { background: #f8faff; }
+  .version-badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
   p.empty { color: var(--muted); font-style: italic; }
@@ -384,31 +394,33 @@ def format_date(iso):
 
 
 def release_info_html():
-    """The opening block of the complete pages: the modules, the document version, the release
-    date and the release history. Values come from samples/sample-N-changes.json."""
+    """The opening block of the complete pages: the product version, the release date, the modules
+    and their release dates. Module names and dates come from samples/sample-N-changes.json.
+    The only version shown is PRODUCT_VERSION."""
     rows = []
     for path in sorted((ROOT / "samples").glob("sample-*-changes.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         sample = path.name[: -len("-changes.json")]
-        rows.append((module_label(sample), data.get("version") or "Not set", data.get("date")))
-    labels = [label for label, _, _ in rows]
+        rows.append((module_label(sample), data.get("date")))
+    labels = [label for label, _ in rows]
     joined = ", ".join(labels[:-1]) + " and " + labels[-1] if len(labels) > 1 else "".join(labels)
     count = NUMBER_WORDS[len(rows)] if len(rows) < len(NUMBER_WORDS) else str(len(rows))
     release_date = format_date(RELEASE_DATE)
     history = "\n".join(
-        f"      <tr><td>{html.escape(label)}</td><td>{html.escape(version)}</td>"
+        f"      <tr><td>{html.escape(label)}</td>"
         f"<td>{html.escape(format_date(iso) if iso else 'Not set in changes file')}</td></tr>"
-        for label, version, iso in rows
+        for label, iso in rows
     )
     return f"""<section class="release-info">
   <p class="intro">Northwind App has {count} modules: {html.escape(joined)}.</p>
-  <dl>
-    <dt>Document version</dt><dd>{html.escape(DOC_VERSION)}</dd>
-    <dt>Release date</dt><dd>{html.escape(release_date)}</dd>
-  </dl>
+  <div class="stats">
+    <div class="stat"><span class="label">Product version</span><span class="value"><b>{html.escape(PRODUCT_VERSION)}</b></span></div>
+    <div class="stat"><span class="label">Release date</span><span class="value"><b>{html.escape(release_date)}</b></span></div>
+    <div class="stat"><span class="label">Modules</span><span class="value"><b>{len(rows)}</b></span></div>
+  </div>
   <h3>Release history</h3>
   <table>
-    <thead><tr><th>Module</th><th>Version</th><th>Release date</th></tr></thead>
+    <thead><tr><th>Module</th><th>Release date</th></tr></thead>
     <tbody>
 {history}
     </tbody>
@@ -441,7 +453,10 @@ def render(md_path, live=False, extra=""):
     if extra:
         content = f"{content}\n{extra}"
     status = STATUS_LABELS.get(md_path.stem)
-    status_line = f'  <div class="status">{html.escape(status)}</div>\n' if status else ""
+    if md_path.stem == "consolidcomplete":
+        status_line = f'  <div class="status version-badge"><b>Version {html.escape(PRODUCT_VERSION)}</b></div>\n'
+    else:
+        status_line = f'  <div class="status">{html.escape(status)}</div>\n' if status else ""
     # The complete page links to the live page. The live page does not link back.
     live_button = LIVE_BUTTON if md_path.stem == "consolidcomplete" and not live else ""
     # Every page except the live page has a Home button back to the entry page.

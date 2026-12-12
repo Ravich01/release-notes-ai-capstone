@@ -28,6 +28,15 @@
   .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; }
   .release-info th, .release-info td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #dbe3f5; }
   .release-info th { color: var(--brand-dark); }
+  .release-info { background: linear-gradient(135deg, #f8faff, #eef4ff); border: 1px solid #dbe3f5; border-radius: 10px; padding: 1.25rem 1.5rem; border-bottom: 1px solid #dbe3f5; }
+  .release-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0 1rem; }
+  .release-info .stat { background: #fff; border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(15,23,42,.06); border-top: 3px solid var(--brand); }
+  .release-info .stat .label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+  .release-info .stat .value { display: block; color: var(--brand-dark); font-size: 1.3rem; margin-top: .2rem; }
+  .release-info table { background: #fff; border-radius: 8px; overflow: hidden; }
+  .release-info thead th { background: var(--accent); }
+  .release-info tbody tr:nth-child(even) td { background: #f8faff; }
+  .version-badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
   p.empty { color: var(--muted); font-style: italic; }

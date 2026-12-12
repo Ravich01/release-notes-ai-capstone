@@ -178,6 +178,23 @@ The `processed-*.json` records are not changed, so a deleted PDF is still skippe
 
 The other slash commands are `/release-notes:update-outputs` (full sync and rebuild) and `/release-notes:update-existing` (existing tickets only). They are defined in `plugins/release-notes/commands/`.
 
+## Style examples: good.md and bad.md
+
+Two example files keep every release-notes item in the same style:
+
+- `plugins/release-notes/skills/release-notes-style/examples/good.md` is the target. It shows the layout (a heading per item, a short description, then a `**Audience:** … | **Action:** …` line) and plain wording: factual, no hype, no internal links.
+- `plugins/release-notes/skills/release-notes-style/examples/bad.md` shows what to avoid: hype ("We crushed it again"), internal URLs, ticket IDs in the text, vague wording ("fixed, hooray"), and no Audience or Action.
+
+How they are used:
+
+| Step | Who | What it does with the examples |
+|---|---|---|
+| Drafting | `drafter` agent, through the `release-notes-style` skill | Drafts follow `good.md` and avoid `bad.md` |
+| Review | `reviewer` agent | Compares each Draft, Review or SMEFeedback item with both files and lists the differences. These items get no Quality Score |
+| Grammar check | `release-notes-updater` agent | Reads both files at the start of a run and writes style notes only, to `build-tmp/grammar-check.json`. It does not change item text |
+
+Other tickets (not Draft, Review or SMEFeedback) are scored with the 10-point checklist and the validator instead.
+
 ## Tests
 
 From the repo root:

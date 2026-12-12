@@ -114,12 +114,6 @@
       },
       "unmapped": [
         {
-          "key": "KAN-138",
-          "summary": "Accounts payable clerks now receive inline warning badges on",
-          "status": "To Do",
-          "problem": "description has no change JSON (needs at least type, summary, audience, action_required)"
-        },
-        {
           "key": "KAN-137",
           "summary": "Consolidation engine now detects matching intercompany receivables and payables",
           "status": "To Do",
@@ -222,7 +216,7 @@
       "unmapped": []
     }
   },
-  "lastChecked": "2026-12-12T02:23:30Z",
+  "lastChecked": "2026-12-12T15:22:27Z",
   "missing": [],
   "statuses": {
     "KAN-7": "SMEFeedback",

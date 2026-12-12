@@ -1481,3 +1481,66 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_ht
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
 === 2026-12-12T11:25:03Z end (exit 1) ===
 === 2026-12-12T11:25:03Z end (exit 1) ===
+=== 2026-12-12T12:21:01Z start ===
+WARNING: the sync was stopped after 15 minutes.
+No build-tmp/jira-state.json found; using statuses already in jira-map.json.
+[sample-1] completed 2/33; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 4/32; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/29; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 10/34; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 8/48; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\incomplete-sentences.json (2 items)
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-12T12:42:26Z end (exit 124) ===
+=== 2026-12-12T15:21:04Z start ===
+I wrote `build-tmp/jira-state.json` with all five samples' `epic_children`. The Jira sync was read-only: no transitions, edits, labels or creates. Nothing else was written, and nothing was committed.
+
+**What the state file holds**
+- `statuses`: 175 mapped keys. `missing` is empty.
+- `types`: 176 entries, including KAN-137. Each has a type, confidence and evidence.
+- `created`: empty, because `Create missing tickets` was not set.
+- `epic_children`: samples 1 to 5 (33, 32, 29, 34 and 48 children).
+
+The `epic_children` content for samples 2 to 5 was rebuilt from the earlier reads, not re-fetched in this pass. Spot-check a few descriptions against Jira before relying on them.
+
+**Findings (not applied, since `Apply fixes` was not set)**
+- **Pending status moves:** KAN-187 (Completed, Known issue, no Audience) should move to Review at High priority under step 3e.
+- **SME-comment moves:** KAN-108, 109, 110, 186 and 187 have `smecomment:` comments. Under jira-rules section 12 they would go to SMEFeedback.
+- **Incomplete sentences already in Review/High:** KAN-118, 128, 162 (cut off), KAN-46 (fragment) and KAN-117 (no Audience or Action line).
+- **Grammar findings (report only):** KAN-130 is missing a verb, KAN-54 has "fulfilment" (check against `spelling.csv`), KAN-146 and KAN-166 embed "Workaround:" in the Summary, and KAN-108 to 115 are heading-only summaries.
+- **Duplicate heading:** KAN-131 and KAN-137 both read "Consolidation engine now detects matching intercompany receivables and payables".
+- **Type conflicts:** KAN-33 and KAN-71 are Known issues whose summaries start with "Fixed", so they are medium confidence. KAN-81 has a `rnfinal` of "fixed issues" but a leftover "Type: improvement" in its Sample line.
+- **Due dates and labels:** no violations found.
+- **Orphans:** none found.
+- **Excluded tickets:** KAN-132 and KAN-138 were not read or counted, per `samples/excluded-tickets.json`.
+
+**Not run**
+- Step 2 (creates) and step 2b (inputbase rules), because the changes files were not read.
+- Step 3d target statuses, and the step 3f full-stop check in the changes files.
+- Step 6 (`ensure-jira-summary`), because `Apply fixes` was not set.
+- Step 6b bold-tag check: no literal `<b>` tags were found in Summary lines, so nothing needs fixing.
+- Steps 7 and 8 (review register and category resolution).
+- Writing `jira-cache.json` and `grammar-check.json`, which the instructions did not allow.
+- The module-grouped report. This message is a summary only.
+[sample-3] C15 (KAN-33) type 'known_issue' at medium confidence: not applied
+[sample-5] C24 (KAN-71) type 'known_issue' at medium confidence: not applied
+[sample-1] completed 2/33; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 4/32; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/29; changes with no ticket: 0; unmapped tickets: 1
+[sample-4] completed 10/34; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 8/48; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\incomplete-sentences.json (2 items)
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-12T15:44:12Z end (exit 0) ===
