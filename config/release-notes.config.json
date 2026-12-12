@@ -1,0 +1,46 @@
+{
+  "flags": {
+    "create_missing_tickets": true,
+    "apply_jira_fixes": true,
+    "monitor_strict": false
+  },
+  "rate_limit": {
+    "mcp_calls_per_server_per_hour": 300
+  },
+  "samples": {
+    "pdf_inputs_keep": 5
+  },
+  "jira": {
+    "new_ticket_status": "To Do",
+    "high_priority_goes_to_review": true,
+    "draft_to_review_after_days": 3,
+    "review_before_due_days": 5,
+    "due_date": {
+      "standard": "2026-12-21",
+      "high": "2026-12-18",
+      "ceiling": "2026-12-21"
+    },
+    "flow": [
+      {
+        "from": "To Do",
+        "to": "Review",
+        "transition_id": "51"
+      },
+      {
+        "from": "Review",
+        "to": "SMEFeedback",
+        "transition_id": "21"
+      },
+      {
+        "from": "Completed",
+        "to": "SMEFeedback",
+        "transition_id": "21"
+      },
+      {
+        "from": "SMEFeedback",
+        "to": "Completed",
+        "transition_id": "41"
+      }
+    ]
+  }
+}

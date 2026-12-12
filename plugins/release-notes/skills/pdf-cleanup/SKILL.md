@@ -20,6 +20,7 @@ This skill removes SME feedback PDFs in `smefeed/` that are no longer needed. `s
 
 - **Processed:** the file name is listed as processed in `rag/processed-pdfs.json`, `samples/processed-pdfs.json`, `smefeed/processed-pdfs.json` or `smefeed/processed-comments.json`.
 - **Old:** the file's modification time is more than 3 days ago, and it is not processed.
+- **Over the sample limit:** `samples/pdf-inputs/` keeps only the newest N PDFs, where N is `samples.pdf_inputs_keep` in `config/release-notes.config.json` (default 5). Older PDFs there are listed as "beyond the newest N kept". Change N with the `customize` skill, or for one run with `--keep <n>`. README and other non-PDF files are never counted.
 
 The work is done by `plugins/release-notes/scripts/pdf_cleanup.py`. The skill runs it and reports the result.
 

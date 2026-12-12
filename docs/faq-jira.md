@@ -58,14 +58,14 @@ SME feedback is feedback the SME has given on a release-note ticket: changed tex
 Only tickets with a change: a description, audience or action that differs from the changes file, a highlight or a comment in the review. A ticket that did not change keeps its status. From Review or Completed the move is one step. From To Do it goes through Review first, because Jira does not allow To Do straight to SMEFeedback.
 
 **Can a ticket go back to Review?**
-Not through an SME update. A ticket in SMEFeedback or Completed stays there when feedback is applied. Only a writer's decision moves it outside that flow.
+Yes. Any Jira status can move to any other status, including Review, Completed or SMEFeedback. An SME update does not block the move.
 
 **How does a ticket leave SMEFeedback?**
-A writer adds `smenote=true` to a comment or the description. The next SME run then moves the ticket to Completed.
+A ticket leaves SMEFeedback when someone moves it, to Completed or to any other status. Completed is not set automatically: an agent moves a ticket there only when the writer or the user asks. The `smenote=true` marker is optional. A writer may add it to a comment or the description, and the next SME run reports it, but no run requires it before a move.
 
 **Who does what?**
 - The **SME** reviews the items and comments in the PDF or on the page, and highlights what needs changing.
-- The **writer** completes incomplete sentences in Jira, answers the review questions, and adds the `smenote=true` marker when an item is done.
+- The **writer** completes incomplete sentences in Jira, answers the review questions, and may add the optional `smenote=true` marker when an item is done.
 - The **pipeline** applies the changes, moves the tickets, and rebuilds the outputs. It never approves a note. Every review ends with "Awaiting human approval."
 
 **Why did a ticket not move?**

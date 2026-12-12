@@ -889,3 +889,54 @@ smefeedback: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-12T10:47:17Z update-outputs (manual) ===
+completed: 1 new
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
+smefeedback: 5 new
+  sample-2 C7 KAN-78 - Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels.
+  sample-2 C11 KAN-82 - End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift.
+  sample-2 C16 KAN-97 - Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations.
+  sample-4 C12 KAN-74 - Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages.
+  sample-5 C26 KAN-75 - Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers.
+review: 32 new
+  sample-1 C10 KAN-87 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes.
+  sample-1 C12 KAN-89 - Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range.
+  sample-1 C13 KAN-90 - Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles.
+  sample-1 C14 KAN-91 - Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed.
+  sample-1 C15 KAN-92 - Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking.
+  sample-1 C16 KAN-93 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs.
+  sample-1 C17 KAN-94 - Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes.
+  sample-1 C18 KAN-95 - Fixed custom email notification templates reverting to default branding after system maintenance updates.
+  sample-1 C22 KAN-124 - Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on.
+  sample-1 C23 KAN-125 - Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without.
+  sample-1 C33 KAN-181 - Granular Session IP Binding for Privileged Roles.
+  sample-1 C32 KAN-188 - Automated SCIM Group-to-Role Synchronization.
+  sample-4 C10 KAN-46 - The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.
+  sample-5 C25 KAN-57 - Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners.
+  sample-5 C11 KAN-58 - Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours.
+  sample-5 C12 KAN-59 - Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies.
+  sample-5 C13 KAN-60 - Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch.
+  sample-5 C14 KAN-61 - The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds.
+  sample-5 C15 KAN-62 - Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags.
+  sample-5 C16 KAN-63 - Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration.
+  sample-5 C17 KAN-64 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs.
+  sample-5 C18 KAN-65 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates.
+  sample-5 C19 KAN-66 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule.
+  sample-5 C22 KAN-69 - Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows.
+  sample-5 C30 KAN-106 - Automated Carrier Rate Shopping.
+  sample-5 C31 KAN-107 - Predictive Low-Stock Reorder Alerts.
+  sample-5 C32 KAN-108 - Warehouse Bin-Location Barcode Scanning.
+  sample-5 C33 KAN-109 - Split-Shipment Customs Invoice Totals.
+  sample-5 C34 KAN-110 - Backorder Allocation Queue.
+  sample-5 C35 KAN-119 - Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts.
+  sample-5 C36 KAN-120 - Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while.
+  sample-5 C47 KAN-186 - Automated Carrier Detention & Demurrage Fee Auditing.
+draft: 0 new
+
+=== 2026-12-12T10:50:40Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C17 KAN-64 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs.
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+

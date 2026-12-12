@@ -1,18 +1,16 @@
 # Northwind Admin Staff Module 26.12 Release Notes
 
+## What's New
+- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (Office administrators). Action: None. <!--jira:KAN-88-->
+
 ## Improvements
 - Dashboard loads 40% faster for large teams. (Team admins). Action: None. <!--jira:KAN-10-->
 
 # Northwind Retail Module 26.12 Release Notes
 
-## What's New
-- Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels. (Merchandisers). Action: None. <!--jira:KAN-78-->
-
 ## Improvements
 - Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers. (Marketing specialists). Action: None. <!--jira:KAN-79-->
 - Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags. (Store managers). Action: None. <!--jira:KAN-80-->
-- End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift. (Store managers). Action: None. <!--jira:KAN-82-->
-- Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations. (Merchandisers). Action: None. <!--jira:KAN-97-->
 
 ## Fixed
 - Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment. (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. <!--jira:KAN-81-->
@@ -45,7 +43,6 @@
 - Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours. (Support agents). Action: None. <!--jira:KAN-41-->
 - CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure. (Support administrators). Action: Configure the CSAT delay timer in Notification Settings. <!--jira:KAN-42-->
 - Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously. (Support agents). Action: None. <!--jira:KAN-43-->
-- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages. (Support agents). Action: None. <!--jira:KAN-74-->
 
 ## Fixed
 - Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients. (Support agents). Action: None. <!--jira:KAN-44-->
@@ -57,11 +54,11 @@
 - Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan. (Logistics coordinators). Action: None. <!--jira:KAN-47-->
 - Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers. (Procurement specialists). Action: None. <!--jira:KAN-48-->
 - Introducing the Purchase order discrepancy resolver to highlight quantity and unit-price mismatches between ASN manifests and warehouse receiving logs. (Warehouse operators). Action: None. <!--jira:KAN-50-->
+- Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs. (Inventory planners). Action: None. <!--jira:KAN-64-->
 
 ## Improvements
 - Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim. (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings. <!--jira:KAN-49-->
 - Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates. (Logistics coordinators). Action: None. <!--jira:KAN-52-->
-- Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers. (Logistics coordinators). Action: None. <!--jira:KAN-75-->
 
 ## Fixed
 - Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal. (Logistics coordinators). Action: None. <!--jira:KAN-54-->

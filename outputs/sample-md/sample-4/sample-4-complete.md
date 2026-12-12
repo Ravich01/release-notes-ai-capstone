@@ -11,7 +11,6 @@
 - Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours. (Support agents). Action: None. <!--jira:KAN-41-->
 - CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure. (Support administrators). Action: Configure the CSAT delay timer in Notification Settings. <!--jira:KAN-42-->
 - Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously. (Support agents). Action: None. <!--jira:KAN-43-->
-- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages. (Support agents). Action: None. <!--jira:KAN-74-->
 
 ## Fixed
 - Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients. (Support agents). Action: None. <!--jira:KAN-44-->

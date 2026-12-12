@@ -1460,3 +1460,24 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_ht
 === 2026-12-12T09:28:02Z skipped: the previous run is still going ===
 === 2026-12-12T10:01:41Z start ===
 === 2026-12-12T10:01:41Z start ===
+=== 2026-12-12T10:50:14Z skipped: the previous run is still going ===
+=== 2026-12-12T10:59:25Z skipped: the previous run is still going ===
+=== 2026-12-12T11:24:07Z start ===
+=== 2026-12-12T11:24:07Z start ===
+Credit balance is too low
+No build-tmp/jira-state.json found; using statuses already in jira-map.json.
+[sample-1] completed 2/33; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 4/32; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/29; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 10/34; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 8/48; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\incomplete-sentences.json (2 items)
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-12T11:25:03Z end (exit 1) ===
+=== 2026-12-12T11:25:03Z end (exit 1) ===

@@ -12,6 +12,7 @@
 - Automated Sentiment-Driven Escalation Routing. (None). Action: None. <!--jira:KAN-184-->
 
 ## Improvements
+- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages. (Support agents). Action: None. <!--jira:KAN-74-->
 - Live SLA Countdown Indicators. (None). Action: None. <!--jira:KAN-112-->
 - Canned Response Macro Variables. (None). Action: None. <!--jira:KAN-113-->
 - When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (Support Supervisors, Incident Managers). Action: Configure incident triggers in Chat Widget > Status Rules. <!--jira:KAN-118-->

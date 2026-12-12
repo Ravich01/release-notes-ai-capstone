@@ -34,3 +34,6 @@ python -I -m unittest discover -s tests -p "test_*.py"
 bash src/update-outputs.sh --smefeed-confluence   # asks for the Confluence page URL or ID
 
 # Move the tickets named in one SME comment on the Confluence review page to SMEFeedback (same as /release-notes:smefeed-confluence-comment <comment URL>)
+
+# Turn the 20-minute Jira sync back on (the scheduled task was disabled to save Claude tokens; run in PowerShell)
+Enable-ScheduledTask -TaskName 'ReleaseNotesHourlySync'

@@ -16,6 +16,10 @@
 
 The effect on collaboration has not been measured yet, because no SME has used the process end to end.
 
+## Problem description
+
+A writer creates release note items from PDFs, Confluence pages, and plain text. This automated tool also facilitates smoother incorporation of SME feedback and speeds up review. This replaces slow, manual, scattered work with one traceable workflow.
+
 ## Architecture
 
 Orchestrator (Claude Code) coordinates sub-agents (Extractor, Drafter, Reviewer, Fixer), which use Skills for style and terminology and an MCP validator for deterministic checks.

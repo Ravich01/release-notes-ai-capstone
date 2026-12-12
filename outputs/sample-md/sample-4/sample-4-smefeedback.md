@@ -1,4 +1,4 @@
 # sample-4 SMEFeedback
 
-## Fixed
-- The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (C10, KAN-46). Action: None.
+## Improvements
+- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages. (C12, KAN-74). Action: None.

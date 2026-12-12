@@ -103,11 +103,13 @@ A release-notes ticket can be a Story or a Task. Both are mapped in `samples/jir
 - **A status set by a full Jira sync is final.** If the sync moves a ticket to a new status, keep it there. Do not move it back to Completed or any earlier status, and do not offer to revert it. Rebuild the outputs and report the status the sync set.
 - **PDF of Jira tickets goes to the smefeed folder.** When such a PDF is given, its SME feedback goes into `smefeed/smefeedback.md`. Do not change those tickets' status in Jira unless the user asks. The name SMENote means the existing SMEFeedback status (there is no status called SMENote).
 - **Only changed release-note items go to SMEFeedback.** An item whose description or heading changed in an SME update moves to SMEFeedback, whatever its status. An item that did not change keeps its status.
-- **A ticket goes to Completed only on the writer's marker.** When the writer adds `smenote=true` (any case) to a comment or description, the ticket moves from SMEFeedback to Completed. No other step moves a ticket to Completed.
-- **A ticket that is in Completed cannot go back to Review through an SME update.** This covers a PDF or Confluence page, and a manual change made to apply SME feedback.
-- **SMEFeedback cannot go back to Review through an SME update.** A ticket in SMEFeedback stays there when a PDF, a Confluence page or a manual change is applied. A new Review move needs a writer's decision outside this flow.
+- **A Jira status can move to any other status.** No status is locked. Any ticket may be moved to any status when a rule or a person asks for it. If Jira needs two steps for a move, make both.
+- **The `smenote=true` marker is optional.** A writer may add `smenote=true` (any case) to a comment or description, and a skill that finds it may report it. No rule requires the marker before a ticket moves, and the absence of the marker never blocks a move.
+- **Completed is not set automatically.** No agent step moves a ticket to Completed on its own. A ticket moves to Completed when the writer or the user asks for it, whether or not `smenote=true` is present.
+- **An SME update does not block a status change.** A PDF, a Confluence page or a manual change may move a ticket from Completed or SMEFeedback back to Review, or to any other status, when the change calls for it.
 - **An SME comment moves its ticket to SMEFeedback.** An item that carries an SME comment moves to SMEFeedback even when its wording did not change. Action: None means the end user makes no change.
-- **A To Do ticket can go to SMEFeedback.** Jira does not allow To Do to SMEFeedback in one step, so the SME flow moves it to Review (transition 51) and then to SMEFeedback (transition 21). This is the one time the flow passes through Review, and the rule against moving SMEFeedback or Completed tickets back to Review still applies.
+- **A To Do ticket can go to SMEFeedback.** Jira does not allow To Do to SMEFeedback in one step, so the SME flow moves it to Review (transition 51) and then to SMEFeedback (transition 21).
+- **Highlighted or commented items go to SMEFeedback.** A ticket that an SME highlights or comments in a review file moves to SMEFeedback whatever its status and whether or not its wording changed.
 - **Highlighted or commented items go to SMEFeedback.** A ticket that an SME highlights or comments in a review file moves to SMEFeedback whatever its status and whether or not its wording changed.
 
 ## 13. Tickets without an epic

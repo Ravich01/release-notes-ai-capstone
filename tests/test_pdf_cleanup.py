@@ -120,5 +120,66 @@ class PdfCleanupTests(unittest.TestCase):
         self.assertIn("No PDFs to delete.", out)
 
 
+class SamplesKeepTests(unittest.TestCase):
+    """samples/pdf-inputs keeps only the newest N PDFs (samples.pdf_inputs_keep, default 5)."""
+
+    # Share the helpers without rerunning the PdfCleanupTests cases.
+    setUp = PdfCleanupTests.setUp
+    tearDown = PdfCleanupTests.tearDown
+    make_pdf = PdfCleanupTests.make_pdf
+    run_script = PdfCleanupTests.run_script
+
+    def write_config(self, keep):
+        (self.root / "config").mkdir(exist_ok=True)
+        data = {"samples": {"pdf_inputs_keep": keep}}
+        (self.root / "config" / "release-notes.config.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def test_default_keeps_five_newest(self):
+        for age in range(7):
+            self.make_pdf("samples/pdf-inputs", f"ern{age}.pdf", age_days=age)
+        found = [p.name for p, _ in pdf_cleanup.sample_candidates(self.root, pdf_cleanup.samples_keep_default(self.root))]
+        self.assertEqual(sorted(found), ["ern5.pdf", "ern6.pdf"])
+
+    def test_keep_from_config(self):
+        self.write_config(2)
+        for age in range(4):
+            self.make_pdf("samples/pdf-inputs", f"ern{age}.pdf", age_days=age)
+        code, out = self.run_script()
+        self.assertEqual(code, 0)
+        self.assertIn("ern2.pdf", out)
+        self.assertIn("ern3.pdf", out)
+        self.assertNotIn("ern1.pdf", out)
+
+    def test_keep_flag_overrides_config(self):
+        self.write_config(2)
+        for age in range(4):
+            self.make_pdf("samples/pdf-inputs", f"ern{age}.pdf", age_days=age)
+        code, out = self.run_script("--keep", "3")
+        self.assertIn("ern3.pdf", out)
+        self.assertNotIn("ern2.pdf", out)
+
+    def test_apply_deletes_only_the_extra_samples(self):
+        self.write_config(1)
+        keep_file = self.make_pdf("samples/pdf-inputs", "newest.pdf", age_days=0)
+        extra = self.make_pdf("samples/pdf-inputs", "older.pdf", age_days=10)
+        (self.root / "samples" / "pdf-inputs" / "README.md").write_text("notes", encoding="utf-8")
+        code, out = self.run_script("--apply")
+        self.assertEqual(code, 0)
+        self.assertTrue(keep_file.exists())
+        self.assertFalse(extra.exists())
+        self.assertTrue((self.root / "samples" / "pdf-inputs" / "README.md").exists())
+
+    def test_non_pdf_files_are_not_counted(self):
+        self.write_config(1)
+        self.make_pdf("samples/pdf-inputs", "only.pdf", age_days=0)
+        (self.root / "samples" / "pdf-inputs" / "notes.txt").write_text("x", encoding="utf-8")
+        (self.root / "samples" / "pdf-inputs" / "other.md").write_text("x", encoding="utf-8")
+        self.assertEqual(list(pdf_cleanup.sample_candidates(self.root, 1)), [])
+
+    def test_negative_keep_is_refused(self):
+        code, _ = self.run_script("--keep", "-1")
+        self.assertEqual(code, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

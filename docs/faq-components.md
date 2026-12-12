@@ -68,7 +68,7 @@ A hook is a command that Claude Code runs on an event, every time, without a dec
 
 **What are the guardrails?**
 The guardrails are the rules and checks that keep a run safe, plus the log that records what happened.
-- **Rules:** the Jira rules in `jira-rules.md`, the due-date limits, and the rule that the SME flow never moves a ticket from SMEFeedback or Completed back to Review. Section 12 of `jira-rules.md` records these decisions.
+- **Rules:** the Jira rules in `jira-rules.md` and the due-date limits. Any Jira status can move to any other status, and the `smenote=true` marker is optional. Section 12 of `jira-rules.md` records these decisions.
 - **Blocking check:** the due-date guard hook.
 - **Log:** `logs/guardrail-monitor.log`, written by `guard-monitor`. Each line records an MCP call, an agent start or a skill use. It is for review, not for blocking.
 

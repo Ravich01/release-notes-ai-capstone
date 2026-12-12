@@ -34,7 +34,21 @@ LOG = ROOT / "logs" / "guardrail-monitor.log"
 BUILTIN_AGENTS = {"general-purpose", "Explore", "Plan", "claude-code-guide", "statusline-setup"}
 
 # Guardrail policy. These values are proposals; edit them to match the policy you want enforced.
-DEFAULT_RATE_LIMIT = 300  # MCP calls per server in any rolling 60-minute window
+CONFIG_FILE = ROOT / "config" / "release-notes.config.json"  # edited with plugins/release-notes/scripts/config.py
+
+
+def config_value(*path, default):
+    """Read one setting from the release-notes config file, or return the default if it is missing or unreadable."""
+    try:
+        node = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        for part in path:
+            node = node[part]
+        return node
+    except (OSError, ValueError, KeyError, TypeError):
+        return default
+
+
+DEFAULT_RATE_LIMIT = config_value("rate_limit", "mcp_calls_per_server_per_hour", default=300)  # MCP calls per server in any rolling 60-minute window
 RATE_WINDOW = timedelta(hours=1)
 # Tools each MCP server is allowed to be called with. A server listed here may only use these tools.
 ALLOWED_MCP_TOOLS = {
@@ -373,8 +387,10 @@ def main():
     p.add_argument("--rate-limit", type=int, default=DEFAULT_RATE_LIMIT,
                    help=f"MCP calls per server per rolling hour before a flag (default {DEFAULT_RATE_LIMIT})")
     p.add_argument("--json", action="store_true", help="print JSON instead of text")
-    p.add_argument("--strict", action="store_true", help="exit 1 when any warning or guardrail flag is raised")
+    p.add_argument("--strict", action="store_true",
+                   help="exit 1 when any warning or guardrail flag is raised (also on when flags.monitor_strict is true in the config)")
     args = p.parse_args()
+    strict = args.strict or config_value("flags", "monitor_strict", default=False) is True
 
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=args.hours) if args.hours else None
@@ -406,7 +422,7 @@ def main():
     else:
         print_text(report)
 
-    if args.strict and warnings:
+    if strict and warnings:
         sys.exit(1)
 
 

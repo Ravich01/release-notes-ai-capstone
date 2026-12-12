@@ -11,14 +11,14 @@ Use this list when a term in a request, a file or a Jira field could mean more t
 | Completed | `Completed` | Shown in the complete output. |
 | To Do | `To Do` | Starting status for new Stories. |
 
-Move paths: Review or Completed → SMEFeedback is one step (transition id 21). To Do → SMEFeedback goes through Review: transition 51 (Review), then transition 21 (SMEFeedback).
+Any status can move to any other status. Common paths: Review or Completed → SMEFeedback is one step (transition id 21). To Do → SMEFeedback goes through Review: transition 51 (Review), then transition 21 (SMEFeedback). SMEFeedback → Completed is transition id 41, used when the writer or the user asks.
 
 ## Markers written by people, not agents
 
 | Marker | Where | Meaning |
 |---|---|---|
 | `rnfinal=<category>` | Jira comment or description | The writer's final release-notes category. |
-| `smenote=true` (any case, for example `SMENote=True`) | Jira comment or description | The SME note for this ticket is recorded. |
+| `smenote=true` (any case, for example `SMENote=True`) | Jira comment or description | Optional. The SME note for this ticket is recorded. No status move requires it. |
 
 ## Files and folders
 

@@ -88,8 +88,8 @@ For each `KAN-n`:
 These steps apply to the items in this run (the PDF or the Confluence page), not to other tickets.
 
 1. **Classify the findings, as for a PDF.** For each item whose wording is a fragment, a sentence with no verb, or a sentence cut off, file it under Incomplete Sentences. For each grammar or spelling problem, file it under Grammar Checks. Do this with the `smefeed-findings` skill, which writes `smefeed/smefeedback.md` and updates the counts. Findings do not change any status.
-2. **Completed on the writer's marker.** For each item in the run that is in SMEFeedback, read its comments (`listJiraIssueComments`) and description. If one contains `smenote=true` (any case, for example `SMENote=True`), transition the ticket to Completed with transition id `41`. Nothing else moves a ticket to Completed.
-3. Record every ticket moved to Completed, and every marker check that did not find a marker, in the results.
+2. **Completed is not automatic.** Do not move any ticket to Completed in this run unless the user asks for it. The `smenote=true` marker is optional: if an item in the run has one (read its comments with `listJiraIssueComments` and its description), report it, but do not act on it alone. Transition id `41` moves SMEFeedback to Completed when the user asks.
+3. Record every ticket that carries `smenote=true`, and every ticket moved to Completed, in the results.
 
 ## 5. Write the results
 
