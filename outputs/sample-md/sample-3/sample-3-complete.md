@@ -10,4 +10,5 @@
 
 ## Fixed
 - Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts. (Finance controllers). Action: None. <!--jira:KAN-24-->
+- Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end. (Staff accountants). Action: None. <!--jira:KAN-30-->
 - Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses. (Treasury analysts). Action: None. <!--jira:KAN-31-->

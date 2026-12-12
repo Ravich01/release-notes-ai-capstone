@@ -21,7 +21,6 @@
 
 ## Fixed
 - Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports. (Accounts receivable specialists). Action: None. <!--jira:KAN-29-->
-- Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end. (Staff accountants). Action: None. <!--jira:KAN-30-->
 - Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars. (Finance controllers). Action: None. <!--jira:KAN-32-->
 - Fixed multi-department budget variance reports. (Financial planners). Action: None. <!--jira:KAN-105-->
 - Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal. (Accounts Payable). Action: None. <!--jira:KAN-148-->

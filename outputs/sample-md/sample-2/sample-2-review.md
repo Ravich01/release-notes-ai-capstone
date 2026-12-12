@@ -1,7 +1,6 @@
 # sample-2 In Review
 
 ## Changes in Review (Jira status: Review)
-- Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers. (C5, KAN-77). Action: None.
 - Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout. (C12, KAN-83). Action: None.
 - Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (C14, KAN-85). Action: None.
 - Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (C15, KAN-96). Action: None.

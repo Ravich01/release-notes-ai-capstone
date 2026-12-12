@@ -8,6 +8,9 @@
 
 # Northwind Retail Module 26.12 Release Notes
 
+## What's New
+- Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers. (Store associates). Action: None. <!--jira:KAN-77-->
+
 ## Improvements
 - Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers. (Marketing specialists). Action: None. <!--jira:KAN-79-->
 - Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags. (Store managers). Action: None. <!--jira:KAN-80-->
@@ -28,6 +31,7 @@
 
 ## Fixed
 - Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts. (Finance controllers). Action: None. <!--jira:KAN-24-->
+- Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end. (Staff accountants). Action: None. <!--jira:KAN-30-->
 - Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses. (Treasury analysts). Action: None. <!--jira:KAN-31-->
 
 # Northwind Customer Support Module 26.12 Release Notes
@@ -62,6 +66,3 @@
 
 ## Fixed
 - Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal. (Logistics coordinators). Action: None. <!--jira:KAN-54-->
-
-## Known Issues
-- Partial Pallet Label Reprint Sequence. (None). Action: None. <!--jira:KAN-187-->

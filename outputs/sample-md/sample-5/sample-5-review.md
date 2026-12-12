@@ -23,3 +23,4 @@
 - Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (C36, KAN-120). Action: None.
 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, KAN-178). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.
 - Automated Carrier Detention & Demurrage Fee Auditing. (C47, KAN-186). Action: None.
+- Partial Pallet Label Reprint Sequence. (C48, KAN-187). Action: None.
