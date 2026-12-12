@@ -11,3 +11,5 @@
 - Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (C21, KAN-117). Action: None.
 - When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (C22, KAN-118). Action: Configure incident triggers in Chat Widget > Status Rules.
 - Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (C32, KAN-177). Action: None.
+- Automated Sentiment-Driven Escalation Routing. (C33, KAN-184). Action: None.
+- Custom SLA Holiday Calendar Override. (C34, KAN-185). Action: None.

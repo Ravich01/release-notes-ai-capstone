@@ -23,11 +23,16 @@
 # Usage (from the repo root, in Git Bash):
 #   bash src/update-outputs.sh                  # full sync
 #   bash src/update-outputs.sh --existing-only  # update existing tickets only
-#   bash src/update-outputs.sh --confluence     # step 0 ingests only samples/rag/confluence-2612rnitems.md
+#   bash src/update-outputs.sh --confluence     # asks for the page, writes samples/rag/confluence-2612rnitems.md, then ingests only that file
 #   bash src/update-outputs.sh --pdf ERN2       # step 0 ingests only samples/rag/ERN2.md
 #   bash src/update-outputs.sh --pdf-complete   # full update, then replace consolidcomplete.pdf
 #   bash src/update-outputs.sh --pdf-review     # full update, then replace consolidreview.pdf
 #   bash src/update-outputs.sh --pdf-smefeedback # full update, then replace consolismefeedback.pdf
+#   bash src/update-outputs.sh --smefeed 12december_smefeed.pdf # apply one SME feedback PDF to Jira, then rebuild the outputs
+#
+# --smefeed runs only the smefeed-pdf-update skill for smefeed/<name>.pdf, then
+# rebuilds the outputs. It does not run the full Jira sync. A PDF whose file name
+# is already in smefeed/processed-pdfs.json is not checked again.
 #
 # --confluence and --pdf need the rag file already written (by Claude, from the
 # Confluence page or the PDF; see handycommands). They skip the samples/inputbase
@@ -41,13 +46,23 @@ cd "$(dirname "$0")/.."
 
 EXISTING_ONLY=0
 NEW_ONLY=0
+CONFLUENCE=0
 INGEST_FILES=()
 PDF_TYPES=()
+SMEFEED_PDF=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --existing-only) EXISTING_ONLY=1 ;;
+    --smefeed)
+      [ $# -ge 2 ] || { echo "--smefeed needs a file name, for example: --smefeed 12december_smefeed.pdf" >&2; exit 2; }
+      SMEFEED_PDF="$2"
+      shift
+      ;;
     --new-only) NEW_ONLY=1 ;;
-    --confluence) INGEST_FILES+=("samples/rag/confluence-2612rnitems.md") ;;
+    --confluence)
+      CONFLUENCE=1
+      INGEST_FILES+=("samples/rag/confluence-2612rnitems.md")
+      ;;
     --pdf-complete) PDF_TYPES+=("complete") ;;
     --pdf-review) PDF_TYPES+=("review") ;;
     --pdf-smefeedback) PDF_TYPES+=("smefeedback") ;;
@@ -56,14 +71,46 @@ while [ $# -gt 0 ]; do
       INGEST_FILES+=("samples/rag/$2.md")
       shift
       ;;
-    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name>, --pdf-complete, --pdf-review, --pdf-smefeedback or no option)" >&2; exit 2 ;;
+    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name>, --smefeed <name>, --pdf-complete, --pdf-review, --pdf-smefeedback or no option)" >&2; exit 2 ;;
   esac
   shift
 done
 
+# --confluence asks for the page, then has Claude write its items to the rag file
+# (read-confluence-pages skill, inputbase layout) before the ingest below.
+if [ "$CONFLUENCE" -eq 1 ]; then
+  [ -t 0 ] || { echo "--confluence asks for the Confluence page, so run it from a terminal." >&2; exit 2; }
+  read -r -p "Confluence page URL or ID: " CONF_PAGE
+  [ -n "$CONF_PAGE" ] || { echo "No Confluence page given. Nothing was run." >&2; exit 2; }
+  claude -p "Read the Confluence page $CONF_PAGE with the read-confluence-pages skill. If it is an access link, resolve it first. Write each release-note item on the page to samples/rag/confluence-2612rnitems.md in the samples/inputbase layout, with Type, Module, Heading, Description and Summary for each item. Write no other file." \
+    --allowedTools "Read,Write,Glob,Grep,Skill,mcp__atlassian__executeRead,mcp__atlassian__getConfluenceContent,mcp__atlassian__resolveConfluenceAccessLink" \
+    || { echo "Writing samples/rag/confluence-2612rnitems.md from $CONF_PAGE failed. Nothing was synced." >&2; exit 1; }
+fi
+
 for f in "${INGEST_FILES[@]}"; do
   [ -f "$f" ] || { echo "Missing $f. Write it first (see handycommands)." >&2; exit 2; }
 done
+
+# --smefeed: apply one SME feedback PDF to Jira (smefeed-pdf-update skill), then
+# rebuild the outputs. Runs only that step, not the full sync. A PDF already in
+# smefeed/processed-pdfs.json is skipped without being checked again.
+if [ -n "$SMEFEED_PDF" ]; then
+  [ -f "smefeed/$SMEFEED_PDF" ] || { echo "Missing smefeed/$SMEFEED_PDF. Put the PDF in smefeed/ first." >&2; exit 2; }
+  if python -I -c "import json,sys; d=json.load(open('smefeed/processed-pdfs.json',encoding='utf-8')); sys.exit(0 if any(e.get('pdf')==sys.argv[1] for e in d.get('processed',[])) else 1)" "$SMEFEED_PDF"; then
+    echo "$SMEFEED_PDF is already in smefeed/processed-pdfs.json, so it was not checked again. Remove its entry to run it again."
+    exit 0
+  fi
+  status=0
+  claude -p "Apply the SME feedback PDF smefeed/$SMEFEED_PDF to Jira with the smefeed-pdf-update skill. Write build-tmp/jira-state.json and append the entry to smefeed/processed-pdfs.json, as the skill says. Write no other file." \
+    --allowedTools "Read,Write,Edit,Glob,Grep,Skill,mcp__atlassian__getJiraIssue,mcp__atlassian__editJiraIssue,mcp__atlassian__transitionJiraIssue,mcp__atlassian__executeRead,mcp__atlassian__searchJiraIssuesUsingJql" \
+    || status=$?
+  python src/build-outputs.py --log logs/manual-update-outputs.log || exit 1
+  python src/render-html.py || exit 1
+  if [ "$status" -ne 0 ]; then
+    echo "WARNING: the smefeed-pdf-update run exited with status $status. Outputs were rebuilt from the last known Jira state." >&2
+  fi
+  exit "$status"
+fi
 
 # Headless (-p) runs deny any tool that is not pre-approved, so the agent needs
 # an explicit allowlist. The prompt comes first: --allowedTools is variadic and
@@ -81,16 +128,22 @@ if [ "$EXISTING_ONLY" -eq 0 ]; then
 fi
 
 if [ "$NEW_ONLY" -eq 1 ]; then
-  PROMPT="Create Jira tickets for new items only. Do not run the full checks and do not change any existing ticket. Find every change in samples/*-changes.json that has no jira key. For each one, create its Story using the skills.md rules (labels, starting status, duplicate-heading check; search for an existing Story with the same heading first and map it instead of creating a second one). Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"created\", in the form {\"sample-N\": {\"C18\": \"KAN-n\"}}, and \"statuses\", in the form {\"KAN-n\": \"Status name\"}, both covering only the Stories you created. Write no other file."
+  PROMPT="Create Jira tickets for new items only. Do not run the full checks and do not change any existing ticket. Find every change in samples/*-changes.json that has no jira key. For each one, create its Story using the jira-rules.md rules (labels, starting status, duplicate-heading check; search for an existing Story with the same heading first and map it instead of creating a second one). Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"created\", in the form {\"sample-N\": {\"C18\": \"KAN-n\"}}, and \"statuses\", in the form {\"KAN-n\": \"Status name\"}, both covering only the Stories you created. Write no other file."
 elif [ "$EXISTING_ONLY" -eq 1 ]; then
-  PROMPT="Update existing Jira tickets only. Do not create any Story or Task, and do not map any change to a new ticket. Do not read any file under samples/ (not the changes files, jira-map.json, inputbase, rag or pdf-inputs). Do not run the full checks. Search Jira with searchJiraIssuesUsingJql: project = KAN AND issuetype in (Story, Task) AND updated >= the time in build-tmp/last-sync.json (if that file is missing, use updated >= -1d). For each Story it returns, record its current Jira status. Also fetch its description. Move a Story to Review only when its sentence is incomplete (skills.md section 9). Report a missing summary line or full stop, but change nothing for it, because that fix needs the changes files, which this mode does not read. Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"statuses\", in the form {\"KAN-n\": \"Status name\"}, covering the Stories you checked; and \"epic_children\", an empty object. Then write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}. Write no other file."
+  PROMPT="Update existing Jira tickets only. Do not create any Story or Task, and do not map any change to a new ticket. Do not read any file under samples/ (not the changes files, jira-map.json, inputbase, rag or pdf-inputs). Do not run the full checks. Search Jira with searchJiraIssuesUsingJql: project = KAN AND issuetype in (Story, Task) AND updated >= the time in build-tmp/last-sync.json (if that file is missing, use updated >= -1d). For each Story it returns, record its current Jira status. Also fetch its description. Move a Story to Review only when its sentence is incomplete (jira-rules.md section 9). Report a missing summary line or full stop, but change nothing for it, because that fix needs the changes files, which this mode does not read. Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"statuses\", in the form {\"KAN-n\": \"Status name\"}, covering the Stories you checked; and \"epic_children\", an empty object. Then write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}. Write no other file."
 else
   PROMPT="Run the Jira sync procedure now, with every check. Create missing tickets: yes. Apply fixes: yes. Write build-tmp/jira-state.json, build-tmp/jira-cache.json, samples/review-register.json, and samples/<sample>-changes.json (for the full-stop fix, step 3f), and samples/rag/<pdf-name>.md for each PDF in samples/pdf-inputs, where the rules say so. Also write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}, so that --existing-only can find the Jira changes since this run. Write no other file."
 fi
 
+# The agent's tool list is written once, in its frontmatter (plugins/release-notes/agents/).
+# Read it from there, so the script cannot drift from the agent.
+AGENT_FILE="plugins/release-notes/agents/release-notes-updater.md"
+AGENT_TOOLS=$(python -I -c "import re,sys; t=open(sys.argv[1],encoding='utf-8').read(); m=re.search(r'^tools:\s*(.*)$', t, re.M); print(m.group(1).replace(' ','') if m else '')" "$AGENT_FILE")
+[ -n "$AGENT_TOOLS" ] || { echo "No tools line found in $AGENT_FILE. Nothing was synced." >&2; exit 2; }
+
 claude -p "$PROMPT" \
-  --agent release-notes-updater \
-  --allowedTools "Read,Write,Edit,Glob,Grep,Skill,mcp__atlassian__executeRead,mcp__atlassian__executeWrite,mcp__atlassian__listJiraIssueComments,mcp__atlassian__transitionJiraIssue,mcp__atlassian__editJiraIssue,Bash(date:*),Bash(mkdir:*)" \
+  --agent release-notes:release-notes-updater \
+  --allowedTools "$AGENT_TOOLS" \
   || status=$?
 
 python src/build-outputs.py --log logs/manual-update-outputs.log || exit 1

@@ -4,4 +4,4 @@ Put release-notes PDFs here. The release-notes-updater agent reads each PDF with
 
 Each item must give, as the inputbase does: a heading or sentence, a module (Admin staff, Retail, Finance, Supply Chain, or Customer Support), a category (What's New, Enhancements, Bug Fixes, or Known Issues), and an audience if the PDF gives one. An item without a module is reported and not written.
 
-Rules are in `.claude/skills/inputbase-intake/SKILL.md`, section 7.
+Rules are in `plugins/release-notes/skills/inputbase-intake/SKILL.md`, section 7.

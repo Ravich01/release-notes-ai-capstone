@@ -1,0 +1,6 @@
+{
+  "name": "release-notes",
+  "version": "1.0.0",
+  "description": "Release-notes pipeline for the Northwind 26.12 capstone: Jira rules, sync agent, SME feedback skill, and the slash commands that run them.",
+  "author": { "name": "Release notes capstone" }
+}

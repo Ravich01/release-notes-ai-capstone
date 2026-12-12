@@ -1,6 +1,7 @@
 # Northwind Admin Staff Module 26.12 Release Notes (In Draft)
 
 ## What's New
+- Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click. (System administrators). Action: None. <!--jira:KAN-86-->
 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes. (IT administrators). Action: Connect HRIS directory sync in Identity Settings. <!--jira:KAN-87-->
 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (Office administrators). Action: None. <!--jira:KAN-88-->
 - System administrators can now set mandatory expiration lifespans on service account tokens and trigger automated email reminders to token owners 14 days prior to revocation. (System Admins, Security Operations). Action: Configure token policies in Security > API Keys. <!--jira:KAN-121-->
@@ -8,8 +9,11 @@
 - Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration. (Security Admins, Compliance Officers). Action: Configure approval workflows in Security > Privileged Access. <!--jira:KAN-141-->
 - System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard. (Identity Admins, IT Security). Action: Verify notification recipients in Security > SSO Certificates. <!--jira:KAN-159-->
 - System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (Security Admins, DevOps Leads). Action: Enable key rotation policies in Security > Service Accounts. <!--jira:KAN-169-->
+- Automated SCIM Group-to-Role Synchronization. (None). Action: None. <!--jira:KAN-188-->
 
 ## Improvements
+- Faster sign in on slow networks. (Mobile users). Action: None. <!--jira:KAN-9-->
+- Improved search relevance. (All users). Action: None. <!--jira:KAN-14-->
 - Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range. (Security administrators). Action: None. <!--jira:KAN-89-->
 - Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles. (HR administrators). Action: None. <!--jira:KAN-90-->
 - Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed. (System administrators). Action: Set inactivity threshold in License Management. <!--jira:KAN-91-->
@@ -19,8 +23,11 @@
 - Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay. (System Admins, Integration Engineers). Action: None. <!--jira:KAN-140-->
 - The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports. (System Admins). Action: None. <!--jira:KAN-160-->
 - Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (Compliance Officers, Security Operations). Action: None. <!--jira:KAN-170-->
+- Granular Session IP Binding for Privileged Roles. (None). Action: None. <!--jira:KAN-181-->
 
 ## Fixed
+- Fixed crash when exporting empty reports. (Analysts). Action: None. <!--jira:KAN-11-->
+- Fixed dashboard not saving preferences. (All users). Action: None. <!--jira:KAN-12-->
 - Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs. (IT administrators). Action: None. <!--jira:KAN-93-->
 - Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes. (HR administrators). Action: None. <!--jira:KAN-94-->
 - Fixed custom email notification templates reverting to default branding after system maintenance updates. (System administrators). Action: None. <!--jira:KAN-95-->
@@ -28,6 +35,7 @@
 - Fixed an issue where nested identity provider groups took up to 30 minutes to propagate newly added members into downstream application role assignments. (System Admins, IT Operations). Action: None. <!--jira:KAN-142-->
 
 ## Known Issues
+- Notifications may arrive up to 5 minutes late on Android. (Android users). Action: Check notification settings after update. <!--jira:KAN-13-->
 - Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without. (None). Action: Filter the permission matrix by department group before exporting. <!--jira:KAN-125-->
 
 ## Changes in Draft (Jira status: To Do)
@@ -50,8 +58,13 @@
 
 # Northwind Retail Module 26.12 Release Notes (In Draft)
 
+## Breaking Changes
+- Removed legacy v1 export API; use the v2 export endpoint instead. (Integration developers). Action: Migrate to v2 export endpoint before upgrading. <!--jira:KAN-15-->
+
 ## What's New
+- Added scheduled exports. (Team admins). Action: None. <!--jira:KAN-16-->
 - Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers. (Store associates). Action: None. <!--jira:KAN-77-->
+- Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store. (Store associates). Action: Pair NFC card readers in POS Device Settings. <!--jira:KAN-76-->
 - Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (Store associates). Action: None. <!--jira:KAN-96-->
 - Store cashiers now submit end-of-shift till counts without viewing expected system totals beforehand, reducing reconciliation bias and automatically flagging variance discrepancies above regional thresholds. (Cashiers, Store Managers). Action: Enable blind close mode in Store Settings > Cash Management. <!--jira:KAN-126-->
 - When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while. (Sales Associates, Store Supervisors). Action: None. <!--jira:KAN-127-->
@@ -59,13 +72,17 @@
 - Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations. (Regional Merchandisers, Store Managers). Action: Enable transfer thresholds in Store Inventory > Rebalancing. <!--jira:KAN-145-->
 - Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels. (Sales Associates, Store Managers). Action: None. <!--jira:KAN-161-->
 - Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (Sales Associates, Store Supervisors). Action: Pair fitting room beacons in Store Operations > Floor Devices. <!--jira:KAN-171-->
+- Dynamic Curbside Arrival Geofencing. (None). Action: None. <!--jira:KAN-179-->
 
 ## Improvements
+- Sign in now remembers device for 30 days. (All users). Action: None. <!--jira:KAN-18-->
 - Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (Merchandising Teams, Store Operations). Action: None. <!--jira:KAN-128-->
 - Store fulfillment tablets now trigger an audible chime and pin customer order details to the top of the dispatch queue the moment a shopper enters the store parking geofence. (Fulfillment Associates, Store Supervisors). Action: None. <!--jira:KAN-144-->
 - When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (Store Associates, Inventory Leads). Action: None. <!--jira:KAN-162-->
+- Real-Time Multi-Store Inventory Lookup at POS. (None). Action: None. <!--jira:KAN-180-->
 
 ## Fixed
+- Fixed incorrect time zone on weekly reports. (Analysts). Action: None. <!--jira:KAN-17-->
 - Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout. (Store associates). Action: None. <!--jira:KAN-83-->
 - Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (Retail administrators). Action: None. <!--jira:KAN-85-->
 - Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (Store managers). Action: None. <!--jira:KAN-98-->
@@ -102,6 +119,7 @@
 - Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines. (Expense Auditors, Accounts Payable). Action: Enable OCR matching in Expenses > Card Feeds. <!--jira:KAN-149-->
 - The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached. (Tax Managers, Controllers). Action: Review jurisdiction alerts in Finance > Tax Compliance. <!--jira:KAN-163-->
 - Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (Senior Accountants, Controllers). Action: Enable auto-reversal flags in General Ledger > Journal Templates. <!--jira:KAN-172-->
+- Automated Vendor W-9 & Tax Certificate Expiration Tracking. (None). Action: None. <!--jira:KAN-182-->
 
 ## Improvements
 - Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions. (Tax specialists). Action: Enable regional e-invoicing templates in Tax Configuration. <!--jira:KAN-25-->
@@ -117,6 +135,7 @@
 - Fixed multi-department budget variance reports. (Financial planners). Action: None. <!--jira:KAN-105-->
 - Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal. (Accounts Payable). Action: None. <!--jira:KAN-148-->
 - Resolved an issue where 12-month prepaid software subscription schedules left a $0.02 residual balance in the final recognition period. (General Ledger Accountants). Action: None. <!--jira:KAN-164-->
+- Multi-Currency Credit Memo FX Rate Lock. (None). Action: None. <!--jira:KAN-183-->
 
 ## Known Issues
 - Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (Finance administrators). Action: None. <!--jira:KAN-33-->
@@ -149,6 +168,7 @@
 - Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (Tier-2 Support Agents, Technical Specialists). Action: Enable co-browsing permissions in Support > Channel Settings. <!--jira:KAN-153-->
 - Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (Support Agents, Team Leads). Action: Enable call transcription in Support > Voice Channels. <!--jira:KAN-165-->
 - Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (Customer Success Managers, Senior Support Agents). Action: Configure health thresholds in Support > Retention Alerts. <!--jira:KAN-174-->
+- Automated Sentiment-Driven Escalation Routing. (None). Action: None. <!--jira:KAN-184-->
 
 ## Improvements
 - Live SLA Countdown Indicators. (None). Action: None. <!--jira:KAN-112-->
@@ -158,11 +178,13 @@
 - Incoming email and chat replies expressing repeated frustration or urgent cancellation intent are now automatically flagged with a high-priority sentiment indicator for rapid supervisor review. (Support Supervisors, Senior Agents). Action: None. <!--jira:KAN-152-->
 
 ## Fixed
+- The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (Support agents). Action: None. <!--jira:KAN-46-->
 - Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session. (Support agents). Action: None. <!--jira:KAN-103-->
 - CSAT Survey Link Expiration. (None). Action: None. <!--jira:KAN-114-->
 - Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (None). Action: None. <!--jira:KAN-117-->
 - Resolved an issue where regional public holidays configured in the support schedule were ignored when calculating automated out-of-office email replies. (Support Operations, Team Leads). Action: None. <!--jira:KAN-154-->
 - Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (None). Action: None. <!--jira:KAN-177-->
+- Custom SLA Holiday Calendar Override. (None). Action: None. <!--jira:KAN-185-->
 
 ## Known Issues
 - Escalation Tier Routing. (None). Action: None. <!--jira:KAN-115-->
@@ -202,9 +224,12 @@
 - The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in Shipping Preferences. (Logistics Coordinators, Warehouse Leads). Action: Set carrier priority rules in Shipping Preferences. <!--jira:KAN-135-->
 - Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock. (Warehouse Pickers, Quality Assurance Leads). Action: Enable FEFO rules on tracked item categories in Inventory > Lot Controls. <!--jira:KAN-155-->
 - Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores. (Receiving Supervisors, Quality Engineers). Action: Set inspection percentages in Procurement > Vendor Quality. <!--jira:KAN-157-->
+- IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (Cold-Chain Logistics, Quality Assurance). Action: Set temperature thresholds in Warehouse > Telemetry Rules. <!--jira:KAN-167-->
 - Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (Global Logistics Managers, Import Planners). Action: Enable port risk alerts in Transportation > Ocean Visibility. <!--jira:KAN-175-->
+- Automated Carrier Detention & Demurrage Fee Auditing. (None). Action: None. <!--jira:KAN-186-->
 
 ## Improvements
+- Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes. (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules. <!--jira:KAN-51-->
 - Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints. (Logistics coordinators). Action: None. <!--jira:KAN-53-->
 - The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds. (Quality assurance teams). Action: None. <!--jira:KAN-61-->
 - Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags. (Warehouse operators). Action: None. <!--jira:KAN-62-->
@@ -219,6 +244,7 @@
 - Outbound load planning now calculates three-dimensional pallet stacking volume across multi-stop delivery routes to maximize trailer cube utilization and reduce partial truckload shipments. (Transportation Planners, Dispatchers). Action: None. <!--jira:KAN-158-->
 
 ## Fixed
+- Resolved EDI 856 parsing failures, due to which you can now have alphanumeric prefixes in supplier tracking numbers. (Supply chain administrators). Action: None. <!--jira:KAN-55-->
 - Fixed inventory allocation locks that remained active after a backordered transfer request was canceled. (Inventory planners). Action: None. <!--jira:KAN-56-->
 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule. (Warehouse operators). Action: None. <!--jira:KAN-66-->
 - Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows. (Supply chain administrators). Action: None. <!--jira:KAN-69-->
@@ -232,6 +258,7 @@
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->
 - Backorder Allocation Queue. (None). Action: None. <!--jira:KAN-110-->
 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (None). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab. <!--jira:KAN-178-->
+- Partial Pallet Label Reprint Sequence. (None). Action: None. <!--jira:KAN-187-->
 
 ## Changes in Draft (Jira status: To Do)
 ## What's New

@@ -2,7 +2,7 @@
 """Release notes pipeline: extract -> draft -> review -> fix -> review.
 
 Deterministic core. In the full setup, the Drafter and Fixer steps can be
-handled by the LLM sub-agents in .claude/agents/; this script keeps the
+handled by the LLM sub-agents in plugins/release-notes/agents/; this script keeps the
 pipeline runnable and testable without an API call.
 """
 import argparse
@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TERMS = ROOT / ".claude/skills/terminology-guard/terms.csv"
+TERMS = ROOT / "plugins/release-notes/skills/terminology-guard/terms.csv"
 SECTION_ORDER = [("feature", "What's New"), ("improvement", "Improvements"),
                  ("fix", "Fixed"), ("known_issue", "Known Issues")]
 TICKET = re.compile(r"\s*\(?\b[A-Z]{2,6}-\d{2,6}\b\)?")
@@ -76,7 +76,7 @@ def check(text, has_breaking):
     return score, checks
 
 
-SPELLING = ROOT / ".claude/skills/release-notes-style/spelling.csv"
+SPELLING = ROOT / "plugins/release-notes/skills/release-notes-style/spelling.csv"
 
 
 def load_spelling():

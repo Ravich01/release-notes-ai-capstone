@@ -1389,3 +1389,65 @@ Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_ht
 Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
 === 2026-12-11T15:31:36Z end (exit 0) ===
 === 2026-12-11T17:01:31Z start ===
+=== 2026-12-12T02:21:00Z start ===
+I wrote `build-tmp/jira-state.json` and stopped there. No Jira writes were made, and no other file was written. `jira-cache.json` was not updated, so the next run will re-read the same keys.
+
+**Scope**
+- Steps 1 to 5 ran: map read, status search, epic children, types, state file.
+- Not run: the write steps (ensure-jira-summary, bold-tag fixes, full grammar pass, review-register, category resolution, orphan classification) and the full module report. Step 3d (inputbase targets against the changes files) was not run either.
+
+**Results**
+- All 176 mapped Stories came back (`missing` is empty). Epic children: sample-1 33, sample-2 32, sample-3 31 (includes unmapped KAN-137 and KAN-138), sample-4 34, sample-5 48.
+- Nothing was created (`Create missing tickets: no`).
+- Status changes since the cache: KAN-86 to KAN-95, KAN-124, KAN-125, KAN-181 and KAN-188 now show `SMEFeedback`. KAN-188 is new.
+- `listJiraIssueComments` was denied permission. I did not work around that. The 14 changed keys have `medium` types with the reason recorded, so the build will not change their types. Comment markers were not checked for them.
+
+**Checks (report only, nothing applied)**
+- Draft to Review: no Draft Stories, so no moves.
+- Due dates: no violations (High items at 18 Dec, others at 21 Dec or unset).
+- Incomplete sentences: KAN-56 is cut off ("...after backordered") and already in Review at High. KAN-118 has duplicated text. KAN-57 has stray JSON text after its Type line.
+- Duplicate headings (rule 10): KAN-131 and KAN-137 share "Consolidation engine now detects matching intercompany receivables and payables". KAN-132 and KAN-138 share "Accounts payable clerks now receive inline warning badges on".
+- Possible incomplete items: KAN-124, KAN-125, KAN-129, KAN-130, KAN-181 and KAN-188 list the audience as "Not given in inputbase". Rule 7 may require Review at High for these. KAN-181 and KAN-188 are in `SMEFeedback`, not Review. I left them as they are for the writer to decide.
+[sample-1] C9 (KAN-86) type 'feature' at medium confidence: not applied
+[sample-1] C10 (KAN-87) type 'feature' at medium confidence: not applied
+[sample-1] C11 (KAN-88) type 'feature' at medium confidence: not applied
+[sample-1] C12 (KAN-89) type 'improvement' at medium confidence: not applied
+[sample-1] C13 (KAN-90) type 'improvement' at medium confidence: not applied
+[sample-1] C14 (KAN-91) type 'improvement' at medium confidence: not applied
+[sample-1] C15 (KAN-92) type 'improvement' at medium confidence: not applied
+[sample-1] C16 (KAN-93) type 'fix' at medium confidence: not applied
+[sample-1] C17 (KAN-94) type 'fix' at medium confidence: not applied
+[sample-1] C18 (KAN-95) type 'fix' at medium confidence: not applied
+[sample-1] C22 (KAN-124) type 'fix' at medium confidence: not applied
+[sample-1] C23 (KAN-125) type 'known_issue' at medium confidence: not applied
+[sample-1] C33 (KAN-181) type 'improvement' at medium confidence: not applied
+[sample-1] C32 (KAN-188) type 'feature' at medium confidence: not applied
+[sample-2] C31 (KAN-179) type 'feature' at medium confidence: not applied
+[sample-2] C32 (KAN-180) type 'improvement' at medium confidence: not applied
+[sample-3] C15 (KAN-33) type 'known_issue' at medium confidence: not applied
+[sample-3] C28 (KAN-182) type 'feature' at medium confidence: not applied
+[sample-3] C29 (KAN-183) type 'fix' at medium confidence: not applied
+[sample-4] C20 (KAN-116) type 'feature' at medium confidence: not applied
+[sample-4] C21 (KAN-117) type 'fix' at medium confidence: not applied
+[sample-4] C22 (KAN-118) type 'improvement' at medium confidence: not applied
+[sample-4] C33 (KAN-184) type 'feature' at medium confidence: not applied
+[sample-4] C34 (KAN-185) type 'fix' at medium confidence: not applied
+[sample-5] C24 (KAN-71) type 'known_issue' at medium confidence: not applied
+[sample-5] C35 (KAN-119) type 'feature' at medium confidence: not applied
+[sample-5] C36 (KAN-120) type 'improvement' at medium confidence: not applied
+[sample-5] C47 (KAN-186) type 'feature' at medium confidence: not applied
+[sample-5] C48 (KAN-187) type 'known_issue' at medium confidence: not applied
+[sample-1] completed 8/33; changes with no ticket: 0; unmapped tickets: 0
+[sample-2] completed 12/32; changes with no ticket: 0; unmapped tickets: 0
+[sample-3] completed 6/29; changes with no ticket: 0; unmapped tickets: 2
+[sample-4] completed 12/34; changes with no ticket: 0; unmapped tickets: 0
+[sample-5] completed 9/48; changes with no ticket: 0; unmapped tickets: 0
+Wrote outputs/sample-md/sample-N/*.md and outputs/consoli_md/consolid*.md
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\incomplete-sentences.json (1 items)
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidcomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolidreview.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consoliddraft.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\consolismefeedback.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\livecomplete.html
+Wrote D:\release-notes-ai-capstone\release-notes-ai-capstone\outputs\consolid_html\rnitems.html
+=== 2026-12-12T02:26:33Z end (exit 0) ===

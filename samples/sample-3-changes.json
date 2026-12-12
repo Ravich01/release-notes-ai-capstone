@@ -258,6 +258,30 @@
       "incomplete": false,
       "inputbase_category_inferred": false,
       "jira": "KAN-173"
+    },
+    {
+      "id": "C28",
+      "type": "feature",
+      "summary": "Automated Vendor W-9 & Tax Certificate Expiration Tracking.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-182"
+    },
+    {
+      "id": "C29",
+      "type": "fix",
+      "summary": "Multi-Currency Credit Memo FX Rate Lock.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Finance",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-183"
     }
   ]
 }

@@ -74,17 +74,7 @@
 <summary>sample-1 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <ul>
-  <li>Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes. (C10, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-87" target="_blank" rel="noopener">KAN-87</a>). Action: Connect HRIS directory sync in Identity Settings.</li>
   <li>Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (C11, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-88" target="_blank" rel="noopener">KAN-88</a>). Action: None.</li>
-  <li>Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range. (C12, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-89" target="_blank" rel="noopener">KAN-89</a>). Action: None.</li>
-  <li>Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles. (C13, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-90" target="_blank" rel="noopener">KAN-90</a>). Action: None.</li>
-  <li>Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-91" target="_blank" rel="noopener">KAN-91</a>). Action: Set inactivity threshold in License Management.</li>
-  <li>Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-92" target="_blank" rel="noopener">KAN-92</a>). Action: None.</li>
-  <li>Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs. (C16, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-93" target="_blank" rel="noopener">KAN-93</a>). Action: None.</li>
-  <li>Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes. (C17, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-94" target="_blank" rel="noopener">KAN-94</a>). Action: None.</li>
-  <li>Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-95" target="_blank" rel="noopener">KAN-95</a>). Action: None.</li>
-  <li>Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-124" target="_blank" rel="noopener">KAN-124</a>). Action: None.</li>
-  <li>Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-125" target="_blank" rel="noopener">KAN-125</a>). Action: Filter the permission matrix by department group before exporting.</li>
 </ul>
 </details>
 <details id="sample-2-in-review">
@@ -102,6 +92,8 @@
   <li>When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-130" target="_blank" rel="noopener">KAN-130</a>). Action: Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes.</li>
   <li>When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-162" target="_blank" rel="noopener">KAN-162</a>). Action: None.</li>
   <li>Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (C30, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-176" target="_blank" rel="noopener">KAN-176</a>). Action: None.</li>
+  <li>Dynamic Curbside Arrival Geofencing. (C31, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-179" target="_blank" rel="noopener">KAN-179</a>). Action: None.</li>
+  <li>Real-Time Multi-Store Inventory Lookup at POS. (C32, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-180" target="_blank" rel="noopener">KAN-180</a>). Action: None.</li>
 </ul>
 </details>
 <details id="sample-3-in-review">
@@ -119,6 +111,8 @@
   <li>Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-33" target="_blank" rel="noopener">KAN-33</a>). Action: None.</li>
   <li>Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing. (C16, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-104" target="_blank" rel="noopener">KAN-104</a>). Action: None.</li>
   <li>Fixed multi-department budget variance reports. (C17, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-105" target="_blank" rel="noopener">KAN-105</a>). Action: None.</li>
+  <li>Automated Vendor W-9 &amp; Tax Certificate Expiration Tracking. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-182" target="_blank" rel="noopener">KAN-182</a>). Action: None.</li>
+  <li>Multi-Currency Credit Memo FX Rate Lock. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-183" target="_blank" rel="noopener">KAN-183</a>). Action: None.</li>
 </ul>
 </details>
 <details id="sample-4-in-review">
@@ -135,6 +129,8 @@
   <li>Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-117" target="_blank" rel="noopener">KAN-117</a>). Action: None.</li>
   <li>When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-118" target="_blank" rel="noopener">KAN-118</a>). Action: Configure incident triggers in Chat Widget &gt; Status Rules.</li>
   <li>Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (C32, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-177" target="_blank" rel="noopener">KAN-177</a>). Action: None.</li>
+  <li>Automated Sentiment-Driven Escalation Routing. (C33, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-184" target="_blank" rel="noopener">KAN-184</a>). Action: None.</li>
+  <li>Custom SLA Holiday Calendar Override. (C34, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-185" target="_blank" rel="noopener">KAN-185</a>). Action: None.</li>
 </ul>
 </details>
 <details id="sample-5-in-review">
@@ -168,15 +164,14 @@
   <li>Backorder Allocation Queue. (C34, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-110" target="_blank" rel="noopener">KAN-110</a>). Action: None.</li>
   <li>Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-119" target="_blank" rel="noopener">KAN-119</a>). Action: Publish dock availability windows in Warehouse Settings &gt; Dock Schedule.</li>
   <li>Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (C36, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-120" target="_blank" rel="noopener">KAN-120</a>). Action: None.</li>
+  <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (C43, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-167" target="_blank" rel="noopener">KAN-167</a>). Action: Set temperature thresholds in Warehouse &gt; Telemetry Rules.</li>
   <li>When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-178" target="_blank" rel="noopener">KAN-178</a>). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.</li>
+  <li>Automated Carrier Detention &amp; Demurrage Fee Auditing. (C47, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-186" target="_blank" rel="noopener">KAN-186</a>). Action: None.</li>
+  <li>Partial Pallet Label Reprint Sequence. (C48, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-187" target="_blank" rel="noopener">KAN-187</a>). Action: None.</li>
 </ul>
 </details>
 <details id="incomplete-sentences">
-<summary>Incomplete Sentences and Grammar Checks (2)</summary>
-<h2>Northwind Admin Staff Module</h2>
-<ul>
-  <li>Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-125" target="_blank" rel="noopener">KAN-125</a>, C23) <em>cut off after &#x27;without&#x27;</em></li>
-</ul>
+<summary>Incomplete Sentences and Grammar Checks (1)</summary>
 <h2>Northwind Retail Module</h2>
 <ul>
   <li>Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-128" target="_blank" rel="noopener">KAN-128</a>, C20) <em>cut off after &#x27;during&#x27;</em></li>

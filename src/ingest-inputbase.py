@@ -47,7 +47,7 @@ SECTION_CATEGORIES = {
     "known issues": "Known issue",
 }
 
-# The five modules. Each one is one sample; see .claude/skills/inputbase-intake/SKILL.md section 1.
+# The five modules. Each one is one sample; see plugins/release-notes/skills/inputbase-intake/SKILL.md section 1.
 MODULE_SAMPLES = {
     "Admin staff": "sample-1",
     "Retail": "sample-2",

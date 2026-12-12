@@ -302,6 +302,30 @@
       "incomplete": false,
       "inputbase_category_inferred": false,
       "jira": "KAN-170"
+    },
+    {
+      "id": "C32",
+      "type": "feature",
+      "summary": "Automated SCIM Group-to-Role Synchronization.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-188"
+    },
+    {
+      "id": "C33",
+      "type": "improvement",
+      "summary": "Granular Session IP Binding for Privileged Roles.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Admin staff",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-181"
     }
   ]
 }

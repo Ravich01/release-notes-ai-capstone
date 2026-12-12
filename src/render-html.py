@@ -221,12 +221,13 @@ def module_name(sample):
 
 
 JIRA_CACHE = ROOT / "build-tmp" / "jira-cache.json"
-# The writer's marker: the sentence has been rephrased and is correct. Set in the Jira description.
-REPHRASE_MARKER = re.compile(r"\brephrase\s*=\s*true\b", re.IGNORECASE)
+# The writer's markers: the flagged sentence has been rephrased (rephrase=true), or the writer has
+# approved it after the incomplete-sentence or grammar/spelling check (rnapproved=true). Set in the Jira description.
+REPHRASE_MARKER = re.compile(r"\b(?:rephrase|rnapproved)\s*=\s*true\b", re.IGNORECASE)
 
 
 def rephrased_keys():
-    """Stories whose Jira description has rephrase=true (from the last full sync's cache)."""
+    """Stories whose Jira description has rephrase=true or rnapproved=true (from the last full sync's cache)."""
     if not JIRA_CACHE.exists():
         return set()
     cache = json.loads(JIRA_CACHE.read_text(encoding="utf-8"))

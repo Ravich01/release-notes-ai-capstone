@@ -7,7 +7,16 @@
     "release-notes-intake": {
       "type": "stdio",
       "command": "python",
-      "args": ["mcp-server/src/intake-server.py"]
+      "args": [
+        "mcp-server/src/intake-server.py"
+      ]
+    },
+    "release-notes-validator": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "mcp-server/validator/dist/index.js"
+      ]
     }
   }
 }

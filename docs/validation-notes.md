@@ -8,7 +8,7 @@ These notes cover the starter pack's pipeline and validator on the two synthetic
 
 - Ran `src/run-pipeline.py` on `samples/sample-1-changes.json` and `samples/sample-2-changes.json`.
 - Compared the output files against the committed copies in `outputs/` and `expected-outputs/`.
-- Ran the validator in `mcp-server/src/validate.ts` against each final draft. The breaking-change flag is set per sample: `false` for v2.4 (no breaking change) and `true` for v2.5.
+- Ran the validator in `mcp-server/validator/src/validate.ts` against each final draft. The breaking-change flag is set per sample: `false` for v2.4 (no breaking change) and `true` for v2.5.
 - Confirmed the validator runs under Node.js using `tsx`.
 
 ## Results

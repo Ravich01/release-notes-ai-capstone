@@ -1,4 +1,12 @@
 {
+  "extraKnownMarketplaces": {
+    "release-notes": {
+      "source": { "source": "directory", "path": "." }
+    }
+  },
+  "enabledPlugins": {
+    "release-notes@release-notes": true
+  },
   "hooks": {
     "PostToolUse": [
       {

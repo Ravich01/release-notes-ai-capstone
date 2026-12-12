@@ -7,9 +7,15 @@ Tools:
   list_modules  Lists the modules (product names) and their Jira epic keys.
   add_changes   Adds one or more changes to a module or an epic.
 
+Resources (read-only reference data, see resources/list):
+  release-notes://terminology   terms.csv: banned terms and approved replacements
+  release-notes://spelling      spelling.csv: misspellings and corrections
+  release-notes://jira-rules    rules/jira-rules.md: the Jira rules, one copy
+  release-notes://checklist     release-notes-checklist SKILL.md: the review checks
+
 Per change, only `summary` is required. `type`, `audience` and `action_required`
 are optional. If `type` is missing it is inferred from the summary with the rules in
-.claude/skills/release-note-categories/SKILL.md, and the response flags it so a writer
+plugins/release-notes/skills/release-note-categories/SKILL.md, and the response flags it so a writer
 can confirm it. `audience` defaults to "All users" and `action_required` to "None".
 
 The target is given as `module` (product name), `epic` (Jira key), or both if they agree.
@@ -261,6 +267,33 @@ TOOLS = [
 
 HANDLERS = {"list_modules": tool_list_modules, "add_changes": tool_add_changes}
 
+PLUGIN = ROOT / "plugins" / "release-notes"
+RESOURCES = {
+    "release-notes://terminology": ("terms.csv", PLUGIN / "skills" / "terminology-guard" / "terms.csv", "text/csv"),
+    "release-notes://spelling": ("spelling.csv", PLUGIN / "skills" / "release-notes-style" / "spelling.csv", "text/csv"),
+    "release-notes://jira-rules": ("jira-rules", PLUGIN / "rules" / "jira-rules.md", "text/markdown"),
+    "release-notes://checklist": ("release-notes-checklist", PLUGIN / "skills" / "release-notes-checklist" / "SKILL.md", "text/markdown"),
+}
+
+
+def list_resources():
+    return {"resources": [
+        {"uri": uri, "name": name, "description": f"Read-only reference: {path.relative_to(ROOT).as_posix()}",
+         "mimeType": mime}
+        for uri, (name, path, mime) in RESOURCES.items()
+    ]}
+
+
+def read_resource(uri):
+    """Return the text of one resource, or raise ValueError for an unknown or missing one."""
+    if uri not in RESOURCES:
+        raise ValueError(f"unknown resource: {uri}")
+    name, path, mime = RESOURCES[uri]
+    if not path.is_file():
+        raise ValueError(f"resource file is missing: {path.relative_to(ROOT).as_posix()}")
+    return {"contents": [{"uri": uri, "mimeType": mime,
+                          "text": path.read_text(encoding="utf-8")}]}
+
 
 def call_tool(samples_dir, name, args):
     handler = HANDLERS.get(name)
@@ -287,7 +320,7 @@ def handle(message, samples_dir):
     if method == "initialize":
         result = {
             "protocolVersion": params.get("protocolVersion") or PROTOCOL_VERSION,
-            "capabilities": {"tools": {}},
+            "capabilities": {"tools": {}, "resources": {}},
             "serverInfo": SERVER_INFO,
             "instructions": INSTRUCTIONS,
         }
@@ -297,6 +330,13 @@ def handle(message, samples_dir):
         result = {"tools": TOOLS}
     elif method == "tools/call":
         result = call_tool(samples_dir, params.get("name"), params.get("arguments"))
+    elif method == "resources/list":
+        result = list_resources()
+    elif method == "resources/read":
+        try:
+            result = read_resource(params.get("uri", ""))
+        except ValueError as exc:
+            return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": -32002, "message": str(exc)}}
     else:
         return {"jsonrpc": "2.0", "id": msg_id,
                 "error": {"code": -32601, "message": f"method not found: {method}"}}

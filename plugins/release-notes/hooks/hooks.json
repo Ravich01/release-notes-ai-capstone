@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__atlassian__editJiraIssue|mcp__atlassian__executeWrite",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/due-date-guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -48,10 +48,10 @@ Deck file: `deck/capstone-3-slides.pdf` (pending). Guidelines Section 3: exactly
 | Technique | Where it is used |
 |---|---|
 | Prompt chaining | `src/run-pipeline.py`: extract → draft → review → fix → review |
-| Orchestrator-workers | Orchestrator in `src/run-pipeline.py` coordinates the Extractor, Drafter, Reviewer, and Fixer sub-agents in `.claude/agents/` |
+| Orchestrator-workers | Orchestrator in `src/run-pipeline.py` coordinates the Extractor, Drafter, Reviewer, and Fixer sub-agents in `plugins/release-notes/agents/` |
 | Evaluator-optimizer | Reviewer scores the draft; Fixer applies the fixes; reviewer re-scores |
-| Skills | `.claude/skills/release-notes-style`, `terminology-guard` (with `terms.csv`), `release-notes-checklist` |
-| MCP server | `mcp-server/src/validate.ts`, the deterministic validator exposed as a tool |
+| Skills | `plugins/release-notes/skills/release-notes-style`, `terminology-guard` (with `terms.csv`), `release-notes-checklist` |
+| MCP server | `mcp-server/validator/src/validate.ts`, the deterministic validator exposed as a tool |
 | Deterministic checks beside LLM judgment | Validator checks structure and terminology; the design choice is recorded in `docs/decisions.md` |
 
 **Repo link:** `https://github.com/Ravich01/release-notes-ai-capstone` (must be reachable by reviewers without access requests; see Section 3).

@@ -1,73 +1,59 @@
-## Admin Staff
+Heading: Automated SCIM Group-to-Role Synchronization
+Category Type: New feature
+Module: Admin staff
+Description: System administrators can now map identity provider security groups directly to application permission roles via SCIM 2.0, automatically granting or revoking access when employees join, transfer, or leave the organization. (Audience: System Admins, IT Security | Action: Configure SCIM mappings in *Admin > Identity Provider*.)
+Summary: System administrators can now map identity provider security groups directly to application permission roles via SCIM 2.0, automatically granting or revoking access when employees join, transfer, or leave the organization.
 
-### What's New
+Heading: Granular Session IP Binding for Privileged Roles
+Category Type: Improvement
+Module: Admin staff
+Description: Active administrator sessions can now be bound to the originating client IP address, automatically invalidating session cookies if a sudden network location change is detected mid-session. (Audience: Security Admins, Compliance Officers | Action: Enable IP binding in *Security > Session Policies*.)
+Summary: Active administrator sessions can now be bound to the originating client IP address, automatically invalidating session cookies if a sudden network location change is detected mid-session.
 
-#### Automated Service Account Key Expiry Enforcement
+Heading: Dynamic Curbside Arrival Geofencing
+Category Type: New feature
+Module: Retail
+Description: Mobile app check-ins now trigger automated arrival alerts on store fulfillment tablets when a customer enters a 200-meter store geofence, allowing associates to stage orders at the curb before the vehicle parks. (Audience: Store Associates, Fulfillment Leads | Action: Configure geofence radii in *Store Operations > Curbside Pickup*.)
+Summary: Mobile app check-ins now trigger automated arrival alerts on store fulfillment tablets when a customer enters a 200-meter store geofence, allowing associates to stage orders at the curb before the vehicle parks.
 
-System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (**Audience:** Security Admins, DevOps Leads | **Action:** Enable key rotation policies in *Security > Service Accounts*.)
+Heading: Real-Time Multi-Store Inventory Lookup at POS
+Category Type: Improvement
+Module: Retail
+Description: Cashiers can now check live stock availability across neighboring branch locations directly from the register screen and reserve items for same-day customer pickup. (Audience: Cashiers, Sales Associates | Action: None.)
+Summary: Cashiers can now check live stock availability across neighboring branch locations directly from the register screen and reserve items for same-day customer pickup.
 
-### Enhancements
+Heading: Automated Vendor W-9 & Tax Certificate Expiration Tracking
+Category Type: New feature
+Module: Finance
+Description: The accounts payable portal now tracks expiration dates on uploaded vendor tax compliance documents and automatically places payment holds on profiles with overdue renewals. (Audience: Accounts Payable, Tax Compliance | Action: Enable document hold rules in *Finance > Vendor Compliance*.)
+Summary: The accounts payable portal now tracks expiration dates on uploaded vendor tax compliance documents and automatically places payment holds on profiles with overdue renewals.
 
-#### Multi-Region Audit Log Streaming to SIEM
+Heading: Multi-Currency Credit Memo FX Rate Lock
+Category Type: Fixed issue
+Module: Finance
+Description: Fixed an issue where applying a credit memo to an open foreign-currency invoice recalculated the exchange rate using the settlement date instead of the original invoice date. (Action: None.)
+Summary: Fixed an issue where applying a credit memo to an open foreign-currency invoice recalculated the exchange rate using the settlement date instead of the original invoice date.
 
-Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (**Audience:** Compliance Officers, Security Operations | **Action:** None.)
+Heading: Automated Carrier Detention & Demurrage Fee Auditing
+Category Type: New feature
+Module: Supply Chain
+Description: Freight audit workflows now cross-reference dock arrival timestamps against carrier detention invoices, flagging invalid dwell-time surcharges prior to payment approval. (Audience: Freight Auditors, Logistics Managers | Action: Configure free-time rules in *Transportation > Carrier Contracts*.)
+Summary: Freight audit workflows now cross-reference dock arrival timestamps against carrier detention invoices, flagging invalid dwell-time surcharges prior to payment approval.
 
----
+Heading: Partial Pallet Label Reprint Sequence
+Category Type: Known issue
+Module: Supply Chain
+Description: When reprinting a damaged license plate number (LPN) label for a mixed-SKU pallet during staging, the thermal printer resets the carton sequence counter to `01` instead of retaining the original pallet index. Workaround: Reprint the full pallet manifest from the *Outbound Staging* screen rather than individual carton labels.
+Summary: When reprinting a damaged license plate number (LPN) label for a mixed-SKU pallet during staging, the thermal printer resets the carton sequence counter to `01` instead of retaining the original pallet index.
 
-## Retail
+Heading: Automated Sentiment-Driven Escalation Routing
+Category Type: New feature
+Module: Customer Support
+Description: Live chat and email intake pipelines now detect elevated customer frustration signals in real time and automatically prioritize affected tickets into senior retention queues. (Audience: Support Supervisors, Retention Specialists | Action: Enable sentiment routing in *Support > Queue Rules*.)
+Summary: Live chat and email intake pipelines now detect elevated customer frustration signals in real time and automatically prioritize affected tickets into senior retention queues.
 
-### What's New
-
-#### Smart Fitting Room Stock & Size Request Alerts
-
-Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (**Audience:** Sales Associates, Store Supervisors | **Action:** Pair fitting room beacons in *Store Operations > Floor Devices*.)
-
-### Bug Fixes
-
-**Split-Shipment Loyalty Tier Upgrade Delay:** Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (**Action:** None.)
-
----
-
-## Finance
-
-### What's New
-
-#### Automated Accrual Reversal Scheduling for Month-End Close
-
-Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (**Audience:** Senior Accountants, Controllers | **Action:** Enable auto-reversal flags in *General Ledger > Journal Templates*.)
-
-### Enhancements
-
-#### Multi-Entity Intercompany Loan Interest Calculator
-
-The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions. (**Audience:** Treasury Analysts, Controllers | **Action:** None.)
-
----
-
-## Supply Chain Management (SCM)
-
-### What's New
-
-#### Predictive Port Congestion & Vessel Delay Rerouting
-
-Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (**Audience:** Global Logistics Managers, Import Planners | **Action:** Enable port risk alerts in *Transportation > Ocean Visibility*.)
-
-### Known Issues
-
-#### Hazardous Material SDS Sheet Auto-Print on Parcel Labels
-
-When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. **Workaround:** Reprint the hazardous material manifest manually from the *Compliance Documents* tab.
-
----
-
-## Customer Support
-
-### What's New
-
-#### Proactive Subscription Renewal Risk Playbooks
-
-Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (**Audience:** Customer Success Managers, Senior Support Agents | **Action:** Configure health thresholds in *Support > Retention Alerts*.)
-
-### Bug Fixes
-
-**Merged Ticket Internal Note Visibility:** Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (**Action:** None.)
+Heading: Custom SLA Holiday Calendar Override
+Category Type: Fixed issue
+Module: Customer Support
+Description: Resolved a bug where regional public holidays configured in secondary business-hour schedules were ignored during weekend ticket aging calculations. (Action: None.)
+Summary: Resolved a bug where regional public holidays configured in secondary business-hour schedules were ignored during weekend ticket aging calculations.

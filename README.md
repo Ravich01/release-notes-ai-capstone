@@ -24,7 +24,7 @@ cd release-notes-ai-capstone
 
 No external Python packages are required.
 
-Validator (optional): `mcp-server/src/validate.ts` runs under Node.js with `npx tsx` or after compilation with `tsc`. Its breaking-change flag must be set per sample.
+Validator (optional): build the MCP server with `cd mcp-server/validator && npm install && npm run build`. It runs from `mcp-server/validator/dist/index.js` and is registered in `.mcp.json`.
 
 ## How to run
 
@@ -141,10 +141,10 @@ The Quality Score measures **structure and terminology only**. It does not check
 - `samples/`: synthetic inputs only
 - `expected-outputs/`: reference outputs
 - `outputs/`: drafts and review reports from the latest run
-- `.claude/skills/`: style, terminology, checklist skills
-- `.claude/agents/`: sub-agent definitions (extractor and fixer use claude-haiku-5-5; drafter and reviewer use claude-sonnet-5-5)
+- `plugins/release-notes/skills/`: style, terminology, checklist skills
+- `plugins/release-notes/agents/`: sub-agent definitions (extractor and fixer use claude-haiku-5-5; drafter and reviewer use claude-sonnet-5-5)
 - `.claude/hooks/guard-monitor.py` and `.claude/settings.json`: log-only guardrail monitor (see above)
-- `mcp-server/src/validate.ts`: validator tool exposed over MCP
+- `mcp-server/validator/src/validate.ts`: validator tool exposed over MCP
 - `src/run-pipeline.py`: orchestrator script (extract, draft, review, fix)
 - `deck/`: Day 8 slide outline (`slide-outline.md`) and the 3-slide deck (`capstone-3-slides.pdf`, pending)
 - `demo/`: demo video link (pending)
@@ -178,10 +178,10 @@ The Quality Score measures **structure and terminology only**. It does not check
 | Technique | Where it is used |
 |---|---|
 | Prompt chaining | `src/run-pipeline.py`: extract → draft → review → fix → review. Chosen over a single prompt because it is easier to debug (`docs/decisions.md`). |
-| Orchestrator-workers | The orchestrator in `src/run-pipeline.py` coordinates the sub-agents defined in `.claude/agents/`. |
+| Orchestrator-workers | The orchestrator in `src/run-pipeline.py` coordinates the sub-agents defined in `plugins/release-notes/agents/`. |
 | Evaluator-optimizer | The reviewer scores each draft, the fixer applies the requested changes, and the reviewer re-scores. |
-| Skills | `.claude/skills/release-notes-style`, `terminology-guard` (with `terms.csv`), and `release-notes-checklist`. |
-| MCP server | `mcp-server/src/validate.ts` exposes the deterministic validator as a tool. |
+| Skills | `plugins/release-notes/skills/release-notes-style`, `terminology-guard` (with `terms.csv`), and `release-notes-checklist`. |
+| MCP server | `mcp-server/validator/src/validate.ts` exposes the deterministic validator as a tool. |
 | Deterministic checks beside LLM judgment | Structure and terminology are checked in code so scores are reproducible (`docs/decisions.md`). |
 
 Other decisions and their rationale are in `docs/decisions.md`. Charter written before code.

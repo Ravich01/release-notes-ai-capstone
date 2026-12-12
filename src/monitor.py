@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monitor the agents, MCP servers and skills used by this repo, and check guardrails.
 
-Reads the configuration (.claude/agents, .claude/skills, .mcp.json, .claude/settings.local.json)
+Reads the configuration (plugins/release-notes/agents, plugins/release-notes/skills, .mcp.json, .claude/settings.local.json)
 and the activity log written by .claude/hooks/guard-monitor.py (logs/guardrail-monitor.log).
 Prints an inventory, usage counts, warnings and guardrail checks. Read-only: it never changes a file.
 
@@ -24,13 +24,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENTS_DIR = ROOT / ".claude" / "agents"
-SKILLS_DIR = ROOT / ".claude" / "skills"
+AGENTS_DIR = ROOT / "plugins" / "release-notes" / "agents"
+SKILLS_DIR = ROOT / "plugins" / "release-notes" / "skills"
 MCP_FILE = ROOT / ".mcp.json"
 LOCAL_SETTINGS = ROOT / ".claude" / "settings.local.json"
 LOG = ROOT / "logs" / "guardrail-monitor.log"
 
-# Agent types that Claude Code provides itself, so they have no file in .claude/agents.
+# Agent types that Claude Code provides itself, so they have no file in plugins/release-notes/agents.
 BUILTIN_AGENTS = {"general-purpose", "Explore", "Plan", "claude-code-guide", "statusline-setup"}
 
 # Guardrail policy. These values are proposals; edit them to match the policy you want enforced.
@@ -184,10 +184,10 @@ def build_warnings(agents, skills, servers, usage, duplicates):
     warnings = list(duplicates)
     for name in sorted(usage["agent"]):
         if name not in agents and name not in BUILTIN_AGENTS:
-            warnings.append(f"agent '{name}' was called but has no file in .claude/agents")
+            warnings.append(f"agent '{name}' was called but has no file in plugins/release-notes/agents")
     for name in sorted(usage["skill"]):
         if name not in skills:
-            warnings.append(f"skill '{name}' was invoked but has no SKILL.md in .claude/skills")
+            warnings.append(f"skill '{name}' was invoked but has no SKILL.md in plugins/release-notes/skills")
     for name in sorted(usage["mcp"]):
         if name not in servers:
             warnings.append(f"MCP server '{name}' was called but is not in .mcp.json")

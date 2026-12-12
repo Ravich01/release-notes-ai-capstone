@@ -325,6 +325,30 @@
       "incomplete": true,
       "inputbase_category_inferred": false,
       "jira": "KAN-177"
+    },
+    {
+      "id": "C33",
+      "type": "feature",
+      "summary": "Automated Sentiment-Driven Escalation Routing.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-184"
+    },
+    {
+      "id": "C34",
+      "type": "fix",
+      "summary": "Custom SLA Holiday Calendar Override.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Customer Support",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-185"
     }
   ]
 }

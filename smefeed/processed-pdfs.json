@@ -1,0 +1,15 @@
+{
+  "description": "SME feedback PDFs in smefeed/ that have already been applied to Jira. A PDF listed here (by file name) is not checked again. Remove its entry to run it again. Add an entry after each PDF is processed (see .claude/skills/smefeed-pdf-update/SKILL.md).",
+  "processed": [
+    {
+      "pdf": "12december_smefeed.pdf",
+      "processed_on": "2026-12-12",
+      "description_changed_and_moved": ["KAN-9", "KAN-11", "KAN-12", "KAN-13", "KAN-14", "KAN-15", "KAN-16", "KAN-17", "KAN-18", "KAN-46", "KAN-51", "KAN-55", "KAN-76"],
+      "description_changed_not_moved": ["KAN-7"],
+      "unchanged_not_moved": ["KAN-8", "KAN-10", "KAN-21", "KAN-23", "KAN-24", "KAN-26", "KAN-27", "KAN-31", "KAN-37", "KAN-38", "KAN-39", "KAN-40", "KAN-41", "KAN-42", "KAN-43", "KAN-44", "KAN-45", "KAN-47", "KAN-48", "KAN-49", "KAN-50", "KAN-52", "KAN-54", "KAN-74", "KAN-75", "KAN-78", "KAN-79", "KAN-80", "KAN-81", "KAN-82", "KAN-84", "KAN-97", "KAN-102"],
+      "errors": {
+        "KAN-7": "Jira refused the transition to SMEFeedback (TRANSITION_FAILED, permission or missing information). Left in Completed on purpose."
+      }
+    }
+  ]
+}

@@ -1404,7 +1404,7 @@
     }
   },
   "KAN-167": {
-    "updated": "2026-12-11T20:28+0530",
+    "updated": "2026-12-11T23:20+0530",
     "description": "Source: samples/inputbase  \nType: New feature  \nAudience: Cold-Chain Logistics, Quality Assurance  \nAction required: Set temperature thresholds in Warehouse > Telemetry Rules  \nSummary: IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances.\n\nrephrase=true",
     "types": {
       "type": "feature",
@@ -1510,5 +1510,50 @@
       "confidence": "high",
       "evidence": "Type: New feature (description)"
     }
+  },
+  "KAN-179": {
+    "updated": "2026-12-11T23:19+0530",
+    "description": "Summary: Dynamic Curbside Arrival Geofencing.\n\nSource: samples/sample-2-changes.json, id C31    \nType: New feature    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "feature", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-180": {
+    "updated": "2026-12-11T23:19+0530",
+    "description": "Summary: Real-Time Multi-Store Inventory Lookup at POS.\n\nSource: samples/sample-2-changes.json, id C32    \nType: Improvement    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "improvement", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-181": {
+    "updated": "2026-12-11T23:19+0530",
+    "description": "Summary: Granular Session IP Binding for Privileged Roles.\n\nSource: samples/sample-1-changes.json, id C33    \nType: Improvement    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "improvement", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-182": {
+    "updated": "2026-12-11T23:19+0530",
+    "description": "Summary: Automated Vendor W-9 & Tax Certificate Expiration Tracking.\n\nSource: samples/sample-3-changes.json, id C28    \nType: New feature    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "feature", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-183": {
+    "updated": "2026-12-11T23:19+0530",
+    "description": "Summary: Multi-Currency Credit Memo FX Rate Lock.\n\nSource: samples/sample-3-changes.json, id C29    \nType: Fixed issue    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "fix", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-184": {
+    "updated": "2026-12-11T23:20+0530",
+    "description": "Summary: Automated Sentiment-Driven Escalation Routing.\n\nSource: samples/sample-4-changes.json, id C33    \nType: New feature    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "feature", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-185": {
+    "updated": "2026-12-11T23:20+0530",
+    "description": "Summary: Custom SLA Holiday Calendar Override.\n\nSource: samples/sample-4-changes.json, id C34    \nType: Fixed issue    \nAudience: Not given in inputbase    \nAction required: None",
+    "types": {"type": "fix", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-186": {
+    "updated": "2026-12-11T23:20+0530",
+    "description": "Summary: Automated Carrier Detention & Demurrage Fee Auditing.\n\nSource: samples/sample-5-changes.json, id C47  \nType: New feature  \nAudience: Not given in inputbase  \nAction required: None",
+    "types": {"type": "feature", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
+  },
+  "KAN-187": {
+    "updated": "2026-12-11T23:20+0530",
+    "description": "Summary: Partial Pallet Label Reprint Sequence.\n\nSource: samples/sample-5-changes.json, id C48  \nType: Known issue  \nAudience: Not given in inputbase  \nAction required: None",
+    "types": {"type": "known_issue", "confidence": "medium", "evidence": "incomplete inputbase item (audience missing): category from change type, Type line set at create; writer to confirm"}
   }
 }

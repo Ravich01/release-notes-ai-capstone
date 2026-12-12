@@ -284,6 +284,30 @@
       "incomplete": true,
       "inputbase_category_inferred": false,
       "jira": "KAN-176"
+    },
+    {
+      "id": "C31",
+      "type": "feature",
+      "summary": "Dynamic Curbside Arrival Geofencing.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-179"
+    },
+    {
+      "id": "C32",
+      "type": "improvement",
+      "summary": "Real-Time Multi-Store Inventory Lookup at POS.",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Retail",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false,
+      "jira": "KAN-180"
     }
   ]
 }

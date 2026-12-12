@@ -1,18 +1,6 @@
 {
   "modules": [
     {
-      "module": "Northwind Admin Staff Module",
-      "sample": "sample-1",
-      "items": [
-        {
-          "key": "KAN-125",
-          "change_id": "C23",
-          "text": "Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without.",
-          "reason": "cut off after 'without'"
-        }
-      ]
-    },
-    {
       "module": "Northwind Retail Module",
       "sample": "sample-2",
       "items": [

@@ -74,39 +74,20 @@
 <ul>
   <li>Added dark mode option in Settings. (All users). Action: None.</li>
   <li>Added dark mode option in admin system settings. (All users). Action: None.</li>
-  <li>Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click. (System administrators). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
-  <li>Faster sign in on slow networks. (Mobile users). Action: None.</li>
   <li>Dashboard loads 40% faster for large teams. (Team admins). Action: None.</li>
-  <li>Improved search relevance. (All users). Action: None.</li>
-</ul>
-<h2>Fixed Issues</h2>
-<ul>
-  <li>Fixed crash when exporting empty reports. (Analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-11" target="_blank" rel="noopener">KAN-11</a>)</li>
-  <li>Fixed dashboard not saving preferences. (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-12" target="_blank" rel="noopener">KAN-12</a>)</li>
-</ul>
-<h2>Known Issues</h2>
-<ul>
-  <li>Notifications may arrive up to 5 minutes late on Android. (Android users). Action: Check notification settings after update. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-13" target="_blank" rel="noopener">KAN-13</a>)</li>
 </ul>
 </details>
 <details id="northwind-retail-module-26-12-release-notes">
 <summary>Northwind Retail Module 26.12 Release Notes</summary>
-<h2>Breaking Changes</h2>
-<ul>
-  <li>Removed legacy v1 export API; use the v2 export endpoint instead. (Integration developers). Action: Migrate to v2 export endpoint before upgrading.</li>
-</ul>
 <h2>What&#x27;s New</h2>
 <ul>
-  <li>Added scheduled exports. (Team admins). Action: None.</li>
-  <li>Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store. (Store associates). Action: Pair NFC card readers in POS Device Settings.</li>
   <li>Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels. (Merchandisers). Action: None.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
-  <li>Sign in now remembers device for 30 days. (All users). Action: None.</li>
   <li>Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers. (Marketing specialists). Action: None.</li>
   <li>Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags. (Store managers). Action: None.</li>
   <li>End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift. (Store managers). Action: None.</li>
@@ -114,7 +95,6 @@
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
-  <li>Fixed incorrect time zone on weekly reports. (Analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-17" target="_blank" rel="noopener">KAN-17</a>)</li>
   <li>Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment. (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-81" target="_blank" rel="noopener">KAN-81</a>)</li>
   <li>Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags. (Store associates). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-84" target="_blank" rel="noopener">KAN-84</a>)</li>
 </ul>
@@ -158,7 +138,6 @@
 <ul>
   <li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-44" target="_blank" rel="noopener">KAN-44</a>)</li>
   <li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues. (Support administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-45" target="_blank" rel="noopener">KAN-45</a>)</li>
-  <li>The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-46" target="_blank" rel="noopener">KAN-46</a>)</li>
 </ul>
 </details>
 <details id="northwind-supply-chain-module-26-12-release-notes">
@@ -168,19 +147,16 @@
   <li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan. (Logistics coordinators). Action: None.</li>
   <li>Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers. (Procurement specialists). Action: None.</li>
   <li>Introducing the Purchase order discrepancy resolver to highlight quantity and unit-price mismatches between ASN manifests and warehouse receiving logs. (Warehouse operators). Action: None.</li>
-  <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (Cold-Chain Logistics, Quality Assurance). Action: Set temperature thresholds in Warehouse &gt; Telemetry Rules.</li>
 </ul>
 <h2>Improvements</h2>
 <ul>
   <li>Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim. (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.</li>
-  <li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes. (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.</li>
   <li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates. (Logistics coordinators). Action: None.</li>
   <li>Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers. (Logistics coordinators). Action: None.</li>
 </ul>
 <h2>Fixed Issues</h2>
 <ul>
   <li>Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal. (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-54" target="_blank" rel="noopener">KAN-54</a>)</li>
-  <li>Resolved EDI 856 parsing failures, due to which you can now have alphanumeric prefixes in supplier tracking numbers. (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-55" target="_blank" rel="noopener">KAN-55</a>)</li>
 </ul>
 </details>
   </div>

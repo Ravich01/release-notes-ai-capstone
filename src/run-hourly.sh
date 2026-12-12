@@ -9,7 +9,7 @@ mkdir -p logs
 
 echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ) start ===" >> logs/hourly-update.log
 claude -p "Run the Jira sync procedure now. Create missing tickets: no. Write build-tmp/jira-state.json and stop. Do not write any other file." \
-  --agent release-notes-updater \
+  --agent release-notes:release-notes-updater \
   --allowedTools "Read,Write,Glob,Grep,mcp__atlassian__executeRead,Bash(date:*),Bash(mkdir:*)" \
   >> logs/hourly-update.log 2>&1
 status=$?

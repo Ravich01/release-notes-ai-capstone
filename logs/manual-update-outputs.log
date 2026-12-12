@@ -768,3 +768,47 @@ smefeedback: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-11T17:56:42Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 10 new
+  sample-1 C33 KAN-181 - Granular Session IP Binding for Privileged Roles.
+  sample-2 C31 KAN-179 - Dynamic Curbside Arrival Geofencing.
+  sample-2 C32 KAN-180 - Real-Time Multi-Store Inventory Lookup at POS.
+  sample-3 C28 KAN-182 - Automated Vendor W-9 & Tax Certificate Expiration Tracking.
+  sample-3 C29 KAN-183 - Multi-Currency Credit Memo FX Rate Lock.
+  sample-4 C33 KAN-184 - Automated Sentiment-Driven Escalation Routing.
+  sample-4 C34 KAN-185 - Custom SLA Holiday Calendar Override.
+  sample-5 C43 KAN-167 - IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during.
+  sample-5 C47 KAN-186 - Automated Carrier Detention & Demurrage Fee Auditing.
+  sample-5 C48 KAN-187 - Partial Pallet Label Reprint Sequence.
+draft: 0 new
+
+=== 2026-12-11T18:00:48Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 2 new
+  sample-1 C9 KAN-86 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click.
+  sample-1 C32 KAN-188 - Automated SCIM Group-to-Role Synchronization.
+draft: 0 new
+
+=== 2026-12-12T02:43:45Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 13 new
+  sample-1 C3 KAN-9 - Faster login on slow networks.
+  sample-1 C5 KAN-11 - Fixed crash when exporting empty reports (NW-988).
+  sample-1 C6 KAN-12 - Fixed control panel not saving preferences.
+  sample-1 C7 KAN-13 - Notifications may arrive up to 5 minutes late on Android.
+  sample-1 C8 KAN-14 - Improved search relevance.
+  sample-2 C1 KAN-15 - Removed legacy v1 export API; use the v2 export endpoint instead.
+  sample-2 C2 KAN-16 - Added scheduled exports (NW-1101).
+  sample-2 C3 KAN-17 - Fixed incorrect time zone on weekly reports.
+  sample-2 C4 KAN-18 - Sign in now remembers device for 30 days.
+  sample-2 C6 KAN-76 - Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store.
+  sample-4 C10 KAN-46 - The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.
+  sample-5 C5 KAN-51 - Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes.
+  sample-5 C9 KAN-55 - Resolved EDI 856 parsing failures, due to which you can now have alphanumeric prefixes in supplier tracking numbers.
+review: 1 new
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
+draft: 0 new
+
