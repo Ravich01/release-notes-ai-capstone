@@ -1,5 +1,7 @@
 # Charter: Release Notes Draft Generator + Reviewer
 
+**Date:** 2026-12-06 (first committed to the repo, in the starter-pack commit with the first pipeline files)
+
 **Problem:** Release notes are slow to write and inconsistent in tone, terminology, and completeness.
 
 **Users:** Product engineers who ship releases; technical writers who review them.

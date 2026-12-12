@@ -126,6 +126,10 @@ Only completed calls are logged. The log file is not in `.gitignore`.
 
 The Quality Score measures **structure and terminology only**. It does not check factual accuracy. A score of 100 means the note passes the checklist, not that a human has verified it.
 
+## Recommendation
+
+**Continue.** The deterministic core works on both samples. Next steps and the reasoning are in [docs/recommendation.md](docs/recommendation.md).
+
 ## Demo flow (2 minutes)
 
 1. Show `samples/sample-1-changes.json` (8 messy changes, one duplicate, ticket IDs, banned term).
@@ -172,6 +176,19 @@ The Quality Score measures **structure and terminology only**. It does not check
 - The terminology list is small, so other jargon will pass.
 - The rule-based drafter writes plainer prose than an LLM drafter would.
 - The `breaking_change_flagged` check depends on the caller passing the correct `hasBreaking` value for each sample.
+
+## Known limitations
+
+- **Synthetic data only.** Every result comes from the five sample modules in `samples/`. No real release has been run through the pipeline.
+- **Scores measure structure and terminology, not accuracy.** The validator runs eight fixed checks. It does not check whether a statement is true, and it does not judge clarity or tone.
+- **The checks are fixed.** A new check needs a change to `mcp-server/validator/src/validate.ts` and to the checklist skill together. A test fails if the two lists differ.
+- **Ticket IDs in drafts.** The sample drafts keep their Jira keys, so `no_ticket_ids` fails on them. The check is meant for the published text.
+- **Jira needs a connection.** If the Atlassian server is not connected, the sync writes nothing to Jira, and the outputs are rebuilt from the last known statuses.
+- **The `.sh` scripts need Git Bash on Windows.** The Python scripts need Python 3.9 or later. Nothing else needs installing, but the validator needs `npm install` and `npm run build` in `mcp-server/validator/`.
+- **The intake server is not registered.** It was removed from `.mcp.json` because it was disabled and the reason was unknown. Its `add_changes` tool is not available.
+- **The hourly run is not scheduled by the repo.** `src/run-hourly.sh` only runs when something calls it.
+- **Breaking changes depend on the caller.** The `breaking_change_flagged` check trusts the `hasBreaking` value it is given.
+- **Human approval is required.** No output is approved by the pipeline. Every review ends with "Awaiting human approval."
 
 ## Workshop learnings applied
 
