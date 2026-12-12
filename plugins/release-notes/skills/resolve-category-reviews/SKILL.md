@@ -1,5 +1,6 @@
 ---
 name: resolve-category-reviews
+argument-hint: <report path, or the pasted report>
 description: Resolves the open problems from a release-notes category review run. Takes the report (build-tmp/category-review.json, or a pasted report) and sorts each flagged Story into one of four states: the writer's marker is present and applied, the marker is present but not applied, the decision is waiting for the writer (medium or low confidence, or a conflict), or a text-only decision that needs confirming. It then fixes what can be fixed, keeps the rest in Review and in the review register, and produces one question list for the writer. Use when the user pastes a category review report, asks to resolve category review problems, or asks why items are "not applied".
 ---
 <!--

@@ -4,13 +4,6 @@
       "type": "http",
       "url": "https://mcp.atlassian.com/v2/mcp"
     },
-    "release-notes-intake": {
-      "type": "stdio",
-      "command": "python",
-      "args": [
-        "mcp-server/src/intake-server.py"
-      ]
-    },
     "release-notes-validator": {
       "type": "stdio",
       "command": "node",

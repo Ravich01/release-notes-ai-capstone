@@ -2,9 +2,9 @@
 
 ## release-notes-intake (Python, stdio)
 
-Source: `src/intake-server.py`. Standard library only. Registered in `.mcp.json`.
+Source: `src/intake-server.py`. Standard library only. Not registered in `.mcp.json` (see Status).
 
-**Status:** disabled, recorded 2026-12-12. The reason is unknown: the repo does not say why it was disabled. The owner should confirm before enabling. It is listed under `disabledMcpjsonServers` in `.claude/settings.local.json`. To enable it, move the name to `enabledMcpjsonServers` and run `claude mcp list` to check that it shows as connected.
+**Status:** removed from .mcp.json on 2026-12-12, because it was disabled and its reason was unknown. The code and its tests are kept. To use it again, add it back to .mcp.json and run claude mcp list to check that it connects.
 
 ### Tools
 
@@ -63,3 +63,12 @@ claude mcp get release-notes-validator
 ## Paths
 
 `.mcp.json` gives the server paths relative to the repo root, so `claude` must start from the repo root.
+
+## Decisions recorded
+
+- **Intake server stays in Python.** It uses only the standard library, so it needs no npm install and no build. The validator is the SDK server. Porting the intake server would be a separate change.
+- **Intake server stays disabled until its owner gives a reason.** The repo does not say why it was disabled.
+- **Publishing is not planned now.** The validator's package.json has a bin entry; it has no repository field because no repository URL exists yet. Add the URL before publishing.
+- **Ticket IDs in sample drafts.** The validator checks final release notes. The drafts in outputs/ keep Jira keys so the writer can trace each item, so the no_ticket_ids check is expected to fail on them. Strip the IDs from the text that is published.
+- **Resources** are read from the validator, which is the connected server. The intake server's copies are kept so the intake server still works if it is enabled.
+

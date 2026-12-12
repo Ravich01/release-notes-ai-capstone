@@ -12,7 +12,7 @@ Version: 1.3.0
 Last updated: 2026-12-12
 Last reviewed: 2026-12-12 (scored once against peer-review-rubric.md, see rubric-scores.md)
 Next review due: 2027-03-12
-Tested against: not yet recorded
+Tested against: claude-sonnet-5-5, 2026-12-12 (one headless run through release-notes-validator, score 75)
 Uses: the release-notes-validator MCP server (validate_release_note, terminology_check) and src/run-pipeline.py.
 -->
 

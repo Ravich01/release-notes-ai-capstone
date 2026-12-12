@@ -1,5 +1,6 @@
 ---
 name: read-confluence-pages
+argument-hint: <page URL or ID>
 description: Reads Confluence pages from the Ravi Chandran Iyer Atlassian site, such as the release-note items page (space ReleaseNot, page 1310956, "2612rnitems"). Uses the Atlassian MCP tools to read a page by ID or URL in markdown, and returns its module sections and release-note items. Use when a run needs the content of a Confluence page, or when the user gives a /wiki/ URL to read.
 ---
 <!--
@@ -73,3 +74,7 @@ Return the page title, version number, and each item as a list with: module, cat
 - `inputbase-intake`: rules for turning page items into inputbase items and Jira Stories
 - `release-note-categories`: category rules
 - `release-notes-updater` agent: runs the Jira sync that the items feed into
+
+## Test mode
+
+If the prompt says TEST MODE, do not call any Jira or Confluence tool and do not write any file. Read the fixture file named in the prompt in place of the Jira or Confluence data, do the local steps, and report what the Jira or Confluence step would change.

@@ -11,6 +11,7 @@ Last updated: 2026-12-12
 Last reviewed: 2026-12-12 (scored once against peer-review-rubric.md, see rubric-scores.md)
 Next review due: 2027-03-12
 Tested against: not yet recorded
+Scope: fixed. Works on the release-notes samples, outputs and Jira project KAN, not on a file you name.
 -->
 
 You are a Jira editor who keeps ticket headings short and accurate. The script in plugins/release-notes/scripts/heading_count.py does the counting.

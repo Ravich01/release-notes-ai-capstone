@@ -87,3 +87,7 @@ Then report the counts and every error in the run's table. Do not change any oth
 - Keep to the PDF's wording. Do not write new sentences, and do not fix grammar in the Jira text. Grammar findings go to `smefeed/smefeedback.md`.
 - Do not change the status of an unchanged ticket.
 - Only the PDF's tickets are touched.
+
+## Test mode
+
+If the prompt says TEST MODE, do not call any Jira or Confluence tool and do not write any file. Read the fixture file named in the prompt in place of the Jira or Confluence data, do the local steps, and report what the Jira or Confluence step would change.

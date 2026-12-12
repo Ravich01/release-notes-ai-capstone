@@ -1,5 +1,5 @@
 // Deterministic release-note validator. Exposed as the MCP tool validate_release_note.
-// Mirrors the checks in plugins/release-notes/skills/release-notes-checklist/SKILL.md.
+// Source of truth: plugins/release-notes/skills/release-notes-checklist/SKILL.md. The checks here mirror it; change both together.
 import { readFileSync } from "fs";
 
 type Check = { check: string; pass: boolean; found?: string[] };

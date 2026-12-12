@@ -11,6 +11,7 @@ Last updated: 2026-12-12
 Last reviewed: 2026-12-12 (scored once against peer-review-rubric.md, see rubric-scores.md)
 Next review due: 2027-03-12
 Tested against: not yet recorded
+Scope: fixed. Works on the release-notes samples, outputs and Jira project KAN, not on a file you name.
 -->
 
 
@@ -67,3 +68,7 @@ Do not use the Jira title for the summary, unless the description has no `Summar
 ## Output after a run
 
 Give a short table of key, sample, change id, and result (`ok`, `fixed`, `failed`). Then say how many were fixed in total.
+
+## Test mode
+
+If the prompt says TEST MODE, do not call any Jira or Confluence tool and do not write any file. Read the fixture file named in the prompt in place of the Jira or Confluence data, do the local steps, and report what the Jira or Confluence step would change.

@@ -1,0 +1,5 @@
+{
+  "key": "KAN-9",
+  "description": "Source: samples/sample-1-changes.json, id C3\nType: Improvement\nAudience: Mobile users\nAction required: None",
+  "change_summary": "Faster sign in on slow networks."
+}

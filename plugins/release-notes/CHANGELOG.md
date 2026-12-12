@@ -11,7 +11,7 @@
 - Added a PreToolUse hook (`hooks/due-date-guard.py`) that blocks a Jira write with a due date later than the ceiling, or later than the High-priority limit when the priority is in the same call. The limits are read from `rules/jira-rules.md`.
 - Repo paths in the plugin files are described, not hard-coded.
 
-## 1.1.0 (planned changes from the Module 5 review)
+## 1.1.0 (changes from the Module 5 review)
 
 - Added a header comment (purpose, author, version, last updated, last reviewed, tested against) to every skill and agent.
 - Added `rubric.md` (peer-review scoring) and `CONTRIBUTING.md`.
@@ -38,3 +38,16 @@
 - Added `.mcp.json` at the plugin root with the Atlassian server.
 - README states the plugin's repo-data requirement and where the validator server is registered.
 
+## 1.4.0
+
+- Review dates: every header records the 2026-12-12 scoring pass. The reviewer's header records its tested model (claude-sonnet-5-5) and date.
+- CONTRIBUTING.md sets the next quarterly review (2027-03-12).
+- The sync stays one run, on purpose. Splitting it per sample would need one state file per sample and a change to how the build merges them. The checkpoint keeps progress if a run stops. Revisit if a run exceeds the context.
+
+## Unreleased (Module 6 review)
+
+- The release-notes-checklist skill lists its check ids. A test compares them with the validator's output, so the two lists cannot drift apart unnoticed.
+- The validator server exposes the four reference resources, read from the repo.
+- Tests added for the intake server's add_changes (on a temporary samples folder) and for the validator's resources and check ids.
+- The validator's package.json has a bin entry. The decisions (Python intake server, publishing not planned, ticket IDs in drafts) are in mcp-server/README.md.
+- release-notes-intake is removed from .mcp.json, because it was disabled and the reason was unknown. Its code and tests are kept.

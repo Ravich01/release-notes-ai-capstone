@@ -2,6 +2,8 @@
 // MCP server: the release-note validator and the terminology check.
 // Tools: validate_release_note, terminology_check. Built with: npm run build.
 import { readFileSync } from "fs";
+import { dirname, resolve } from "path";
+import { fileURLToPath } from "url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -62,6 +64,22 @@ server.tool(
     }
   },
 );
+
+
+// Read-only reference resources. Files are read from the repo root (three folders up from dist/).
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const RESOURCES: { name: string; uri: string; file: string; mime: string; description: string }[] = [
+  { name: "terminology", uri: "release-notes://terminology", file: "plugins/release-notes/skills/terminology-guard/terms.csv", mime: "text/csv", description: "Banned terms and approved replacements" },
+  { name: "spelling", uri: "release-notes://spelling", file: "plugins/release-notes/skills/release-notes-style/spelling.csv", mime: "text/csv", description: "Misspellings and corrections" },
+  { name: "jira-rules", uri: "release-notes://jira-rules", file: "plugins/release-notes/rules/jira-rules.md", mime: "text/markdown", description: "The Jira rules (one copy)" },
+  { name: "checklist", uri: "release-notes://checklist", file: "plugins/release-notes/skills/release-notes-checklist/SKILL.md", mime: "text/markdown", description: "The review checklist" },
+];
+
+for (const r of RESOURCES) {
+  server.resource(r.name, r.uri, { description: r.description, mimeType: r.mime }, async (uri) => ({
+    contents: [{ uri: uri.href, mimeType: r.mime, text: readFileSync(resolve(REPO_ROOT, r.file), "utf8") }],
+  }));
+}
 
 const transport = new StdioServerTransport();
 await server.connect(transport);

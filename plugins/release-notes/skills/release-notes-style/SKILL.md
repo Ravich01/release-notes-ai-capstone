@@ -1,5 +1,6 @@
 ---
 name: release-notes-style
+argument-hint: <draft file>
 description: House style for user-facing release notes. Use when drafting or rewriting release notes.
 ---
 <!--
@@ -41,3 +42,10 @@ Add a misspelling by adding a row to `spelling.csv` (`misspelled,correct`). Do n
 When any ticket in the run is in Draft, Review, or SMEFeedback, the drafting and rewriting must follow `examples/good.md` (the target) and `examples/bad.md` (what to avoid). Compare the draft against both before writing it. Do not produce a Quality Score or checklist report for these tickets.
 
 See `examples/good.md` and `examples/bad.md`.
+
+- Do not add an audience, a number or any other fact that the input does not give. If the audience is missing, keep the item as it is and say the audience is missing.
+
+## Input and output
+
+- Input: the draft file named in the argument, or the release-note items in the prompt.
+- Output: each item rewritten in house style, in the same order and format as the input, then one line per change that says why. Do not add facts. If an item has no audience, keep it and say so.
