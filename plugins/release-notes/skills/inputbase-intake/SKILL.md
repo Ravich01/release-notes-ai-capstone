@@ -8,7 +8,8 @@ Purpose: Rules for each item in samples/inputbase before it becomes a Jira Story
 Author: Release notes capstone
 Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see peer-review-rubric.md)
+Last reviewed: 2026-12-12 (scored once against peer-review-rubric.md, see rubric-scores.md)
+Next review due: 2027-03-12
 Tested against: not yet recorded
 -->
 

@@ -9,8 +9,10 @@ Purpose: Syncs Jira for the release-notes samples and runs the release-notes ski
 Author: Release notes capstone
 Version: 1.3.0
 Last updated: 2026-12-12
-Last reviewed: not yet reviewed (see peer-review-rubric.md)
+Last reviewed: 2026-12-12 (scored once against peer-review-rubric.md, see rubric-scores.md)
+Next review due: 2027-03-12
 Tested against: not yet recorded
+Design note (2026-12-12): one run covers all samples, and this is kept on purpose. Step 3a writes a partial state file after the statuses are read, so a run that stops keeps that progress. No context overflow appears in logs/ (checked 2026-12-12). Split per sample if a run stops for context.
 -->
 
 

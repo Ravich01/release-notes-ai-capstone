@@ -6,4 +6,4 @@
 4. Score a changed skill or agent against `peer-review-rubric.md` before merging, and record the date in its header.
 5. Do not put a model name in the instructions. The tested model goes in the header; the model setting goes in the agent's frontmatter only.
 6. Put every Jira rule in `rules/jira-rules.md`. Other files refer to it and do not copy it.
-7. Review every skill and agent each quarter.
+7. Review every skill and agent each quarter. The next review is due 2027-03-12, and each header states its next review date.
