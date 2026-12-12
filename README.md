@@ -6,6 +6,16 @@
 
 **What it does:** Takes a synthetic change file (JSON), extracts and classifies changes, drafts a release note, reviews it with a deterministic validator and a Quality Score, and applies fixes that add no new facts. A human approves the final note.
 
+**Project goal:** Make cross-functional collaboration with SMEs smooth. SMEs should be able to give feedback on release notes without learning the pipeline, and the team should always know which tickets are waiting on SME feedback. How the project supports this:
+
+- SME feedback arrives as a PDF in `smefeed/`. One command (`--smefeed` or `/release-notes:smefeed`) applies it to Jira, and a file-name record stops the same PDF being applied twice.
+- Only tickets whose wording changed move to SMEFeedback. Unchanged tickets keep their status, so no one is moved without a reason.
+- Findings (incomplete sentences, grammar and spelling) are grouped under their headings with counts, in `smefeed/smefeedback.md`, and the SME Feedback page shows its own section.
+- There is one status name for SME review, SMEFeedback, and `docs/glossary.md` maps the other names people use to it.
+- The team's decisions are written in the repo (`rules/jira-rules.md`, section 12), not only in one person's notes.
+
+The effect on collaboration has not been measured yet, because no SME has used the process end to end.
+
 ## Architecture
 
 Orchestrator (Claude Code) coordinates sub-agents (Extractor, Drafter, Reviewer, Fixer), which use Skills for style and terminology and an MCP validator for deterministic checks.
@@ -44,6 +54,7 @@ bash src/update-outputs.sh
 bash src/update-outputs.sh --pdf-complete
 bash src/update-outputs.sh --pdf-review
 bash src/update-outputs.sh --pdf-smefeedback
+bash src/update-outputs.sh --smefeed 12december_smefeed.pdf
 bash src/generate-pdf.sh complete
 bash src/generate-pdf.sh review
 bash src/generate-pdf.sh smefeedback
@@ -138,6 +149,67 @@ The Quality Score measures **structure and terminology only**. It does not check
 4. Run sample 2 and show the breaking change flagged at the top.
 5. Show the "Awaiting human approval" step.
 
+## SME feedback PDFs and slash commands
+
+Put an SME feedback PDF in `smefeed/`, then run:
+
+```bash
+bash src/update-outputs.sh --smefeed <pdf-file-name>
+```
+
+or, in Claude Code, `/release-notes:smefeed <pdf-file-name>`. The run changes a ticket's description only where the PDF's Summary, Audience or Action differs. It moves only those changed tickets to SMEFeedback, whatever their status. It then rebuilds the outputs. A PDF whose file name is already in `smefeed/processed-pdfs.json` is skipped. The grammar and incomplete-sentence findings go in `smefeed/smefeedback.md`, filed by the `smefeed-findings` skill.
+
+SME feedback can also come from a Confluence page: `bash src/update-outputs.sh --smefeed-confluence <page ID or URL>`, or `/release-notes:smefeed-confluence <page ID or URL>`. The page is read into `smefeed/confluence-<id>.md`, then applied the same way.
+
+The other slash commands are `/release-notes:update-outputs` (full sync and rebuild) and `/release-notes:update-existing` (existing tickets only). They are defined in `plugins/release-notes/commands/`.
+
+## Tests
+
+From the repo root:
+
+```bash
+python -I -m unittest discover -s tests -p "test_*.py"
+```
+
+The suite covers the inputbase ingest, the PDF render, the intake server (including `add_changes` on a temporary copy of the samples), and the validator server (started from `mcp-server/validator/dist/`, so run `npm install` and `npm run build` there first). The suite has 23 tests.
+
+For inputs, samples, outputs and working with SMEs, see [docs/faq.md](docs/faq.md). For agents, guardrails, MCP servers, the plugin, skills and hooks, see [docs/faq-components.md](docs/faq-components.md).
+
+## Components used
+
+| Type | Name | Used for | Where | Status |
+|---|---|---|---|---|
+| MCP server | `atlassian` (remote, HTTP) | Reads and writes Jira and Confluence for the sync, the SME updates and the Confluence read | `.mcp.json` | Connected |
+| MCP server | `release-notes-validator` (stdio, Node) | Tools `validate_release_note` and `terminology_check`; resources for the terminology list, spelling list, Jira rules and checklist | `.mcp.json`, `mcp-server/validator/` | Connected (approved) |
+| MCP server | `release-notes-intake` (stdio, Python) | Adds changes to `samples/` (`add_changes`) | `mcp-server/src/intake-server.py` | Removed from `.mcp.json`; code and tests kept |
+| RAG | `rag/` and `index.json` | Text from the Confluence page and the PDFs, indexed for search; ingested into the changes files | `rag/`, `src/build-rag-index.py`, `src/ingest-inputbase.py` | In use |
+| RAG skill | `rag-search-sme-feedback` | Searches the indexed items for a PDF item or a ticket's summary (read only) | `plugins/release-notes/skills/` | In use |
+| Skill | `classify-orphan-stories` | Proposes a release-notes type for stories with no epic | plugin `skills/` | Defined; Jira read, tested offline |
+| Skill | `ensure-jira-summary` | Adds the `Summary:` line to Jira descriptions | plugin `skills/` | Defined; tested offline |
+| Skill | `inputbase-intake` | Rules for each inputbase item before it becomes a Story | plugin `skills/` | In use by the ingest |
+| Skill | `jira-ticket-heading` | Keeps headings to 9 counted words, using `scripts/heading_count.py` | plugin `skills/` | In use; tested |
+| Skill | `read-confluence-pages` | Reads the Confluence release-note page | plugin `skills/` | Defined; tested offline |
+| Skill | `release-note-categories` | Chooses a category from a ticket's text | plugin `skills/` | In use |
+| Skill | `release-notes-checklist` | Review checks (source of the validator's checks) | plugin `skills/` | In use; check ids tested |
+| Skill | `release-notes-style` | House style for release-note items | plugin `skills/` | In use; tested |
+| Skill | `resolve-category-reviews` | Sorts flagged category reviews | plugin `skills/` | In use; tested |
+| Skill | `review-register` | Keeps the category-review register in step with Jira | plugin `skills/` | Defined; tested offline |
+| Skill | `smefeed-findings` | Files SME findings under the right headings of `smefeedback.md` | plugin `skills/` | In use; tested |
+| Skill | `smefeed-pdf-update` | Applies an SME feedback PDF to Jira | plugin `skills/` | In use; tested offline |
+| Skill | `terminology-guard` | Approved terms and banned terms | plugin `skills/` | In use; tested |
+| Skill | `update-release-outputs` | Pointer to `/release-notes:update-outputs` | plugin `skills/` | In use |
+| Agent | `release-notes-updater` | Jira sync; called by `update-outputs.sh` and `run-hourly.sh` | plugin `agents/` | In use |
+| Agent | `due-date-checker` | Checks due dates against the limits; the sync follows its steps | plugin `agents/` | In use (within the sync) |
+| Agent | `reviewer` | Scores drafts with the validator tools | plugin `agents/` | Connected; tested headlessly |
+| Agent | `drafter`, `extractor`, `fixer` | Draft, extract and fix steps | plugin `agents/` | Their steps run in `src/run-pipeline.py` |
+| Agent | `category-review-router` | Moves stories with an unclear category to Review | plugin `agents/` | Defined; not called by a script |
+| Command | `/release-notes:update-outputs` | Full sync and rebuild | plugin `commands/` | Available |
+| Command | `/release-notes:update-existing` | Existing tickets only, then rebuild | plugin `commands/` | Available |
+| Command | `/release-notes:smefeed <pdf>` | Applies one SME feedback PDF | plugin `commands/` | Available |
+| Hook | `due-date-guard` (PreToolUse) | Blocks a Jira write with a due date over the limits | plugin `hooks/` | Active when the plugin is enabled |
+| Hook | `guard-monitor` (PostToolUse) | Logs MCP calls, agent launches and skill use | `.claude/settings.json` | Log only |
+| Plugin | `release-notes` (v1.3.0, MIT) | Packages the skills, agents, commands and hook | `.claude-plugin/marketplace.json`, `plugins/release-notes/` | Enabled in `.claude/settings.json`; validates |
+
 ## Repo map
 
 - `charter.md`: problem, users, inputs, outputs, exclusions, success criteria
@@ -147,6 +219,10 @@ The Quality Score measures **structure and terminology only**. It does not check
 - `outputs/`: drafts and review reports from the latest run
 - `plugins/release-notes/skills/`: style, terminology, checklist skills
 - `plugins/release-notes/agents/`: sub-agent definitions (extractor and fixer use claude-haiku-5-5; drafter and reviewer use claude-sonnet-5-5)
+- `plugins/release-notes/commands/`, `hooks/`, `rules/`, `scripts/`: slash commands, the due-date guard hook, the Jira rules, and the heading word counter
+- `.claude-plugin/marketplace.json` and `plugins/release-notes/.claude-plugin/plugin.json`: the plugin manifest and marketplace
+- `smefeed/`: SME feedback PDFs, `processed-pdfs.json`, and `smefeedback.md`
+- `docs/glossary.md`: team terms, Jira statuses, and file names
 - `.claude/hooks/guard-monitor.py` and `.claude/settings.json`: log-only guardrail monitor (see above)
 - `mcp-server/validator/src/validate.ts`: validator tool exposed over MCP
 - `src/run-pipeline.py`: orchestrator script (extract, draft, review, fix)
@@ -183,7 +259,7 @@ The Quality Score measures **structure and terminology only**. It does not check
 - **Scores measure structure and terminology, not accuracy.** The validator runs eight fixed checks. It does not check whether a statement is true, and it does not judge clarity or tone.
 - **The checks are fixed.** A new check needs a change to `mcp-server/validator/src/validate.ts` and to the checklist skill together. A test fails if the two lists differ.
 - **Ticket IDs in drafts.** The sample drafts keep their Jira keys, so `no_ticket_ids` fails on them. The check is meant for the published text.
-- **Jira needs a connection.** If the Atlassian server is not connected, the sync writes nothing to Jira, and the outputs are rebuilt from the last known statuses.
+- **Jira needs a connection.** If the Atlassian server is not connected, the sync step fails with a warning, and the outputs are rebuilt from the statuses in `samples/jira-map.json` (the last successful sync). A connection that drops partway through can leave some changes already made in Jira, so check those tickets.
 - **The `.sh` scripts need Git Bash on Windows.** The Python scripts need Python 3.9 or later. Nothing else needs installing, but the validator needs `npm install` and `npm run build` in `mcp-server/validator/`.
 - **The intake server is not registered.** It was removed from `.mcp.json` because it was disabled and the reason was unknown. Its `add_changes` tool is not available.
 - **The hourly run is not scheduled by the repo.** `src/run-hourly.sh` only runs when something calls it.

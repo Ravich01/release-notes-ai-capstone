@@ -47,7 +47,6 @@
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->
 - Backorder Allocation Queue. (None). Action: None. <!--jira:KAN-110-->
 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (None). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab. <!--jira:KAN-178-->
-- Partial Pallet Label Reprint Sequence. (None). Action: None. <!--jira:KAN-187-->
 
 ## Changes in Draft (Jira status: To Do)
 ## What's New

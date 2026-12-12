@@ -812,3 +812,80 @@ review: 1 new
   sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
 draft: 0 new
 
+=== 2026-12-12T04:43:50Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 2 new
+  sample-1 C1 KAN-7 - Added dark mode option in Settings (NW-1042).
+  sample-1 C2 KAN-8 - Added dark mode option in admin system settings (NW-1042).
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T06:30:10Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T06:45:53Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T07:27:20Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 2 new
+  sample-5 C30 KAN-106 - Automated Carrier Rate Shopping.
+  sample-5 C31 KAN-107 - Predictive Low-Stock Reorder Alerts.
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T08:12:58Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 24 new
+  sample-5 C7 KAN-53 - Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints.
+  sample-5 C10 KAN-56 - Fixed inventory allocation locks that remained active after a backordered transfer request was canceled.
+  sample-5 C25 KAN-57 - Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners.
+  sample-5 C11 KAN-58 - Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours.
+  sample-5 C12 KAN-59 - Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies.
+  sample-5 C13 KAN-60 - Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch.
+  sample-5 C14 KAN-61 - The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds.
+  sample-5 C15 KAN-62 - Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags.
+  sample-5 C16 KAN-63 - Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration.
+  sample-5 C17 KAN-64 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs.
+  sample-5 C18 KAN-65 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates.
+  sample-5 C19 KAN-66 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule.
+  sample-5 C20 KAN-67 - Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD.
+  sample-5 C21 KAN-68 - Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map.
+  sample-5 C22 KAN-69 - Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows.
+  sample-5 C23 KAN-70 - Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches.
+  sample-5 C24 KAN-71 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations.
+  sample-5 C32 KAN-108 - Warehouse Bin-Location Barcode Scanning.
+  sample-5 C33 KAN-109 - Split-Shipment Customs Invoice Totals.
+  sample-5 C34 KAN-110 - Backorder Allocation Queue.
+  sample-5 C35 KAN-119 - Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts.
+  sample-5 C36 KAN-120 - Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while.
+  sample-5 C43 KAN-167 - IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during.
+  sample-5 C47 KAN-186 - Automated Carrier Detention & Demurrage Fee Auditing.
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T08:16:14Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T08:18:37Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C48 KAN-187 - Partial Pallet Label Reprint Sequence.
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-12T09:34:27Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+

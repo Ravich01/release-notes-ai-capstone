@@ -1,6 +1,8 @@
 # Northwind Admin Staff Module 26.12 Release Notes (In Draft)
 
 ## What's New
+- Added dark mode option in Settings. (All users). Action: None. <!--jira:KAN-7-->
+- Added dark mode option in admin system settings. (All users). Action: None. <!--jira:KAN-8-->
 - Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click. (System administrators). Action: None. <!--jira:KAN-86-->
 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes. (IT administrators). Action: Connect HRIS directory sync in Identity Settings. <!--jira:KAN-87-->
 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (Office administrators). Action: None. <!--jira:KAN-88-->
@@ -258,7 +260,6 @@
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. <!--jira:KAN-71-->
 - Backorder Allocation Queue. (None). Action: None. <!--jira:KAN-110-->
 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (None). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab. <!--jira:KAN-178-->
-- Partial Pallet Label Reprint Sequence. (None). Action: None. <!--jira:KAN-187-->
 
 ## Changes in Draft (Jira status: To Do)
 ## What's New

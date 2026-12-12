@@ -44,7 +44,7 @@ If `atlassian` does not show as connected, the Jira steps will stop. Check the U
 
 ## If Jira is unreachable
 
-- Nothing is written to Jira when the connection fails. The sync stops, and the sync agent writes no state file.
+- If the connection fails before the sync starts, nothing is written to Jira. If it fails partway through, changes already made stay in Jira, so check those tickets. The sync agent is expected to write no state file in this case, but the script does not enforce it.
 - The build still runs. `src/update-outputs.sh` rebuilds the outputs from the statuses stored in `samples/jira-map.json` (the last successful sync), and reports that the sync failed.
 - The hourly run (`src/run-hourly.sh`) uses the same rule and writes to its log.
 - Run `/release-notes:update-existing` or `/release-notes:update-outputs` again when the connection is back.

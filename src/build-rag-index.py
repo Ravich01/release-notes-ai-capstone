@@ -1,7 +1,7 @@
-"""Build a TF-IDF retrieval index over samples/rag/*.md (stdlib only).
+"""Build a TF-IDF retrieval index over rag/*.md (stdlib only).
 
 Each "### " item in a rag file is one chunk. The index is written to
-samples/rag/index.json. Use --query "text" to print the best matches.
+rag/index.json. Use --query "text" to print the best matches.
 
 Usage:
   python src/build-rag-index.py                  # rebuild the index
@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAG = ROOT / "samples" / "rag"
+RAG = ROOT / "rag"
 INDEX = RAG / "index.json"
 STOP = set("a an and are as at be by for from in is it of on or the to with".split())
 

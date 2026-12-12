@@ -51,3 +51,18 @@
 - Tests added for the intake server's add_changes (on a temporary samples folder) and for the validator's resources and check ids.
 - The validator's package.json has a bin entry. The decisions (Python intake server, publishing not planned, ticket IDs in drafts) are in mcp-server/README.md.
 - release-notes-intake is removed from .mcp.json, because it was disabled and the reason was unknown. Its code and tests are kept.
+
+## Unreleased (smefeed-findings)
+
+- Added the smefeed-findings skill, which files SME findings under the Incomplete Sentences, Grammar Checks and Heading Only headings of smefeedback.md, with counts.
+- Added --smefeed-confluence <page>, and the /release-notes:smefeed-confluence command. The page is read into smefeed/confluence-<id>.md, then applied like a PDF. The SME update skill accepts the Confluence line layout; the audience stays as in Jira when the page has none.
+- SME flow: findings are classified and filed as for a PDF; a ticket moves to Completed only on smenote=true; the SME flow never moves a ticket from SMEFeedback or Completed back to Review (jira-rules.md section 12).
+- SME updates: a ticket moves to SMEFeedback when its description or heading changed (not only the description).
+- SME updates compare each item with its local record in samples/sample-N-changes.json first. Jira is read only for items that differ, which saves Jira reads.
+- Added the smefeed-comments skill: an item with an SME comment moves to SMEFeedback even when its wording did not change. Action: None means the end user makes no change. Five tickets from sme-comments-12december.pdf (KAN-108, 109, 110, 186, 187) were moved.
+- Added the smefeed-highlights skill. Highlighted or commented items in a review file move to SMEFeedback. From 12december_variant.pdf: KAN-78, KAN-82 and KAN-97 moved (KAN-76 was already there).
+- SME flow: a To Do ticket goes to SMEFeedback in two steps, To Do to Review (51), then Review to SMEFeedback (21). Updated smefeed-highlights, jira-rules section 12 and the glossary.
+- The PDF update and comments SME skills use the same To Do route: To Do to Review (51), then to SMEFeedback (21).
+- Added the smefeed-confluence-comments skill: reads the footer and inline comments on a review page; an Updated Release Note sets the ticket description and moves it to SMEFeedback.
+- Added /release-notes:smefeed-confluence-comment <comment URL>: moves the tickets named in one SME comment on a Confluence review page to SMEFeedback. Used for comment 1933324: KAN-53 moved, KAN-56 already there.
+- update-outputs.sh --smefeed and --smefeed-confluence now also read a Confluence page's comments, apply them, move changed tickets to SMEFeedback, and file findings in smefeed/smefeedback.md.

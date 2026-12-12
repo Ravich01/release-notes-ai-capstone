@@ -1,24 +1,24 @@
 {
-  "description": "PDFs in samples/pdf-inputs that have already been read and turned into a markdown file in samples/rag. A PDF listed here is not read again unless its size changes or its entry is removed. Add an entry after each PDF is processed.",
+  "description": "PDFs in samples/pdf-inputs that have already been read and turned into a markdown file in rag. A PDF listed here is not read again unless its size changes or its entry is removed. Add an entry after each PDF is processed.",
   "processed": [
     {
       "pdf": "samples/pdf-inputs/Enterprise Release Notes.pdf",
       "bytes": 118206,
-      "rag_file": "samples/rag/Enterprise Release Notes.md",
+      "rag_file": "rag/Enterprise Release Notes.md",
       "items": 10,
       "processed_on": "2026-12-11"
     },
     {
       "pdf": "samples/pdf-inputs/Enterprise Release Notes (1).pdf",
       "bytes": 119319,
-      "rag_file": "samples/rag/Enterprise Release Notes (1).md",
+      "rag_file": "rag/Enterprise Release Notes (1).md",
       "items": 9,
       "processed_on": "2026-12-11"
     },
     {
       "pdf": "samples/pdf-inputs/ERN.pdf",
       "bytes": 124532,
-      "rag_file": "samples/rag/ERN.md",
+      "rag_file": "rag/ERN.md",
       "items": 10,
       "processed_on": "2026-12-11"
     }

@@ -19,6 +19,15 @@
   h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
   h2 { font-size: 1.05rem; color: #fff; background: var(--brand); display: inline-block;
        padding: .25rem .75rem; border-radius: 999px; margin: 1.5rem 0 .6rem; }
+  .release-info { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #dbe3f5; }
+  .release-info .intro { font-size: 1.05rem; margin: 0 0 .75rem; }
+  .release-info dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+  .release-info dt { color: var(--muted); }
+  .release-info dd { margin: 0; }
+  .release-info h3 { color: var(--brand-dark); font-size: 1rem; margin: 1rem 0 .4rem; }
+  .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  .release-info th, .release-info td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #dbe3f5; }
+  .release-info th { color: var(--brand-dark); }
   ul { list-style: none; padding: 0; margin: 0; }
   li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
   p.empty { color: var(--muted); font-style: italic; }
@@ -137,37 +146,10 @@
 <summary>sample-5 In Review</summary>
 <h2>Changes in Review (Jira status: Review)</h2>
 <ul>
-  <li>Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints. (C7, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-53" target="_blank" rel="noopener">KAN-53</a>). Action: None.</li>
-  <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled. (C10, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-56" target="_blank" rel="noopener">KAN-56</a>). Action: None.</li>
-  <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours. (C11, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-58" target="_blank" rel="noopener">KAN-58</a>). Action: None.</li>
-  <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies. (C12, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-59" target="_blank" rel="noopener">KAN-59</a>). Action: None.</li>
-  <li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch. (C13, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-60" target="_blank" rel="noopener">KAN-60</a>). Action: Enable HS Code Pre-Check in Compliance Settings.</li>
-  <li>The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-61" target="_blank" rel="noopener">KAN-61</a>). Action: None.</li>
-  <li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags. (C15, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-62" target="_blank" rel="noopener">KAN-62</a>). Action: None.</li>
-  <li>Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration. (C16, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-63" target="_blank" rel="noopener">KAN-63</a>). Action: Configure carrier free-time thresholds in Freight Rules.</li>
-  <li>Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs. (C17, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-64" target="_blank" rel="noopener">KAN-64</a>). Action: None.</li>
-  <li>Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates. (C18, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-65" target="_blank" rel="noopener">KAN-65</a>). Action: Update ERP webhook mapping if consuming batch metadata.</li>
-  <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule. (C19, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-66" target="_blank" rel="noopener">KAN-66</a>). Action: None.</li>
-  <li>Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD. (C20, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-67" target="_blank" rel="noopener">KAN-67</a>). Action: None.</li>
-  <li>Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-68" target="_blank" rel="noopener">KAN-68</a>). Action: None.</li>
-  <li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-69" target="_blank" rel="noopener">KAN-69</a>). Action: None.</li>
-  <li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-70" target="_blank" rel="noopener">KAN-70</a>). Action: None.</li>
-  <li>Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-71" target="_blank" rel="noopener">KAN-71</a>). Action: None.</li>
-  <li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-57" target="_blank" rel="noopener">KAN-57</a>). Action: None.</li>
   <li>Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-99" target="_blank" rel="noopener">KAN-99</a>). Action: None.</li>
   <li>Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-100" target="_blank" rel="noopener">KAN-100</a>). Action: None.</li>
   <li>Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-101" target="_blank" rel="noopener">KAN-101</a>). Action: None.</li>
-  <li>Automated Carrier Rate Shopping. (C30, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-106" target="_blank" rel="noopener">KAN-106</a>). Action: None.</li>
-  <li>Predictive Low-Stock Reorder Alerts. (C31, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-107" target="_blank" rel="noopener">KAN-107</a>). Action: None.</li>
-  <li>Warehouse Bin-Location Barcode Scanning. (C32, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-108" target="_blank" rel="noopener">KAN-108</a>). Action: None.</li>
-  <li>Split-Shipment Customs Invoice Totals. (C33, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-109" target="_blank" rel="noopener">KAN-109</a>). Action: None.</li>
-  <li>Backorder Allocation Queue. (C34, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-110" target="_blank" rel="noopener">KAN-110</a>). Action: None.</li>
-  <li>Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-119" target="_blank" rel="noopener">KAN-119</a>). Action: Publish dock availability windows in Warehouse Settings &gt; Dock Schedule.</li>
-  <li>Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while. (C36, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-120" target="_blank" rel="noopener">KAN-120</a>). Action: None.</li>
-  <li>IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (C43, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-167" target="_blank" rel="noopener">KAN-167</a>). Action: Set temperature thresholds in Warehouse &gt; Telemetry Rules.</li>
   <li>When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-178" target="_blank" rel="noopener">KAN-178</a>). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.</li>
-  <li>Automated Carrier Detention &amp; Demurrage Fee Auditing. (C47, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-186" target="_blank" rel="noopener">KAN-186</a>). Action: None.</li>
-  <li>Partial Pallet Label Reprint Sequence. (C48, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-187" target="_blank" rel="noopener">KAN-187</a>). Action: None.</li>
 </ul>
 </details>
 <details id="incomplete-sentences">

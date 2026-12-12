@@ -1,0 +1,8 @@
+{
+  "source": "12 December PDF",
+  "findings": [
+    {"key": "KAN-46", "text": "The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.", "type": "fragment"},
+    {"key": "KAN-55", "text": "you can now have alfanumeric prefixes in supplier tracking numbers.", "type": "spelling"},
+    {"key": "KAN-99", "text": "Automated Carrier Rate Shopping.", "type": "title only"}
+  ]
+}

@@ -6,12 +6,12 @@ Use this list when a term in a request, a file or a Jira field could mean more t
 
 | Team term | Exact Jira status | Notes |
 |---|---|---|
-| SME note, SME feedback, SMENote | `SMEFeedback` (status id 3) | There is no status named "SMENote". Requests that say SMENote mean SMEFeedback. |
+| SME feedback (feedback the SME has given: changed text, a highlight or a comment), SME note, SMENote | `SMEFeedback` (status id 3) | The status for a ticket that carries SME feedback. There is no status named "SMENote". Requests that say SMENote mean SMEFeedback. |
 | Review | `Review` | A writer decides the category or completes the item here. |
 | Completed | `Completed` | Shown in the complete output. |
 | To Do | `To Do` | Starting status for new Stories. |
 
-Move paths: Review → SMEFeedback is one step (transition id 21). To Do → SMEFeedback is not allowed directly.
+Move paths: Review or Completed → SMEFeedback is one step (transition id 21). To Do → SMEFeedback goes through Review: transition 51 (Review), then transition 21 (SMEFeedback).
 
 ## Markers written by people, not agents
 
@@ -29,7 +29,7 @@ Move paths: Review → SMEFeedback is one step (transition id 21). To Do → SME
 | `smefeed/` | SME feedback PDFs and the findings report (`smefeedback.md`). |
 | `smefeed/processed-pdfs.json` | PDF file names already applied to Jira. A name listed here is not checked again. |
 | `smenote/` | SME note marker notes (see `smenote/README.md`). |
-| `samples/rag/` | Text from PDF and Confluence release-note items. Ingested into the changes files; do not put SME feedback PDFs here. |
+| `rag/` | Text from PDF and Confluence release-note items. Ingested into the changes files; do not put SME feedback PDFs here. |
 | `handycommands` | Plain list of run commands. The same commands are also available as slash commands in `plugins/release-notes/commands/`. |
 
 ## Commands

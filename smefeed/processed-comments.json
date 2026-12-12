@@ -1,0 +1,4 @@
+{
+  "description": "SME feedback PDFs whose comments (sticky notes, highlights, free text) have been applied to Jira by the smefeed-pdf-comments skill. A PDF listed here (by file name) is not checked again. Remove its entry to run it again.",
+  "processed": []
+}

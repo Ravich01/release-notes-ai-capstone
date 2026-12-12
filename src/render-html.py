@@ -9,6 +9,7 @@ Usage:
     python src/render-html.py --out some/dir  # write the HTML elsewhere
 """
 import argparse
+import datetime
 import functools
 import html
 import importlib.util
@@ -19,6 +20,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONSOLI_MD = ROOT / "outputs" / "consoli_md"
 HEADER_TEXT = "Northwind App"
+# Version of this release-notes document, shown on the complete pages.
+DOC_VERSION = "1.0"
+# Release date of the Northwind App release shown on the complete pages (ISO date).
+RELEASE_DATE = "2026-12-28"
+NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 # Section headings as shown in the HTML. The markdown keeps its own wording.
 HTML_HEADINGS = {"Fixed": "Fixed Issues"}
 # Jira site for ticket links. Each KAN-n key in the text links to JIRA_BROWSE/KAN-n.
@@ -40,6 +46,15 @@ STYLE = """
   h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
   h2 { font-size: 1.05rem; color: #fff; background: var(--brand); display: inline-block;
        padding: .25rem .75rem; border-radius: 999px; margin: 1.5rem 0 .6rem; }
+  .release-info { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #dbe3f5; }
+  .release-info .intro { font-size: 1.05rem; margin: 0 0 .75rem; }
+  .release-info dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+  .release-info dt { color: var(--muted); }
+  .release-info dd { margin: 0; }
+  .release-info h3 { color: var(--brand-dark); font-size: 1rem; margin: 1rem 0 .4rem; }
+  .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  .release-info th, .release-info td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #dbe3f5; }
+  .release-info th { color: var(--brand-dark); }
   ul { list-style: none; padding: 0; margin: 0; }
   li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
   p.empty { color: var(--muted); font-style: italic; }
@@ -200,7 +215,7 @@ INCOMPLETE_JSON = ROOT / "outputs" / "incomplete-sentences.json"
 DANGLING_ENDINGS = {
     "during", "while", "before", "after", "until", "without", "when", "where", "of", "the", "a", "an",
     "and", "or", "to", "with", "by", "from", "for", "on", "in", "at", "into", "if", "that", "which",
-    "than", "as", "between", "across", "instead", "despite", "including", "among",
+    "than", "as", "between", "across", "despite", "including", "among",
 }
 # Sentences the word rule cannot see, because they have no main verb. Found by the
 # release-notes-updater check. Add a key here when the writer confirms another one.
@@ -258,11 +273,11 @@ def updater_grammar():
     return json.loads(GRAMMAR_FILE.read_text(encoding="utf-8"))
 
 
-def incomplete_sentences():
-    """Review items whose sentence is cut off or has no main verb, or that fail the grammar and
-    spelling check, grouped by module. Items the writer marked rephrase=true are correct now, so
-    they are left out."""
-    md = (CONSOLI_MD / "consolidreview.md").read_text(encoding="utf-8")
+def incomplete_sentences(stem="consolidreview"):
+    """Items in consolidated page `stem` (consolidreview or consolismefeedback) whose sentence is cut off
+    or has no main verb, or that fail the grammar and spelling check, grouped by module. Items the writer
+    marked rephrase=true are correct now, so they are left out."""
+    md = (CONSOLI_MD / f"{stem}.md").read_text(encoding="utf-8")
     done = rephrased_keys()
     from_updater = updater_grammar()
     modules, sample = [], None
@@ -296,6 +311,49 @@ def incomplete_sentences():
     return modules
 
 
+SME_FINDINGS = ROOT / "smefeed" / "smefeedback.md"
+FINDING_LINE = re.compile(r"^\d+\. \*\*(KAN-\d+)\*\*[^:]*:\s*(.*)$")
+
+
+def smefeed_findings_into(modules):
+    """Add the findings in smefeed/smefeedback.md (Incomplete Sentences and Grammar Checks) to the
+    SME page's section, for each key that is on that page. The page's own text is kept; the finding
+    is the reason. Returns the modules list, with the findings merged in."""
+    if not SME_FINDINGS.exists():
+        return modules
+    on_page = {}
+    sample = None
+    for line in (CONSOLI_MD / "consolismefeedback.md").read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"# (sample-\d+)\b", line)
+        if heading:
+            sample = heading.group(1)
+            continue
+        match = REVIEW_LINE.match(line)
+        if match and sample:
+            text, change_id, key = match.groups()
+            on_page[key] = (sample, change_id, text)
+    section, label = None, None
+    findings = []
+    for line in SME_FINDINGS.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            section = re.sub(r'\s*\(\d+\)$', '', line[3:]).strip()
+            label = {"Incomplete Sentences": "incomplete sentence", "Grammar Checks": "grammar or spelling"}.get(section)
+            continue
+        match = FINDING_LINE.match(line.strip())
+        if match and label and match.group(1) in on_page:
+            findings.append((match.group(1), label, match.group(2).strip()))
+    for key, label, detail in findings:
+        sample, change_id, text = on_page[key]
+        reason = f"SME finding ({label}): {detail[:200]}"
+        module = next((m for m in modules if m["sample"] == sample), None)
+        if module is None:
+            module = {"module": module_name(sample), "sample": sample, "items": []}
+            modules.append(module)
+        module["items"].append({"key": key, "change_id": change_id, "text": text, "reason": reason})
+    modules.sort(key=lambda m: m["sample"])
+    return modules
+
+
 def incomplete_section(modules):
     """The review page section: every incomplete item, grouped by module."""
     if not modules:
@@ -314,8 +372,52 @@ def incomplete_section(modules):
     return "\n".join(parts)
 
 
+def module_label(sample):
+    """'Northwind Admin staff Module' -> 'Admin staff'."""
+    return re.sub(r"^Northwind (.+?) Module$", r"\1", module_name(sample))
+
+
+def format_date(iso):
+    """'2026-12-02' -> '2 December 2026'."""
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
+
+
+def release_info_html():
+    """The opening block of the complete pages: the modules, the document version, the release
+    date and the release history. Values come from samples/sample-N-changes.json."""
+    rows = []
+    for path in sorted((ROOT / "samples").glob("sample-*-changes.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        sample = path.name[: -len("-changes.json")]
+        rows.append((module_label(sample), data.get("version") or "Not set", data.get("date")))
+    labels = [label for label, _, _ in rows]
+    joined = ", ".join(labels[:-1]) + " and " + labels[-1] if len(labels) > 1 else "".join(labels)
+    count = NUMBER_WORDS[len(rows)] if len(rows) < len(NUMBER_WORDS) else str(len(rows))
+    release_date = format_date(RELEASE_DATE)
+    history = "\n".join(
+        f"      <tr><td>{html.escape(label)}</td><td>{html.escape(version)}</td>"
+        f"<td>{html.escape(format_date(iso) if iso else 'Not set in changes file')}</td></tr>"
+        for label, version, iso in rows
+    )
+    return f"""<section class="release-info">
+  <p class="intro">Northwind App has {count} modules: {html.escape(joined)}.</p>
+  <dl>
+    <dt>Document version</dt><dd>{html.escape(DOC_VERSION)}</dd>
+    <dt>Release date</dt><dd>{html.escape(release_date)}</dd>
+  </dl>
+  <h3>Release history</h3>
+  <table>
+    <thead><tr><th>Module</th><th>Version</th><th>Release date</th></tr></thead>
+    <tbody>
+{history}
+    </tbody>
+  </table>
+</section>"""
+
+
 LIVE_FILE = "livecomplete.html"
-LIVE_BUTTON = f'    <button onclick="window.open(\'{LIVE_FILE}\', \'_blank\')">Open {LIVE_FILE}</button>\n'
+LIVE_BUTTON =f'    <button onclick="window.open(\'{LIVE_FILE}\', \'_blank\')">Open {LIVE_FILE}</button>\n'
 
 
 def render(md_path, live=False, extra=""):
@@ -333,6 +435,9 @@ def render(md_path, live=False, extra=""):
         )
     else:
         content = '<p class="empty">No completed changes.</p>'
+    # The complete page (and its live copy, which renders the same file) opens with the release information.
+    if md_path.stem == "consolidcomplete":
+        content = f"{release_info_html()}\n{content}"
     if extra:
         content = f"{content}\n{extra}"
     status = STATUS_LABELS.get(md_path.stem)
@@ -408,13 +513,19 @@ def main():
 
     # Incomplete sentences: a JSON worklist for the writer, and a section on the review page.
     modules = incomplete_sentences()
+    sme_modules = smefeed_findings_into(incomplete_sentences("consolismefeedback"))
     INCOMPLETE_JSON.write_text(json.dumps({"modules": modules}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {INCOMPLETE_JSON} ({sum(len(m['items']) for m in modules)} items)")
 
     for stem in CONSOLIDATED_MD:
         source = CONSOLI_MD / f"{stem}.md"
         target = out / f"{stem}.html"
-        extra = incomplete_section(modules) if stem == "consolidreview" else ""
+        if stem == "consolidreview":
+            extra = incomplete_section(modules)
+        elif stem == "consolismefeedback":
+            extra = incomplete_section(sme_modules)
+        else:
+            extra = ""
         target.write_text(render(source, extra=extra), encoding="utf-8")
         print(f"Wrote {target}")
 

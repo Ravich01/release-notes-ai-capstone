@@ -4,6 +4,8 @@
 
 **Problem:** Release notes are slow to write and inconsistent in tone, terminology, and completeness.
 
+**Project goal:** Make cross-functional collaboration with SMEs smooth. SMEs should be able to give feedback on release notes without learning the pipeline, and the team should always know which tickets are waiting on SME feedback.
+
 **Users:** Product engineers who ship releases; technical writers who review them.
 
 **Inputs:** Synthetic change data in JSON (product, version, date, list of changes with type, summary, audience, action required).

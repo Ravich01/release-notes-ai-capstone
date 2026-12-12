@@ -15,7 +15,7 @@ is supplied, the type is inferred from the item's text and must be confirmed by
 the writer in Review.
 
 Usage:
-    python src/ingest-inputbase.py                # reads samples/inputbase and samples/rag/*.md
+    python src/ingest-inputbase.py                # reads samples/inputbase and rag/*.md
     python src/ingest-inputbase.py --input some/file   # reads only that file
 """
 import argparse
@@ -322,14 +322,14 @@ def sample_for_module(module):
 def main():
     p = argparse.ArgumentParser(description="Add inputbase items to the sample changes files.")
     p.add_argument("--input", default=None,
-                   help="read only this file. Default: samples/inputbase plus samples/rag/*.md")
+                   help="read only this file. Default: samples/inputbase plus rag/*.md")
     args = p.parse_args()
 
     input_path = Path(args.input) if args.input else SAMPLES / "inputbase"
     items = parse(input_path.read_text(encoding="utf-8"))
-    # Text extracted from PDFs and the Confluence page is read the same way; see samples/rag/README.md.
+    # Text extracted from PDFs and the Confluence page is read the same way; see rag/README.md.
     if args.input is None:
-        for rag_file in sorted(f for f in (SAMPLES / "rag").glob("*.md") if f.name != "README.md"):
+        for rag_file in sorted(f for f in (ROOT / "rag").glob("*.md") if f.name != "README.md"):
             items.extend(parse(rag_file.read_text(encoding="utf-8")))
     added = skipped = problems = 0
     touched = {}

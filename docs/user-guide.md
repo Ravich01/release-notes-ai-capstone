@@ -12,6 +12,20 @@ The application turns release-note items from Jira into release-note pages for e
 
 Nothing is published automatically. Writers decide the category and approve the wording.
 
+### Project goal: smooth collaboration with SMEs
+
+The goal is to make working with subject-matter experts (SMEs) smooth, so that review does not slow down a release. SMEs can give feedback without using the pipeline:
+
+1. **Give feedback as a PDF or a Confluence page.** For a Confluence page, run `bash src/update-outputs.sh --smefeed-confluence <page ID or URL>` (or `/release-notes:smefeed-confluence`). The PDF route is below.
+   **Give feedback as a PDF.** Put the PDF in `smefeed/` and run `bash src/update-outputs.sh --smefeed <file-name>`, or `/release-notes:smefeed <file-name>` in Claude Code. The file name is recorded, so the same PDF is not applied twice.
+2. **Check what changed.** A ticket moves to SMEFeedback only when its Summary, Audience or Action changed. Look for it in Jira under the status SMEFeedback, or on the SME Feedback page.
+3. **Read the findings.** Incomplete sentences and grammar or spelling problems are listed under their headings, with the count, in `smefeed/smefeedback.md` and in the Incomplete Sentences and Grammar Checks section of the SME Feedback page.
+4. **Fix the text in Jira.** The writer completes the sentence or the spelling. Then rebuild the outputs.
+
+Terms: the team may say "SMENote"; there is no Jira status with that name. It means SMEFeedback. `docs/glossary.md` lists the names.
+
+The effect on collaboration has not been measured yet.
+
 ## 2. Who does what
 
 | Role | Main tasks |
@@ -28,12 +42,13 @@ Run these commands from the repository root in **Git Bash**. They need Python an
 |---|---|---|
 | `bash src/update-outputs.sh` | Full update: imports inputbase items, syncs every Jira Story, applies fixes, and rebuilds all markdown and HTML | Yes |
 | `bash src/update-outputs.sh --existing-only` | Syncs only Stories that changed in Jira since the last sync, then rebuilds. Creates no tickets | Yes (existing Stories only) |
-| `bash src/update-outputs.sh --new-only` | Imports `samples/inputbase` into the sample changes files, creates Jira Stories only for changes that have no Jira key, then rebuilds. Add `--confluence` or `--pdf <name>` to also import that Confluence or PDF file (`samples/rag/`). The command does not run the full checks or change existing Stories | Yes (new Stories) |
-| `bash src/update-outputs.sh --confluence` | Asks for the Confluence page URL or ID, has Claude write its items to `samples/rag/confluence-2612rnitems.md`, then imports that file and creates Stories for the new changes, then rebuilds. Needs a terminal | Yes |
-| `bash src/update-outputs.sh --pdf <name>` (optional) | Imports `samples/rag/<name>.md` (for example `--pdf ERN2`), creates Stories for the new changes, then rebuilds | Yes |
+| `bash src/update-outputs.sh --new-only` | Imports `samples/inputbase` into the sample changes files, creates Jira Stories only for changes that have no Jira key, then rebuilds. Add `--confluence` or `--pdf <name>` to also import that Confluence or PDF file (`rag/`). The command does not run the full checks or change existing Stories | Yes (new Stories) |
+| `bash src/update-outputs.sh --confluence` | Asks for the Confluence page URL or ID, has Claude write its items to `rag/confluence-2612rnitems.md`, then imports that file and creates Stories for the new changes, then rebuilds. Needs a terminal | Yes |
+| `bash src/update-outputs.sh --pdf <name>` (optional) | Imports `rag/<name>.md` (for example `--pdf ERN2`), creates Stories for the new changes, then rebuilds | Yes |
 | `bash src/update-outputs.sh --pdf-complete` | Full update, then replaces `outputs/consolid_pdf/consolidcomplete.pdf` | Yes |
 | `bash src/update-outputs.sh --pdf-review` | Full update, then replaces `outputs/consolid_pdf/consolidreview.pdf` | Yes |
 | `bash src/update-outputs.sh --pdf-smefeedback` | Full update, then replaces `outputs/consolid_pdf/consolismefeedback.pdf` | Yes |
+| `bash src/update-outputs.sh --smefeed <pdf-name>` | Applies one SME feedback PDF in `smefeed/` to Jira. Changes a ticket's description only where it differs, moves only those tickets to SMEFeedback (whatever their status), then rebuilds. A PDF already in `smefeed/processed-pdfs.json` is skipped | Yes |
 | `bash src/generate-pdf.sh complete` | Generates the Complete PDF from current consolidated Markdown | No |
 | `bash src/generate-pdf.sh review` | Generates the Review PDF from current consolidated Markdown | No |
 | `bash src/generate-pdf.sh smefeedback` | Generates the SME Feedback PDF from current consolidated Markdown | No |
@@ -70,8 +85,8 @@ There are three ways to add an item:
 | Option | Source | How to add it |
 |---|---|---|
 | 1. Inputbase | `samples/inputbase` (Markdown format, see below) | Write each item in the file with the fields below. The next update imports it. Incomplete items go to Review |
-| 2. Confluence | A Confluence release-note page, named by the user (URL or page ID) | Run `bash src/update-outputs.sh --confluence`. The script asks for the page URL or ID, Claude writes each item into `samples/rag/confluence-2612rnitems.md`, then the script creates Stories for the new changes. Each item needs a `Summary:` and a `Type:` |
-| 3. PDF (optional) | A PDF named by the user, placed in `samples/pdf-inputs/`. Not needed for a normal update | Give Claude the PDF. Claude writes its items to `samples/rag/<pdf-name>.md`, then run `bash src/update-outputs.sh --pdf <name>` (for example `--pdf ERN2`). Each item needs a `Summary:` and a `Type:` |
+| 2. Confluence | A Confluence release-note page, named by the user (URL or page ID) | Run `bash src/update-outputs.sh --confluence`. The script asks for the page URL or ID, Claude writes each item into `rag/confluence-2612rnitems.md`, then the script creates Stories for the new changes. Each item needs a `Summary:` and a `Type:` |
+| 3. PDF (optional) | A PDF named by the user, placed in `samples/pdf-inputs/`. Not needed for a normal update | Give Claude the PDF. Claude writes its items to `rag/<pdf-name>.md`, then run `bash src/update-outputs.sh --pdf <name>` (for example `--pdf ERN2`). Each item needs a `Summary:` and a `Type:` |
 
 After any addition, run a full update so Jira Stories are created and the outputs are rebuilt.
 
@@ -119,7 +134,7 @@ A Story can also be created directly in the KAN project, without going through i
 | Under a sample's epic (for example KAN-5 for Retail), and its summary matches a change that has no ticket | The sync maps it to that change. The Story appears in the outputs with its Jira status |
 | Under a sample's epic, with the change written as JSON in its description (`type`, `summary`, `audience`, `action_required`), and no existing change with that summary | The build adds it as a new change in the sample's changes file, linked to this Jira key. The Story appears in the outputs |
 | Under a sample's epic, and its summary matches no change | Listed as unmapped. The Story does not appear in the outputs, and the sync report shows it |
-| No epic | The sync finds it and classifies it (`classify-orphan-stories`). The Story is reported, not published |
+| No epic | Draft, listed in the "Without Epics" section of the outputs with its Jira status. Moves to Review automatically or manually (`jira-rules.md` section 13). Not published as a change |
 
 A directly created Story follows the same status rules as any other Story (section 8). Matching ignores case and punctuation, so the summary needs the same words as the change, not the same spelling of every character. A Story whose summary matches a change that already has a ticket is not mapped. The build lists it as unmapped, with the duplicate as the reason.
 
@@ -281,7 +296,7 @@ The build writes these files:
 - `livecomplete.html`: the live Complete page.
 - `rnitems.html`: the entry page with search across all items.
 
-The Review page also shows the Incomplete Sentences section, read from `outputs/incomplete-sentences.json`. `bash src/update-html.sh` rebuilds only the HTML, with no Jira calls.
+The Review page also shows the Incomplete Sentences section, read from `outputs/incomplete-sentences.json`. The SME Feedback page shows the same section for its own items. `bash src/update-html.sh` rebuilds only the HTML, with no Jira calls.
 
 ### The public live page
 
@@ -330,9 +345,16 @@ Agents are the workers that run tasks with the skills above. They are in `plugin
 | `due-date-checker` | Checks due dates against the rules in `jira-rules.md` |
 | `drafter`, `reviewer`, `fixer`, `extractor` | Drafting and reviewing release-note wording. `update-outputs.sh` does not run them |
 
-### RAG folder (`samples/rag/`)
+### Plugin, slash commands and the validator
 
-This is not a search index. The folder holds the text taken from a Confluence page or a PDF, one Markdown file per source, in the same layout as `samples/inputbase`. `samples/rag/processed-pdfs.json` records which PDFs have been read. `src/ingest-inputbase.py` reads these files and adds their items to the changes files. Edit a file by hand only to correct a sentence.
+- The skills, agents, commands and the due-date hook are one plugin, `plugins/release-notes/`, listed in `.claude-plugin/marketplace.json`. Install it with `/plugin marketplace add <repo root>` and `/plugin install release-notes@release-notes`.
+- Slash commands: `/release-notes:update-outputs`, `/release-notes:update-existing`, `/release-notes:smefeed <pdf-name>`.
+- The validator is an MCP server in `mcp-server/validator/`. It exposes `validate_release_note` and `terminology_check` as tools, and four read-only resources: the terminology list, the spelling list, the Jira rules and the checklist. Build it with `npm run build` in that folder. Check it with `claude mcp list`.
+- The team's terms, Jira statuses and file names are in `docs/glossary.md`.
+
+### RAG folder (`rag/`)
+
+This is not a search index. The folder holds the text taken from a Confluence page or a PDF, one Markdown file per source, in the same layout as `samples/inputbase`. `rag/processed-pdfs.json` records which PDFs have been read. `src/ingest-inputbase.py` reads these files and adds their items to the changes files. Edit a file by hand only to correct a sentence.
 
 ### Guardrails
 
@@ -346,19 +368,30 @@ Guardrails record what the agents and MCP servers do. They do not block anything
   - Exit code: `--strict` exits with 1 when anything is flagged.
 - **Changing the policy:** the limits and allowed tools are in `src/monitor.py`, under "Guardrail policy". They are proposals, so edit them to match the policy you want.
 
+## SME feedback
+
+An SME feedback PDF is applied with `bash src/update-outputs.sh --smefeed <pdf-file-name>`, or with `/release-notes:smefeed`.
+
+- **Where the PDF goes:** `smefeed/`. Its file name is recorded in `smefeed/processed-pdfs.json`, and a name listed there is not checked again.
+- **Which tickets change:** only tickets whose Summary, Audience or Action in the PDF differs from the Jira description. Those descriptions are updated, keeping the Source and Type lines.
+- **Which status:** a changed ticket moves to SMEFeedback, whatever its status. An unchanged ticket keeps its status. There is no Jira status called SMENote; the name refers to SMEFeedback.
+- **Findings:** incomplete sentences and grammar or spelling problems go in `smefeed/smefeedback.md`, under the headings Incomplete Sentences, Grammar Checks and Heading Only, with the number of items in each heading. The `smefeed-findings` skill files them.
+- **SME Feedback page:** `consolismefeedback.html` shows an "Incomplete Sentences and Grammar Checks" section for its own items, the same as the Review page.
+- **If Jira is unreachable:** the sync step fails and the script prints a warning. The outputs are still rebuilt, from the statuses in `samples/jira-map.json` (the last successful sync). If the connection drops partway through, changes already sent to Jira stay there, so check the ticket in Jira.
+
 ## 10. Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
-| `Unknown option: ...` | The option is mistyped. Use `--existing-only`, `--new-only`, `--confluence`, `--pdf <name>`, `--pdf-complete`, `--pdf-review`, or `--pdf-smefeedback` exactly |
+| `Unknown option: ...` | The option is mistyped. Use `--existing-only`, `--new-only`, `--confluence`, `--pdf <name>`, `--smefeed <name>`, `--pdf-complete`, `--pdf-review`, or `--pdf-smefeedback` exactly |
 | `Google Chrome or Chromium is required to generate PDFs.` | Install Chrome or Chromium, then rerun the selected `--pdf-*` command |
-| `Missing samples/rag/<name>.md` | The PDF or Confluence text has not been written yet. Ask Claude to write it first |
+| `Missing rag/<name>.md` | The PDF or Confluence text has not been written yet. Ask Claude to write it first |
 | `WARNING: release-notes-updater exited with status ...` | The Jira step failed. The outputs were still rebuilt from the last known Jira state. Run the update again |
 | A rephrased item still appears in the section | The Jira description does not contain `rephrase=true`, or the cache was not refreshed. Add the marker, then run a full update |
 | A new Jira change does not show in the outputs | Run a full update, not `--existing-only`, so new tickets are created |
 | `--confluence must be run from a terminal` | The script asks for the page, so it cannot run from a non-interactive shell. Run it in a terminal (in Claude Code, prefix it with `!`) |
 | `No Confluence page given. Nothing was run.` | The page URL or ID was left empty. Run the command again and enter the page |
-| `Writing samples/rag/confluence-2612rnitems.md from ... failed` | Claude could not read the page or write the file. Check the page URL or ID and your Atlassian access, then run again |
+| `Writing rag/confluence-2612rnitems.md from ... failed` | Claude could not read the page or write the file. Check the page URL or ID and your Atlassian access, then run again |
 | Chrome does not open | Chrome is not installed in the default location. The pages are still built; open `outputs/consolid_html/rnitems.html` directly |
 
 ## 11. Where to look for more

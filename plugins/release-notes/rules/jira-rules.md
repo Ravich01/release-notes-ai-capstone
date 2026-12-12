@@ -102,4 +102,18 @@ A release-notes ticket can be a Story or a Task. Both are mapped in `samples/jir
 
 - **A status set by a full Jira sync is final.** If the sync moves a ticket to a new status, keep it there. Do not move it back to Completed or any earlier status, and do not offer to revert it. Rebuild the outputs and report the status the sync set.
 - **PDF of Jira tickets goes to the smefeed folder.** When such a PDF is given, its SME feedback goes into `smefeed/smefeedback.md`. Do not change those tickets' status in Jira unless the user asks. The name SMENote means the existing SMEFeedback status (there is no status called SMENote).
+- **Only changed release-note items go to SMEFeedback.** An item whose description or heading changed in an SME update moves to SMEFeedback, whatever its status. An item that did not change keeps its status.
+- **A ticket goes to Completed only on the writer's marker.** When the writer adds `smenote=true` (any case) to a comment or description, the ticket moves from SMEFeedback to Completed. No other step moves a ticket to Completed.
+- **A ticket that is in Completed cannot go back to Review through an SME update.** This covers a PDF or Confluence page, and a manual change made to apply SME feedback.
+- **SMEFeedback cannot go back to Review through an SME update.** A ticket in SMEFeedback stays there when a PDF, a Confluence page or a manual change is applied. A new Review move needs a writer's decision outside this flow.
+- **An SME comment moves its ticket to SMEFeedback.** An item that carries an SME comment moves to SMEFeedback even when its wording did not change. Action: None means the end user makes no change.
+- **A To Do ticket can go to SMEFeedback.** Jira does not allow To Do to SMEFeedback in one step, so the SME flow moves it to Review (transition 51) and then to SMEFeedback (transition 21). This is the one time the flow passes through Review, and the rule against moving SMEFeedback or Completed tickets back to Review still applies.
+- **Highlighted or commented items go to SMEFeedback.** A ticket that an SME highlights or comments in a review file moves to SMEFeedback whatever its status and whether or not its wording changed.
+
+## 13. Tickets without an epic
+
+- A Story or Task in the KAN project that is not under one of the five module epics (KAN-4 Admin staff, KAN-5 Retail, KAN-6 Finance, KAN-34 Customer Support, KAN-36 Supply Chain) is a **ticket without an epic**.
+- A ticket without an epic is in **Draft**. It is listed in a section called **Without Epics** in the outputs, with its Jira status. Stories and Tasks are both listed, each with its own status.
+- It moves to **Review** automatically (section 1) or manually, as a writer decides.
+- The rule for a module applies to the item text, not to Jira: an item with no matching module in `samples/inputbase` is reported and left out, never guessed.
 

@@ -23,8 +23,8 @@
 # Usage (from the repo root, in Git Bash):
 #   bash src/update-outputs.sh                  # full sync
 #   bash src/update-outputs.sh --existing-only  # update existing tickets only
-#   bash src/update-outputs.sh --confluence     # asks for the page, writes samples/rag/confluence-2612rnitems.md, then ingests only that file
-#   bash src/update-outputs.sh --pdf ERN2       # step 0 ingests only samples/rag/ERN2.md
+#   bash src/update-outputs.sh --confluence     # asks for the page, writes rag/confluence-2612rnitems.md, then ingests only that file
+#   bash src/update-outputs.sh --pdf ERN2       # step 0 ingests only rag/ERN2.md
 #   bash src/update-outputs.sh --pdf-complete   # full update, then replace consolidcomplete.pdf
 #   bash src/update-outputs.sh --pdf-review     # full update, then replace consolidreview.pdf
 #   bash src/update-outputs.sh --pdf-smefeedback # full update, then replace consolismefeedback.pdf
@@ -50,6 +50,8 @@ CONFLUENCE=0
 INGEST_FILES=()
 PDF_TYPES=()
 SMEFEED_PDF=""
+SMEFEED_CONFLUENCE=""
+SMEFEED_CONFLUENCE_ASK=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --existing-only) EXISTING_ONLY=1 ;;
@@ -58,20 +60,29 @@ while [ $# -gt 0 ]; do
       SMEFEED_PDF="$2"
       shift
       ;;
+    --smefeed-confluence)
+      # With a page ID or URL after it, use that. Without one, ask for it.
+      if [ $# -ge 2 ] && [[ "$2" != --* ]]; then
+        SMEFEED_CONFLUENCE="$2"
+        shift
+      else
+        SMEFEED_CONFLUENCE_ASK=1
+      fi
+      ;;
     --new-only) NEW_ONLY=1 ;;
     --confluence)
       CONFLUENCE=1
-      INGEST_FILES+=("samples/rag/confluence-2612rnitems.md")
+      INGEST_FILES+=("rag/confluence-2612rnitems.md")
       ;;
     --pdf-complete) PDF_TYPES+=("complete") ;;
     --pdf-review) PDF_TYPES+=("review") ;;
     --pdf-smefeedback) PDF_TYPES+=("smefeedback") ;;
     --pdf)
       [ $# -ge 2 ] || { echo "--pdf needs a name, for example: --pdf ERN2" >&2; exit 2; }
-      INGEST_FILES+=("samples/rag/$2.md")
+      INGEST_FILES+=("rag/$2.md")
       shift
       ;;
-    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name>, --smefeed <name>, --pdf-complete, --pdf-review, --pdf-smefeedback or no option)" >&2; exit 2 ;;
+    *) echo "Unknown option: $1 (use --existing-only, --new-only, --confluence, --pdf <name>, --smefeed <name>, --smefeed-confluence <page>, --pdf-complete, --pdf-review, --pdf-smefeedback or no option)" >&2; exit 2 ;;
   esac
   shift
 done
@@ -82,14 +93,36 @@ if [ "$CONFLUENCE" -eq 1 ]; then
   [ -t 0 ] || { echo "--confluence asks for the Confluence page, so run it from a terminal." >&2; exit 2; }
   read -r -p "Confluence page URL or ID: " CONF_PAGE
   [ -n "$CONF_PAGE" ] || { echo "No Confluence page given. Nothing was run." >&2; exit 2; }
-  claude -p "Read the Confluence page $CONF_PAGE with the read-confluence-pages skill. If it is an access link, resolve it first. Write each release-note item on the page to samples/rag/confluence-2612rnitems.md in the samples/inputbase layout, with Type, Module, Heading, Description and Summary for each item. Write no other file." \
+  claude -p "Read the Confluence page $CONF_PAGE with the read-confluence-pages skill. If it is an access link, resolve it first. Write each release-note item on the page to rag/confluence-2612rnitems.md in the samples/inputbase layout, with Type, Module, Heading, Description and Summary for each item. Write no other file." \
     --allowedTools "Read,Write,Glob,Grep,Skill,mcp__atlassian__executeRead,mcp__atlassian__getConfluenceContent,mcp__atlassian__resolveConfluenceAccessLink" \
-    || { echo "Writing samples/rag/confluence-2612rnitems.md from $CONF_PAGE failed. Nothing was synced." >&2; exit 1; }
+    || { echo "Writing rag/confluence-2612rnitems.md from $CONF_PAGE failed. Nothing was synced." >&2; exit 1; }
 fi
 
 for f in "${INGEST_FILES[@]}"; do
   [ -f "$f" ] || { echo "Missing $f. Write it first (see handycommands)." >&2; exit 2; }
 done
+
+# --smefeed-confluence: read a Confluence page of SME feedback into smefeed/confluence-<id>.md (read only),
+# then apply that file through the --smefeed step. A page already recorded in smefeed/processed-pdfs.json is
+# skipped before anything is read.
+if [ "$SMEFEED_CONFLUENCE_ASK" -eq 1 ]; then
+  [ -t 0 ] || { echo "--smefeed-confluence asks for the page URL, so run it from a terminal or give the URL after the option." >&2; exit 2; }
+  read -r -p "Confluence page URL or ID: " SMEFEED_CONFLUENCE
+  [ -n "$SMEFEED_CONFLUENCE" ] || { echo "No Confluence page given. Nothing was run." >&2; exit 2; }
+fi
+if [ -n "$SMEFEED_CONFLUENCE" ]; then
+  PAGE_ID=$(python -I -c "import re,sys; m=re.search(r'/pages/(\\d+)', sys.argv[1]); print(m.group(1) if m else sys.argv[1].strip())" "$SMEFEED_CONFLUENCE")
+  [[ "$PAGE_ID" =~ ^[0-9]+$ ]] || { echo "Give a Confluence page ID or a /pages/<id> URL. Nothing was run." >&2; exit 2; }
+  SMEFEED_PDF="confluence-$PAGE_ID.md"
+  if python -I -c "import json,sys; d=json.load(open('smefeed/processed-pdfs.json',encoding='utf-8')); sys.exit(0 if any(e.get('pdf')==sys.argv[1] for e in d.get('processed',[])) else 1)" "$SMEFEED_PDF"; then
+    echo "$SMEFEED_PDF is already in smefeed/processed-pdfs.json, so the page was not read again. Remove its entry to run it again."
+    exit 0
+  fi
+  claude -p "Read the Confluence page $PAGE_ID with the read-confluence-pages skill (cloud ID ed5d6f55-7292-4ebf-bd5e-f910d4fefe95, page ID $PAGE_ID). Write the page's markdown body to smefeed/$SMEFEED_PDF exactly as read. Write no other file. Do not call any Jira tool." \
+    --allowedTools "Read,Write,Skill,mcp__atlassian__getConfluenceContent,mcp__atlassian__resolveConfluenceAccessLink" < /dev/null \
+    || { echo "Reading Confluence page $PAGE_ID into smefeed/$SMEFEED_PDF failed. Nothing was applied." >&2; exit 1; }
+  [ -f "smefeed/$SMEFEED_PDF" ] || { echo "smefeed/$SMEFEED_PDF was not written. Nothing was applied." >&2; exit 1; }
+fi
 
 # --smefeed: apply one SME feedback PDF to Jira (smefeed-pdf-update skill), then
 # rebuild the outputs. Runs only that step, not the full sync. A PDF already in
@@ -101,9 +134,9 @@ if [ -n "$SMEFEED_PDF" ]; then
     exit 0
   fi
   status=0
-  claude -p "Apply the SME feedback PDF smefeed/$SMEFEED_PDF to Jira with the smefeed-pdf-update skill. Write build-tmp/jira-state.json and append the entry to smefeed/processed-pdfs.json, as the skill says. Write no other file." \
-    --allowedTools "Read,Write,Edit,Glob,Grep,Skill,mcp__atlassian__getJiraIssue,mcp__atlassian__editJiraIssue,mcp__atlassian__transitionJiraIssue,mcp__atlassian__executeRead,mcp__atlassian__searchJiraIssuesUsingJql" \
-    || status=$?
+  claude -p "Apply the SME feedback file smefeed/$SMEFEED_PDF to Jira with the smefeed-pdf-update skill: compare each item with its changes file, update the descriptions that differ, and move every changed ticket to SMEFeedback (from To Do, through Review first). Jira cloud ID ed5d6f55-7292-4ebf-bd5e-f910d4fefe95. If the file is a Confluence page (smefeed/confluence-<id>.md), also read the page's comments with executeRead (name listConfluenceComments, cloud ID ed5d6f55-7292-4ebf-bd5e-f910d4fefe95, content-id = the page ID from the file name, include-replies true), apply each comment's Updated Release Note with the smefeed-confluence-comments skill, and move the tickets they name to SMEFeedback. Then file the incomplete-sentence and grammar findings, and the SME comments, in smefeed/smefeedback.md with the smefeed-findings skill. Append the entry to smefeed/processed-pdfs.json. Change only the Summary line of a description from the page wording: keep the Type, Audience and Action required lines exactly as they are, and never add or remove a smenote marker. Write build-tmp/jira-state.json for the status changes. Write no other file." \
+    --allowedTools "Read,Write,Edit,Glob,Grep,Skill,Bash(python plugins/release-notes/scripts/heading_count.py:*),Bash(python src/build-rag-index.py:*),mcp__atlassian__getJiraIssue,mcp__atlassian__editJiraIssue,mcp__atlassian__transitionJiraIssue,mcp__atlassian__executeRead,mcp__atlassian__searchJiraIssuesUsingJql,mcp__atlassian__discover,mcp__atlassian__getAccessibleAtlassianResources,mcp__atlassian__getConfluenceContent" \
+    < /dev/null || status=$?
   python src/build-outputs.py --log logs/manual-update-outputs.log || exit 1
   python src/render-html.py || exit 1
   if [ "$status" -ne 0 ]; then
@@ -132,7 +165,7 @@ if [ "$NEW_ONLY" -eq 1 ]; then
 elif [ "$EXISTING_ONLY" -eq 1 ]; then
   PROMPT="Update existing Jira tickets only. Do not create any Story or Task, and do not map any change to a new ticket. Do not read any file under samples/ (not the changes files, jira-map.json, inputbase, rag or pdf-inputs). Do not run the full checks. Search Jira with searchJiraIssuesUsingJql: project = KAN AND issuetype in (Story, Task) AND updated >= the time in build-tmp/last-sync.json (if that file is missing, use updated >= -1d). For each Story it returns, record its current Jira status. Also fetch its description. Move a Story to Review only when its sentence is incomplete (jira-rules.md section 9). Report a missing summary line or full stop, but change nothing for it, because that fix needs the changes files, which this mode does not read. Do not read or change any other Story, epic child or review-register entry. Write build-tmp/jira-state.json with two keys: \"statuses\", in the form {\"KAN-n\": \"Status name\"}, covering the Stories you checked; and \"epic_children\", an empty object. Then write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}. Write no other file."
 else
-  PROMPT="Run the Jira sync procedure now, with every check. Create missing tickets: yes. Apply fixes: yes. Write build-tmp/jira-state.json, build-tmp/jira-cache.json, samples/review-register.json, and samples/<sample>-changes.json (for the full-stop fix, step 3f), and samples/rag/<pdf-name>.md for each PDF in samples/pdf-inputs, where the rules say so. Also write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}, so that --existing-only can find the Jira changes since this run. Write no other file."
+  PROMPT="Run the Jira sync procedure now, with every check. Create missing tickets: yes. Apply fixes: yes. Write build-tmp/jira-state.json, build-tmp/jira-cache.json, samples/review-register.json, and samples/<sample>-changes.json (for the full-stop fix, step 3f), and rag/<pdf-name>.md for each PDF in samples/pdf-inputs, where the rules say so. Also write build-tmp/last-sync.json with {\"time\": \"<current UTC time, ISO 8601>\"}, so that --existing-only can find the Jira changes since this run. Write no other file."
 fi
 
 # The agent's tool list is written once, in its frontmatter (plugins/release-notes/agents/).
