@@ -278,6 +278,10 @@ For inputs, samples, outputs and working with SMEs, see [docs/faq.md](docs/faq.m
 | Apply fixes | Yes, with no new facts | Yes |
 | Approve the note for release | No | **Always.** Every review ends with "Awaiting human approval." |
 
+### Jira description limits
+
+The release-notes agents do not write a Jira description longer than 9 words. They update the `Summary:` line only and leave every other line of the description as it is.
+
 ## Where it can fail
 
 - A change without a usable `type` field is not classified.

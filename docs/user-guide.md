@@ -225,6 +225,7 @@ Each release-notes Story description must contain these lines in order:
 #### Points To Know
 
 * An SME update (PDF, Confluence page, or PDF comments) modifies only the `Summary:`, `Audience:`, and `Action required:` lines, and only when their values differ from the changes file.
+* The release-notes agents do not write a Jira description longer than 9 words. They update the `Summary:` line only, and leave every other line of the description as it is.
 * Do not paste full output text into the Jira heading field. The heading is derived from the `Summary:` line.
 * A Story missing a `Summary:` line is treated as incomplete and moved to `Review`.
 

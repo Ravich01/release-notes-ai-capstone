@@ -10,6 +10,5 @@
 - Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars. (C14, KAN-32). Action: None.
 - Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (C15, KAN-33). Action: None.
 - Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing. (C16, KAN-104). Action: None.
-- Fixed multi-department budget variance reports. (C17, KAN-105). Action: None.
 - Automated Vendor W-9 & Tax Certificate Expiration Tracking. (C28, KAN-182). Action: None.
 - Multi-Currency Credit Memo FX Rate Lock. (C29, KAN-183). Action: None.
