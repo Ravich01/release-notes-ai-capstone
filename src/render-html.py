@@ -34,65 +34,92 @@ TICKET_KEY = re.compile(r"\b(KAN-\d+)\b")
 
 STYLE = """
   :root { --brand: #1d4ed8; --brand-dark: #1e3a8a; --ink: #0f172a; --muted: #64748b;
-          --card: #ffffff; --page: #eef2ff; --accent: #e0e7ff; }
+          --card: #ffffff; --page: #f1f5fb; --line: #e2e8f0; --accent: #e0e7ff;
+          --new: #15803d; --improve: #1d4ed8; --fixed: #b45309; --known: #be123c; --breaking: #7e22ce; --neutral: #475569; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--page); }
-  header { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 1.5rem 2rem; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+         background: radial-gradient(circle at top right, #dbe7ff, var(--page) 45%); }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: #fff;
+           padding: 1.6rem 2.2rem; background: linear-gradient(120deg, var(--brand-dark), var(--brand) 60%, #3b82f6);
+           box-shadow: 0 6px 20px rgba(30,58,138,.25); }
   header .app { font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; }
-  header .sub { opacity: .85; font-size: .9rem; margin-top: .2rem; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  header .status { font-size: 1.3rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-  main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
-  .card { background: var(--card); border-radius: 12px; box-shadow: 0 4px 18px rgba(15,23,42,.08); padding: 1.75rem 2rem; }
+  header .sub { opacity: .85; font-size: .8rem; margin-top: .25rem; text-transform: uppercase; letter-spacing: .14em; }
+  header .status { font-size: 1rem; font-weight: 700; white-space: nowrap; padding: .3rem .95rem; border-radius: 999px;
+                   background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); }
+  main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+  .card { background: var(--card); border-radius: 16px; box-shadow: 0 6px 24px rgba(15,23,42,.08); padding: 1.5rem 1.75rem; }
   h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
-  h2 { font-size: 1.05rem; color: #fff; background: var(--brand); display: inline-block;
-       padding: .25rem .75rem; border-radius: 999px; margin: 1.5rem 0 .6rem; }
-  .release-info { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #dbe3f5; }
+  .release-info { margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(135deg, #ffffff, #eef4ff); }
   .release-info .intro { font-size: 1.05rem; margin: 0 0 .75rem; }
   .release-info dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
   .release-info dt { color: var(--muted); }
   .release-info dd { margin: 0; }
   .release-info h3 { color: var(--brand-dark); font-size: 1rem; margin: 1rem 0 .4rem; }
-  .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-  .release-info th, .release-info td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #dbe3f5; }
+  .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; background: #fff; border-radius: 8px; overflow: hidden; }
+  .release-info th, .release-info td { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid var(--line); }
   .release-info th { color: var(--brand-dark); }
-  .release-info { background: linear-gradient(135deg, #f8faff, #eef4ff); border: 1px solid #dbe3f5; border-radius: 10px; padding: 1.25rem 1.5rem; border-bottom: 1px solid #dbe3f5; }
-  .release-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0 1rem; }
-  .release-info .stat { background: #fff; border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(15,23,42,.06); border-top: 3px solid var(--brand); }
-  .release-info .stat .label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
-  .release-info .stat .value { display: block; color: var(--brand-dark); font-size: 1.3rem; margin-top: .2rem; }
-  .release-info table { background: #fff; border-radius: 8px; overflow: hidden; }
   .release-info thead th { background: var(--accent); }
   .release-info tbody tr:nth-child(even) td { background: #f8faff; }
-  .version-badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
+  .release-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0 1rem; }
+  .release-info .stat { background: #fff; border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(15,23,42,.06); border-top: 3px solid var(--brand); }
+  .release-info .stat .label { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  .release-info .stat .value { display: block; color: var(--brand-dark); font-size: 1.3rem; margin-top: .2rem; }
   p.empty { color: var(--muted); font-style: italic; }
   /* Jira links open in a new tab. Make them easy to see on the item background. */
   a[target="_blank"] { color: #0b3d91; font-weight: 700; text-decoration: underline; white-space: nowrap; }
   a[target="_blank"]:hover { color: var(--brand-dark); background: #fff; border-radius: 3px; }
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 2rem 0; }
-  .toolbar { max-width: 820px; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; justify-content: flex-end; }
-  .toolbar button { background: var(--brand); color: #fff; border: 0; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; font: inherit; }
-  .toolbar button:hover { background: var(--brand-dark); }
-  .toolbar input { flex: 1; min-width: 180px; max-width: 320px; padding: .4rem .7rem; font: inherit;
-                   border: 1px solid #c9d2e3; border-radius: 6px; }
+  .toolbar { max-width: 900px; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
+  .toolbar button { background: #fff; color: var(--brand-dark); border: 1px solid #c7d2fe; border-radius: 999px; padding: .4rem 1rem; cursor: pointer; font: inherit; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .toolbar button:hover { background: var(--brand); color: #fff; }
+  .toolbar input { flex: 1; min-width: 180px; max-width: 320px; padding: .4rem .8rem; font: inherit;
+                   border: 1px solid #c9d2e3; border-radius: 999px; }
+  .toolbar input:focus { outline: 2px solid var(--brand); border-color: transparent; }
   .toolbar .count { margin-right: auto; align-self: center; color: var(--muted); font-size: .85rem; }
   .hidden { display: none !important; }
-  details { margin-bottom: 1rem; }
-  details + details { border-top: 1px solid #dbe3f5; padding-top: 1rem; }
-  summary { cursor: pointer; font-size: 1.2rem; font-weight: 700; color: var(--brand-dark); list-style: none; padding: .25rem 0; }
+  summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::before { content: "\\25B8"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
+  summary::before { content: "\\25B8"; display: inline-block; color: var(--brand); font-size: 1.25em; line-height: 1; transition: transform .15s; }
   details[open] > summary::before { transform: rotate(90deg); }
+  /* Chip: a count, shown at the right of a module or item group. */
+  .chip { margin-left: auto; min-width: 2rem; padding: .12rem .65rem; border-radius: 999px; text-align: center;
+          font-size: .8rem; color: #fff; background: var(--tone, var(--neutral)); }
+  .chip.big { background: var(--brand); font-size: .85rem; }
+  /* A module (product): one collapsible card, closed by default. */
+  details.module { margin: 0 0 1rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+                   box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  details.module > summary { display: flex; align-items: center; gap: .6rem; padding: .95rem 1.2rem; border-left: 6px solid var(--brand);
+                             background: linear-gradient(90deg, #f5f8ff, #ffffff); }
+  details.module > summary:hover { background: #eef4ff; }
+  details.module[open] > summary { border-bottom: 1px solid var(--line); }
+  details.module > .mbody { padding: .6rem 1rem 1rem; }
+  .mtitle { font-size: 1.1rem; font-weight: 700; color: var(--brand-dark); }
+  /* A group inside a module (What's New, Improvements, Fixed, ...): collapsible, closed by default. */
+  details.group { --tone: var(--neutral); margin: .6rem 0 0; background: #fbfcff; border: 1px solid var(--line);
+                  border-left: 5px solid var(--tone); border-radius: 10px; }
+  details.group.new { --tone: var(--new); }
+  details.group.improve { --tone: var(--improve); }
+  details.group.fixed { --tone: var(--fixed); }
+  details.group.known { --tone: var(--known); }
+  details.group.breaking { --tone: var(--breaking); }
+  details.group > summary { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; }
+  details.group > summary:hover { background: #f3f6ff; }
+  details.group > summary::before { color: var(--tone); }
+  details.group h2 { margin: 0; font-size: 1rem; color: var(--tone); }
+  details.group > ul, details.group > p { margin: 0; padding: 0 .9rem .85rem; }
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li { padding: .6rem .8rem; margin-bottom: .45rem; background: #fff; border: 1px solid var(--line);
+       border-left: 4px solid var(--tone, var(--brand)); border-radius: 8px; line-height: 1.5; }
+  li em { display: block; margin-top: .25rem; color: #9a3412; font-style: normal; font-size: .88em; }
   @media print {
     body { background: #fff; }
-    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); box-shadow: none; }
+    header .status { border-color: var(--brand); }
     main { max-width: none; margin: 1rem 0; padding: 0; }
     .toolbar, footer { display: none; }
     .card { box-shadow: none; padding: 0; }
-    details, li { break-inside: avoid-page; }
-    h2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    details.module, details.group, li { break-inside: avoid-page; box-shadow: none; }
+    h2, .chip { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   }
   /* Bold only where the text has <b>. Headings, summaries, links and labels are normal weight. */
   body * { font-weight: 400 !important; }
@@ -134,37 +161,78 @@ def linkify(text, linked=True):
     return body
 
 
-def md_to_body(md, live=False):
-    """Convert the limited Markdown the pipeline writes: #, ##, - bullets, and paragraphs.
+def section_groups(md):
+    """Split one product's markdown on its '## ' headings: [(heading, [line, ...])].
 
-    With live=True, only items under LIVE_LINK_SECTIONS keep their ticket links. Other items
-    have no ticket reference.
-    """
-    out, in_list = [], False
-    section = None
+    The heading is None for lines before the first heading. A group with no content is left out.
+    Both the page and the search index use this, so the group numbers match."""
+    groups = [[None, []]]
     for line in md.splitlines():
         if line.startswith("## "):
-            section = line[3:].strip()
-        linked = not live or section in LIVE_LINK_SECTIONS
+            groups.append([line[3:].strip(), []])
+        else:
+            groups[-1][1].append(line)
+    return [(heading, lines) for heading, lines in groups if heading is not None or any(l.strip() for l in lines)]
+
+
+def item_count(lines):
+    """How many bullet items are in these lines."""
+    return sum(1 for line in lines if line.startswith("- "))
+
+
+def item_label(n):
+    """'1 item', '2 items'."""
+    return f"{n} item" if n == 1 else f"{n} items"
+
+
+def tone_class(heading):
+    """The colour family of a group, from its heading: new, improve, fixed, known, breaking or neutral."""
+    h = (heading or "").lower()
+    for prefix, tone in [("breaking", "breaking"), ("what's new", "new"), ("new", "new"),
+                         ("improvement", "improve"), ("fixed", "fixed"), ("known", "known")]:
+        if h.startswith(prefix):
+            return tone
+    return "neutral"
+
+
+def lines_html(lines, linked):
+    """The bullets and paragraphs of one group, as HTML. linked=False drops the ticket references."""
+    out, in_list = [], False
+    for line in lines:
         if line.startswith("- "):
             if not in_list:
-                out.append("<ul>")
+                out.append('<ul class="items">')
                 in_list = True
             out.append(f"  <li>{linkify(line[2:], linked)}</li>")
             continue
         if in_list:
             out.append("</ul>")
             in_list = False
-        if line.startswith("## "):
-            heading = HTML_HEADINGS.get(line[3:].strip(), line[3:])
-            out.append(f"<h2>{html.escape(heading)}</h2>")
-        elif line.startswith("# "):
-            out.append(f"<h1>{html.escape(line[2:])}</h1>")
-        elif line.strip():
+        if line.strip():
             out.append(f"<p>{linkify(line, linked)}</p>")
     if in_list:
         out.append("</ul>")
     return "\n".join(out)
+
+
+def product_html(pid, md, live=False):
+    """One product's items: a collapsed group for each heading, with its item count.
+    Each group's id is '<pid>-<n>', where n is its position in the product (search_entries uses the same).
+
+    With live=True, only items under LIVE_LINK_SECTIONS keep their ticket links."""
+    parts = []
+    for n, (heading, lines) in enumerate(section_groups(md)):
+        inner = lines_html(lines, not live or heading in LIVE_LINK_SECTIONS)
+        if heading is None:
+            parts.append(inner)
+            continue
+        shown = HTML_HEADINGS.get(heading, heading)
+        parts.append(
+            f'<details class="group {tone_class(heading)}" id="{pid}-{n}">\n'
+            f'<summary><h2>{html.escape(shown)}</h2><span class="chip">{item_count(lines)}</span></summary>\n'
+            f'{inner}\n</details>'
+        )
+    return "\n".join(parts)
 
 
 def split_sections(md):
@@ -195,28 +263,18 @@ const pageCount = document.getElementById('page-count');
 pageSearch.addEventListener('input', () => {
   const words = pageSearch.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
   const searching = words.length > 0;
-  let total = 0;
-  document.querySelectorAll('details').forEach(section => {
-    let shown = 0;
-    section.querySelectorAll('li').forEach(li => {
-      const text = li.textContent.toLowerCase();
-      const match = words.every(w => text.includes(w));
-      li.classList.toggle('hidden', searching && !match);
-      if (match) shown++;
-    });
-    section.querySelectorAll('h2').forEach(heading => {
-      let el = heading.nextElementSibling;
-      let any = false;
-      while (el && el.tagName !== 'H2') {
-        if (el.tagName === 'UL' && el.querySelector('li:not(.hidden)')) any = true;
-        el = el.nextElementSibling;
-      }
-      heading.classList.toggle('hidden', searching && !any);
-    });
-    section.classList.toggle('hidden', searching && shown === 0);
-    if (searching && shown > 0) section.open = true;
-    total += shown;
+  document.querySelectorAll('li').forEach(li => {
+    const text = li.textContent.toLowerCase();
+    li.classList.toggle('hidden', searching && !words.every(w => text.includes(w)));
   });
+  // Innermost first: a group is judged before the module that holds it. A block with no
+  // matching item is hidden; while searching, the blocks with matches are opened.
+  Array.from(document.querySelectorAll('details')).reverse().forEach(block => {
+    const shown = block.querySelectorAll('li:not(.hidden)').length;
+    block.classList.toggle('hidden', searching && shown === 0);
+    if (searching && shown > 0) block.open = true;
+  });
+  const total = document.querySelectorAll('li:not(.hidden)').length;
   pageCount.textContent = searching ? total + (total === 1 ? ' match' : ' matches') : '';
 });
 """
@@ -369,16 +427,23 @@ def incomplete_section(modules):
     if not modules:
         return ""
     total = sum(len(m["items"]) for m in modules)
-    parts = [f'<details id="incomplete-sentences">\n<summary>Incomplete Sentences and Grammar Checks ({total})</summary>']
+    parts = [
+        '<details id="incomplete-sentences" class="module">\n'
+        '<summary><span class="mtitle">Incomplete Sentences and Grammar Checks</span>'
+        f'<span class="chip big">{total}</span></summary>\n<div class="mbody">'
+    ]
     for m in modules:
-        parts.append(f"<h2>{html.escape(m['module'])}</h2>\n<ul>")
+        parts.append(
+            f'<details class="group neutral">\n<summary><h2>{html.escape(m["module"])}</h2>'
+            f'<span class="chip">{len(m["items"])}</span></summary>\n<ul class="items">'
+        )
         for item in m["items"]:
             parts.append(
                 f"  <li>{linkify(item['text'])} ({ticket_link(item['key'])}, {html.escape(item['change_id'])}) "
                 f"<em>{html.escape(item['reason'])}</em></li>"
             )
-        parts.append("</ul>")
-    parts.append("</details>")
+        parts.append("</ul>\n</details>")
+    parts.append("</div>\n</details>")
     return "\n".join(parts)
 
 
@@ -430,16 +495,18 @@ LIVE_BUTTON =f'    <button onclick="window.open(\'{LIVE_FILE}\', \'_blank\')">Op
 
 
 def render(md_path, live=False, extra=""):
-    """Render one consolidated markdown file. live=True gives the live page (see md_to_body).
+    """Render one consolidated markdown file. live=True gives the live page (see product_html).
     extra is HTML added after the product sections."""
     md = md_path.read_text(encoding="utf-8")
     sections = split_sections(md)
     title = sections[0][0] if sections else md_path.stem
-    # Every consolidated page opens with its product sections collapsed.
-    open_attr = ""
+    # Every module is collapsed by default, and so is every item group inside it.
     if sections:
         content = "\n".join(
-            f'<details id="{slug(name)}"{open_attr}>\n<summary>{html.escape(name)}</summary>\n{md_to_body(body, live)}\n</details>'
+            f'<details class="module" id="{slug(name)}">\n'
+            f'<summary><span class="mtitle">{html.escape(name)}</span>'
+            f'<span class="chip big">{item_label(item_count(body.splitlines()))}</span></summary>\n'
+            f'<div class="mbody">\n{product_html(slug(name), body, live)}\n</div>\n</details>'
             for name, body in sections
         )
     else:
@@ -491,11 +558,13 @@ function setAll(open) {{
   document.querySelectorAll('details').forEach(d => d.open = open);
 }}
 if (new URLSearchParams(location.search).has('print')) setAll(true);
-// Opened from a search result: open that product section and scroll to it.
+// Opened from a search result: open the module and group that hold the item, and scroll to them.
 if (location.hash) {{
   const target = document.getElementById(location.hash.slice(1));
-  if (target && target.tagName === 'DETAILS') {{
-    target.open = true;
+  if (target) {{
+    for (let el = target; el; el = el.parentElement) {{
+      if (el.tagName === 'DETAILS') el.open = true;
+    }}
     target.scrollIntoView();
   }}
 }}
@@ -568,19 +637,23 @@ def search_entries():
         md = (CONSOLI_MD / f"{stem}.md").read_text(encoding="utf-8")
         page_title, _, color = PAGE_CARDS[stem]
         for product, body in split_sections(md):
-            for line in body.splitlines():
-                if line.startswith("- "):
-                    # The Jira keys are searchable but not shown. Complete items keep them only in a hidden tag.
-                    keys = " ".join(sorted(set(TICKET_KEY.findall(line))))
-                    entries.append({
-                        "page": stem,
-                        "pageTitle": page_title,
-                        "color": color,
-                        "product": product,
-                        "anchor": slug(product),
-                        "text": JIRA_TAG.sub("", line[2:]).strip(),
-                        "keys": keys,
-                    })
+            for n, (heading, lines) in enumerate(section_groups(body)):
+                # The anchor is the item's group on the page (see product_html), or the module if it has none.
+                anchor = f"{slug(product)}-{n}" if heading is not None else slug(product)
+                for line in lines:
+                    if line.startswith("- "):
+                        # The Jira keys are searchable but not shown. Complete items keep them only in a hidden tag.
+                        keys = " ".join(sorted(set(TICKET_KEY.findall(line))))
+                        entries.append({
+                            "page": stem,
+                            "pageTitle": page_title,
+                            "color": color,
+                            "product": product,
+                            "section": HTML_HEADINGS.get(heading, heading) or "",
+                            "anchor": anchor,
+                            "text": JIRA_TAG.sub("", line[2:]).strip(),
+                            "keys": keys,
+                        })
     return entries
 
 
@@ -588,10 +661,15 @@ INDEX_STYLE = """
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
-    padding: 40px 20px; font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
+    padding: 40px 20px; font-family: Segoe UI, Arial, sans-serif; color: #1d2433;
+    background: radial-gradient(circle at top right, #dbe7ff, #f1f5fb 45%);
   }
-  h1 { margin: 0 0 8px; font-size: 1.9em; }
-  p.sub { margin: 0 0 24px; color: #5b6478; }
+  h1 {
+    margin: 0 0 8px; font-size: 2.1em; letter-spacing: .01em;
+    background: linear-gradient(90deg, #1e3a8a, #1d4ed8 60%, #3b82f6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  p.sub { margin: 0 0 24px; color: #5b6478; text-transform: uppercase; letter-spacing: .12em; font-size: .8em; }
   .search { width: 100%; max-width: 760px; margin: 0 0 28px; }
   .search input {
     width: 100%; padding: 14px 18px; font: inherit; font-size: 1.05em;
@@ -705,7 +783,7 @@ function run() {
     li.style.setProperty('--accent', e.color);
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = e.pageTitle + ' · ' + e.product;
+    meta.textContent = [e.pageTitle, e.product, e.section].filter(Boolean).join(' · ');
     const link = document.createElement('a');
     link.href = e.page + '.html#' + e.anchor;
     link.textContent = e.text;

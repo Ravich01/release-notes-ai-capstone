@@ -6,65 +6,92 @@
 <title>Northwind ERP App - Northwind Admin Staff Module 26.12 Release Notes (In Draft)</title>
 <style>
   :root { --brand: #1d4ed8; --brand-dark: #1e3a8a; --ink: #0f172a; --muted: #64748b;
-          --card: #ffffff; --page: #eef2ff; --accent: #e0e7ff; }
+          --card: #ffffff; --page: #f1f5fb; --line: #e2e8f0; --accent: #e0e7ff;
+          --new: #15803d; --improve: #1d4ed8; --fixed: #b45309; --known: #be123c; --breaking: #7e22ce; --neutral: #475569; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--page); }
-  header { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 1.5rem 2rem; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+         background: radial-gradient(circle at top right, #dbe7ff, var(--page) 45%); }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: #fff;
+           padding: 1.6rem 2.2rem; background: linear-gradient(120deg, var(--brand-dark), var(--brand) 60%, #3b82f6);
+           box-shadow: 0 6px 20px rgba(30,58,138,.25); }
   header .app { font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; }
-  header .sub { opacity: .85; font-size: .9rem; margin-top: .2rem; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  header .status { font-size: 1.3rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-  main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
-  .card { background: var(--card); border-radius: 12px; box-shadow: 0 4px 18px rgba(15,23,42,.08); padding: 1.75rem 2rem; }
+  header .sub { opacity: .85; font-size: .8rem; margin-top: .25rem; text-transform: uppercase; letter-spacing: .14em; }
+  header .status { font-size: 1rem; font-weight: 700; white-space: nowrap; padding: .3rem .95rem; border-radius: 999px;
+                   background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); }
+  main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+  .card { background: var(--card); border-radius: 16px; box-shadow: 0 6px 24px rgba(15,23,42,.08); padding: 1.5rem 1.75rem; }
   h1 { font-size: 1.4rem; color: var(--brand-dark); margin: 0 0 1rem; }
-  h2 { font-size: 1.05rem; color: #fff; background: var(--brand); display: inline-block;
-       padding: .25rem .75rem; border-radius: 999px; margin: 1.5rem 0 .6rem; }
-  .release-info { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #dbe3f5; }
+  .release-info { margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(135deg, #ffffff, #eef4ff); }
   .release-info .intro { font-size: 1.05rem; margin: 0 0 .75rem; }
   .release-info dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
   .release-info dt { color: var(--muted); }
   .release-info dd { margin: 0; }
   .release-info h3 { color: var(--brand-dark); font-size: 1rem; margin: 1rem 0 .4rem; }
-  .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-  .release-info th, .release-info td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #dbe3f5; }
+  .release-info table { border-collapse: collapse; width: 100%; font-size: .95rem; background: #fff; border-radius: 8px; overflow: hidden; }
+  .release-info th, .release-info td { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid var(--line); }
   .release-info th { color: var(--brand-dark); }
-  .release-info { background: linear-gradient(135deg, #f8faff, #eef4ff); border: 1px solid #dbe3f5; border-radius: 10px; padding: 1.25rem 1.5rem; border-bottom: 1px solid #dbe3f5; }
-  .release-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0 1rem; }
-  .release-info .stat { background: #fff; border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(15,23,42,.06); border-top: 3px solid var(--brand); }
-  .release-info .stat .label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
-  .release-info .stat .value { display: block; color: var(--brand-dark); font-size: 1.3rem; margin-top: .2rem; }
-  .release-info table { background: #fff; border-radius: 8px; overflow: hidden; }
   .release-info thead th { background: var(--accent); }
   .release-info tbody tr:nth-child(even) td { background: #f8faff; }
-  .version-badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: .7rem .9rem; margin-bottom: .5rem; background: var(--accent); border-left: 4px solid var(--brand); border-radius: 6px; }
+  .release-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0 1rem; }
+  .release-info .stat { background: #fff; border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(15,23,42,.06); border-top: 3px solid var(--brand); }
+  .release-info .stat .label { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  .release-info .stat .value { display: block; color: var(--brand-dark); font-size: 1.3rem; margin-top: .2rem; }
   p.empty { color: var(--muted); font-style: italic; }
   /* Jira links open in a new tab. Make them easy to see on the item background. */
   a[target="_blank"] { color: #0b3d91; font-weight: 700; text-decoration: underline; white-space: nowrap; }
   a[target="_blank"]:hover { color: var(--brand-dark); background: #fff; border-radius: 3px; }
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 2rem 0; }
-  .toolbar { max-width: 820px; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; justify-content: flex-end; }
-  .toolbar button { background: var(--brand); color: #fff; border: 0; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; font: inherit; }
-  .toolbar button:hover { background: var(--brand-dark); }
-  .toolbar input { flex: 1; min-width: 180px; max-width: 320px; padding: .4rem .7rem; font: inherit;
-                   border: 1px solid #c9d2e3; border-radius: 6px; }
+  .toolbar { max-width: 900px; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
+  .toolbar button { background: #fff; color: var(--brand-dark); border: 1px solid #c7d2fe; border-radius: 999px; padding: .4rem 1rem; cursor: pointer; font: inherit; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .toolbar button:hover { background: var(--brand); color: #fff; }
+  .toolbar input { flex: 1; min-width: 180px; max-width: 320px; padding: .4rem .8rem; font: inherit;
+                   border: 1px solid #c9d2e3; border-radius: 999px; }
+  .toolbar input:focus { outline: 2px solid var(--brand); border-color: transparent; }
   .toolbar .count { margin-right: auto; align-self: center; color: var(--muted); font-size: .85rem; }
   .hidden { display: none !important; }
-  details { margin-bottom: 1rem; }
-  details + details { border-top: 1px solid #dbe3f5; padding-top: 1rem; }
-  summary { cursor: pointer; font-size: 1.2rem; font-weight: 700; color: var(--brand-dark); list-style: none; padding: .25rem 0; }
+  summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::before { content: "\25B8"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
+  summary::before { content: "\25B8"; display: inline-block; color: var(--brand); font-size: 1.25em; line-height: 1; transition: transform .15s; }
   details[open] > summary::before { transform: rotate(90deg); }
+  /* Chip: a count, shown at the right of a module or item group. */
+  .chip { margin-left: auto; min-width: 2rem; padding: .12rem .65rem; border-radius: 999px; text-align: center;
+          font-size: .8rem; color: #fff; background: var(--tone, var(--neutral)); }
+  .chip.big { background: var(--brand); font-size: .85rem; }
+  /* A module (product): one collapsible card, closed by default. */
+  details.module { margin: 0 0 1rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+                   box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  details.module > summary { display: flex; align-items: center; gap: .6rem; padding: .95rem 1.2rem; border-left: 6px solid var(--brand);
+                             background: linear-gradient(90deg, #f5f8ff, #ffffff); }
+  details.module > summary:hover { background: #eef4ff; }
+  details.module[open] > summary { border-bottom: 1px solid var(--line); }
+  details.module > .mbody { padding: .6rem 1rem 1rem; }
+  .mtitle { font-size: 1.1rem; font-weight: 700; color: var(--brand-dark); }
+  /* A group inside a module (What's New, Improvements, Fixed, ...): collapsible, closed by default. */
+  details.group { --tone: var(--neutral); margin: .6rem 0 0; background: #fbfcff; border: 1px solid var(--line);
+                  border-left: 5px solid var(--tone); border-radius: 10px; }
+  details.group.new { --tone: var(--new); }
+  details.group.improve { --tone: var(--improve); }
+  details.group.fixed { --tone: var(--fixed); }
+  details.group.known { --tone: var(--known); }
+  details.group.breaking { --tone: var(--breaking); }
+  details.group > summary { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; }
+  details.group > summary:hover { background: #f3f6ff; }
+  details.group > summary::before { color: var(--tone); }
+  details.group h2 { margin: 0; font-size: 1rem; color: var(--tone); }
+  details.group > ul, details.group > p { margin: 0; padding: 0 .9rem .85rem; }
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li { padding: .6rem .8rem; margin-bottom: .45rem; background: #fff; border: 1px solid var(--line);
+       border-left: 4px solid var(--tone, var(--brand)); border-radius: 8px; line-height: 1.5; }
+  li em { display: block; margin-top: .25rem; color: #9a3412; font-style: normal; font-size: .88em; }
   @media print {
     body { background: #fff; }
-    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--brand); box-shadow: none; }
+    header .status { border-color: var(--brand); }
     main { max-width: none; margin: 1rem 0; padding: 0; }
     .toolbar, footer { display: none; }
     .card { box-shadow: none; padding: 0; }
-    details, li { break-inside: avoid-page; }
-    h2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    details.module, details.group, li { break-inside: avoid-page; box-shadow: none; }
+    h2, .chip { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   }
   /* Bold only where the text has <b>. Headings, summaries, links and labels are normal weight. */
   body * { font-weight: 400 !important; }
@@ -88,10 +115,12 @@
     <button onclick="location.href='rnitems.html'">Home</button>
   </div>
   <div class="card">
-<details id="northwind-admin-staff-module-26-12-release-notes-in-draft">
-<summary>Northwind Admin Staff Module 26.12 Release Notes (In Draft)</summary>
-<h2>What&#x27;s New</h2>
-<ul>
+<details class="module" id="northwind-admin-staff-module-26-12-release-notes-in-draft">
+<summary><span class="mtitle">Northwind Admin Staff Module 26.12 Release Notes (In Draft)</span><span class="chip big">43 items</span></summary>
+<div class="mbody">
+<details class="group new" id="northwind-admin-staff-module-26-12-release-notes-in-draft-0">
+<summary><h2>What&#x27;s New</h2><span class="chip">11</span></summary>
+<ul class="items">
   <li>Added dark mode option in Settings. (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-7" target="_blank" rel="noopener">KAN-7</a>)</li>
   <li>Added dark mode option in admin system settings. (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-8" target="_blank" rel="noopener">KAN-8</a>)</li>
   <li>Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click. (System administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-86" target="_blank" rel="noopener">KAN-86</a>)</li>
@@ -104,8 +133,10 @@
   <li>System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (Security Admins, DevOps Leads). Action: Enable key rotation policies in Security &gt; Service Accounts. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-169" target="_blank" rel="noopener">KAN-169</a>)</li>
   <li>Automated SCIM Group-to-Role Synchronization. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-188" target="_blank" rel="noopener">KAN-188</a>)</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-admin-staff-module-26-12-release-notes-in-draft-1">
+<summary><h2>Improvements</h2><span class="chip">12</span></summary>
+<ul class="items">
   <li>Faster sign in on slow networks. (Mobile users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-9" target="_blank" rel="noopener">KAN-9</a>)</li>
   <li>Improved search relevance. (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-14" target="_blank" rel="noopener">KAN-14</a>)</li>
   <li>Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range. (Security administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-89" target="_blank" rel="noopener">KAN-89</a>)</li>
@@ -119,8 +150,10 @@
   <li>Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (Compliance Officers, Security Operations). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-170" target="_blank" rel="noopener">KAN-170</a>)</li>
   <li>Granular Session IP Binding for Privileged Roles. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-181" target="_blank" rel="noopener">KAN-181</a>)</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-admin-staff-module-26-12-release-notes-in-draft-2">
+<summary><h2>Fixed Issues</h2><span class="chip">7</span></summary>
+<ul class="items">
   <li>Fixed crash when exporting empty reports. (Analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-11" target="_blank" rel="noopener">KAN-11</a>)</li>
   <li>Fixed dashboard not saving preferences. (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-12" target="_blank" rel="noopener">KAN-12</a>)</li>
   <li>Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs. (IT administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-93" target="_blank" rel="noopener">KAN-93</a>)</li>
@@ -129,41 +162,58 @@
   <li>Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-124" target="_blank" rel="noopener">KAN-124</a>)</li>
   <li>Fixed an issue where nested identity provider groups took up to 30 minutes to propagate newly added members into downstream application role assignments. (System Admins, IT Operations). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-142" target="_blank" rel="noopener">KAN-142</a>)</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-admin-staff-module-26-12-release-notes-in-draft-3">
+<summary><h2>Known Issues</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Notifications may arrive up to 5 minutes late on Android. (Android users). Action: Check notification settings after update. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-13" target="_blank" rel="noopener">KAN-13</a>)</li>
   <li>Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers. (None). Action: Filter the permission matrix by department group before exporting. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-125" target="_blank" rel="noopener">KAN-125</a>)</li>
 </ul>
-<h2>Changes in Draft (Jira status: To Do)</h2>
-<h2>What&#x27;s New</h2>
-<ul>
+</details>
+<details class="group neutral" id="northwind-admin-staff-module-26-12-release-notes-in-draft-4">
+<summary><h2>Changes in Draft (Jira status: To Do)</h2><span class="chip">0</span></summary>
+
+</details>
+<details class="group new" id="northwind-admin-staff-module-26-12-release-notes-in-draft-5">
+<summary><h2>What&#x27;s New</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>System administrators can now set mandatory expiration lifespans on service account tokens and trigger automated email reminders to token owners 14 days prior to revocation. (C19, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-121" target="_blank" rel="noopener">KAN-121</a>, To Do). Action: Configure token policies in Security &gt; API Keys.</li>
   <li>Super administrators can now assign regional branch managers to manage user password resets, device enrollments, and group memberships strictly within their designated regional branch without exposing global tenant settings. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-139" target="_blank" rel="noopener">KAN-139</a>, To Do). Action: Define regional scopes in Admin &gt; Organizational Units.</li>
   <li>Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration. (C26, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-141" target="_blank" rel="noopener">KAN-141</a>, To Do). Action: Configure approval workflows in Security &gt; Privileged Access.</li>
   <li>System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-159" target="_blank" rel="noopener">KAN-159</a>, To Do). Action: Verify notification recipients in Security &gt; SSO Certificates.</li>
   <li>System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (C30, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-169" target="_blank" rel="noopener">KAN-169</a>, To Do). Action: Enable key rotation policies in Security &gt; Service Accounts.</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-admin-staff-module-26-12-release-notes-in-draft-6">
+<summary><h2>Improvements</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>System audit trails now record before-and-after values whenever privileged administrators modify user email addresses, tax IDs, or bank routing fields across master records. (C20, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-122" target="_blank" rel="noopener">KAN-122</a>, To Do). Action: None.</li>
   <li>HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-123" target="_blank" rel="noopener">KAN-123</a>, To Do). Action: None.</li>
   <li>Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-140" target="_blank" rel="noopener">KAN-140</a>, To Do). Action: None.</li>
   <li>The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-160" target="_blank" rel="noopener">KAN-160</a>, To Do). Action: None.</li>
   <li>Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (C31, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-170" target="_blank" rel="noopener">KAN-170</a>, To Do). Action: None.</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-admin-staff-module-26-12-release-notes-in-draft-7">
+<summary><h2>Fixed Issues</h2><span class="chip">1</span></summary>
+<ul class="items">
   <li>Fixed an issue where nested identity provider groups took up to 30 minutes to propagate newly added members into downstream application role assignments. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-142" target="_blank" rel="noopener">KAN-142</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details id="northwind-retail-module-26-12-release-notes-in-draft">
-<summary>Northwind Retail Module 26.12 Release Notes (In Draft)</summary>
-<h2>Breaking Changes</h2>
-<ul>
+</div>
+</details>
+<details class="module" id="northwind-retail-module-26-12-release-notes-in-draft">
+<summary><span class="mtitle">Northwind Retail Module 26.12 Release Notes (In Draft)</span><span class="chip big">34 items</span></summary>
+<div class="mbody">
+<details class="group breaking" id="northwind-retail-module-26-12-release-notes-in-draft-0">
+<summary><h2>Breaking Changes</h2><span class="chip">1</span></summary>
+<ul class="items">
   <li>Removed legacy v1 export API; use the v2 export endpoint instead. (Integration developers). Action: Migrate to v2 export endpoint before upgrading. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-15" target="_blank" rel="noopener">KAN-15</a>)</li>
 </ul>
-<h2>What&#x27;s New</h2>
-<ul>
+</details>
+<details class="group new" id="northwind-retail-module-26-12-release-notes-in-draft-1">
+<summary><h2>What&#x27;s New</h2><span class="chip">11</span></summary>
+<ul class="items">
   <li>Added scheduled exports. (Team admins). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-16" target="_blank" rel="noopener">KAN-16</a>)</li>
   <li>Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store. (Store associates). Action: Pair NFC card readers in POS Device Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-76" target="_blank" rel="noopener">KAN-76</a>)</li>
   <li>Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels. (Merchandisers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-78" target="_blank" rel="noopener">KAN-78</a>)</li>
@@ -176,8 +226,10 @@
   <li>Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (Sales Associates, Store Supervisors). Action: Pair fitting room beacons in Store Operations &gt; Floor Devices. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-171" target="_blank" rel="noopener">KAN-171</a>)</li>
   <li>Dynamic Curbside Arrival Geofencing. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-179" target="_blank" rel="noopener">KAN-179</a>)</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-retail-module-26-12-release-notes-in-draft-2">
+<summary><h2>Improvements</h2><span class="chip">7</span></summary>
+<ul class="items">
   <li>Sign in now remembers device for 30 days. (All users). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-18" target="_blank" rel="noopener">KAN-18</a>)</li>
   <li>End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift. (Store managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-82" target="_blank" rel="noopener">KAN-82</a>)</li>
   <li>Updated store transfer balancing rules to automatically redistribute slow-moving regional inventory to high-demand flagship locations. (Merchandisers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-97" target="_blank" rel="noopener">KAN-97</a>)</li>
@@ -186,8 +238,10 @@
   <li>When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (Store Associates, Inventory Leads). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-162" target="_blank" rel="noopener">KAN-162</a>)</li>
   <li>Real-Time Multi-Store Inventory Lookup at POS. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-180" target="_blank" rel="noopener">KAN-180</a>)</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-retail-module-26-12-release-notes-in-draft-3">
+<summary><h2>Fixed Issues</h2><span class="chip">6</span></summary>
+<ul class="items">
   <li>Fixed incorrect time zone on weekly reports. (Analysts). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-17" target="_blank" rel="noopener">KAN-17</a>)</li>
   <li>Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout. (Store associates). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-83" target="_blank" rel="noopener">KAN-83</a>)</li>
   <li>Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (Retail administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-85" target="_blank" rel="noopener">KAN-85</a>)</li>
@@ -195,33 +249,48 @@
   <li>Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout. (Store Associates, Cashiers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-129" target="_blank" rel="noopener">KAN-129</a>)</li>
   <li>Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-176" target="_blank" rel="noopener">KAN-176</a>)</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-retail-module-26-12-release-notes-in-draft-4">
+<summary><h2>Known Issues</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. (None). Action: Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-130" target="_blank" rel="noopener">KAN-130</a>)</li>
   <li>When a customer pays with two separate physical gift cards in a single transaction, the thermal receipt footer displays the remaining balance for only the second card. Workaround: Verify the first card balance via the POS balance inquiry shortcut. (Cashiers, Store Supervisors). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-146" target="_blank" rel="noopener">KAN-146</a>)</li>
 </ul>
-<h2>Changes in Draft (Jira status: To Do)</h2>
-<h2>What&#x27;s New</h2>
-<ul>
+</details>
+<details class="group neutral" id="northwind-retail-module-26-12-release-notes-in-draft-5">
+<summary><h2>Changes in Draft (Jira status: To Do)</h2><span class="chip">0</span></summary>
+
+</details>
+<details class="group new" id="northwind-retail-module-26-12-release-notes-in-draft-6">
+<summary><h2>What&#x27;s New</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>Store cashiers now submit end-of-shift till counts without viewing expected system totals beforehand, reducing reconciliation bias and automatically flagging variance discrepancies above regional thresholds. (C18, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-126" target="_blank" rel="noopener">KAN-126</a>, To Do). Action: Enable blind close mode in Store Settings &gt; Cash Management.</li>
   <li>Customers completing in-store checkouts can now scan a terminal QR code to receive an itemized digital receipt and automatically register serialized electronics for manufacturer warranty tracking without sharing personal email addresses at the counter. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-143" target="_blank" rel="noopener">KAN-143</a>, To Do). Action: Enable QR receipt prompts in POS Terminal Settings &gt; Customer Receipts.</li>
   <li>Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-145" target="_blank" rel="noopener">KAN-145</a>, To Do). Action: Enable transfer thresholds in Store Inventory &gt; Rebalancing.</li>
   <li>Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-161" target="_blank" rel="noopener">KAN-161</a>, To Do). Action: None.</li>
   <li>Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-171" target="_blank" rel="noopener">KAN-171</a>, To Do). Action: Pair fitting room beacons in Store Operations &gt; Floor Devices.</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-retail-module-26-12-release-notes-in-draft-7">
+<summary><h2>Improvements</h2><span class="chip">1</span></summary>
+<ul class="items">
   <li>Store fulfillment tablets now trigger an audible chime and pin customer order details to the top of the dispatch queue the moment a shopper enters the store parking geofence. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-144" target="_blank" rel="noopener">KAN-144</a>, To Do). Action: None.</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-retail-module-26-12-release-notes-in-draft-8">
+<summary><h2>Known Issues</h2><span class="chip">1</span></summary>
+<ul class="items">
   <li>When a customer pays with two separate physical gift cards in a single transaction, the thermal receipt footer displays the remaining balance for only the second card. Workaround: Verify the first card balance via the POS balance inquiry shortcut. (C26, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-146" target="_blank" rel="noopener">KAN-146</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details id="northwind-finance-module-26-12-release-notes-in-draft">
-<summary>Northwind Finance Module 26.12 Release Notes (In Draft)</summary>
-<h2>What&#x27;s New</h2>
-<ul>
+</div>
+</details>
+<details class="module" id="northwind-finance-module-26-12-release-notes-in-draft">
+<summary><span class="mtitle">Northwind Finance Module 26.12 Release Notes (In Draft)</span><span class="chip big">31 items</span></summary>
+<div class="mbody">
+<details class="group new" id="northwind-finance-module-26-12-release-notes-in-draft-0">
+<summary><h2>What&#x27;s New</h2><span class="chip">10</span></summary>
+<ul class="items">
   <li>Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals. (Accounts payable specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-19" target="_blank" rel="noopener">KAN-19</a>)</li>
   <li>Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements. (Treasury analysts). Action: Connect corporate bank feeds in Treasury Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-20" target="_blank" rel="noopener">KAN-20</a>)</li>
   <li>Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations. (Finance controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-22" target="_blank" rel="noopener">KAN-22</a>)</li>
@@ -233,51 +302,70 @@
   <li>Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (Senior Accountants, Controllers). Action: Enable auto-reversal flags in General Ledger &gt; Journal Templates. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-172" target="_blank" rel="noopener">KAN-172</a>)</li>
   <li>Automated Vendor W-9 &amp; Tax Certificate Expiration Tracking. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-182" target="_blank" rel="noopener">KAN-182</a>)</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-finance-module-26-12-release-notes-in-draft-1">
+<summary><h2>Improvements</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions. (Tax specialists). Action: Enable regional e-invoicing templates in Tax Configuration. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-25" target="_blank" rel="noopener">KAN-25</a>)</li>
   <li>Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings. (Staff accountants). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-28" target="_blank" rel="noopener">KAN-28</a>)</li>
   <li>Accounts payable clerks now receive inline warning badges on vendor bills whenever cumulative year-to-date payments approach statutory tax reporting thresholds. (Accounts Payable). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-132" target="_blank" rel="noopener">KAN-132</a>)</li>
   <li>Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view. (Treasury Managers, CFOs). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-150" target="_blank" rel="noopener">KAN-150</a>)</li>
   <li>The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions. (Treasury Analysts, Controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-173" target="_blank" rel="noopener">KAN-173</a>)</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-finance-module-26-12-release-notes-in-draft-2">
+<summary><h2>Fixed Issues</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports. (Accounts receivable specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-29" target="_blank" rel="noopener">KAN-29</a>)</li>
   <li>Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars. (Finance controllers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-32" target="_blank" rel="noopener">KAN-32</a>)</li>
   <li>Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal. (Accounts Payable). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-148" target="_blank" rel="noopener">KAN-148</a>)</li>
   <li>Resolved an issue where 12-month prepaid software subscription schedules left a $0.02 residual balance in the final recognition period. (General Ledger Accountants). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-164" target="_blank" rel="noopener">KAN-164</a>)</li>
   <li>Multi-Currency Credit Memo FX Rate Lock. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-183" target="_blank" rel="noopener">KAN-183</a>)</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-finance-module-26-12-release-notes-in-draft-3">
+<summary><h2>Known Issues</h2><span class="chip">1</span></summary>
+<ul class="items">
   <li>Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (Finance administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-33" target="_blank" rel="noopener">KAN-33</a>)</li>
 </ul>
-<h2>Changes in Draft (Jira status: To Do)</h2>
-<h2>What&#x27;s New</h2>
-<ul>
+</details>
+<details class="group neutral" id="northwind-finance-module-26-12-release-notes-in-draft-4">
+<summary><h2>Changes in Draft (Jira status: To Do)</h2><span class="chip">0</span></summary>
+
+</details>
+<details class="group new" id="northwind-finance-module-26-12-release-notes-in-draft-5">
+<summary><h2>What&#x27;s New</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>The consolidation engine now detects matching intercompany receivables and payables across subsidiary ledgers and generates draft elimination journal entries at month-end close. (C18, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-131" target="_blank" rel="noopener">KAN-131</a>, To Do). Action: Map intercompany account pairs in Accounting &gt; Consolidation Setup.</li>
   <li>Capitalized equipment purchases now automatically generate monthly straight-line or declining-balance depreciation journal entries upon asset activation and post directly to designated expense accounts. (C20, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-147" target="_blank" rel="noopener">KAN-147</a>, To Do). Action: Assign default asset class lifespans in Finance &gt; Fixed Assets.</li>
   <li>Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines. (C22, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-149" target="_blank" rel="noopener">KAN-149</a>, To Do). Action: Enable OCR matching in Expenses &gt; Card Feeds.</li>
   <li>The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-163" target="_blank" rel="noopener">KAN-163</a>, To Do). Action: Review jurisdiction alerts in Finance &gt; Tax Compliance.</li>
   <li>Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (C26, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-172" target="_blank" rel="noopener">KAN-172</a>, To Do). Action: Enable auto-reversal flags in General Ledger &gt; Journal Templates.</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-finance-module-26-12-release-notes-in-draft-6">
+<summary><h2>Improvements</h2><span class="chip">3</span></summary>
+<ul class="items">
   <li>Accounts payable clerks now receive inline warning badges on vendor bills whenever cumulative year-to-date payments approach statutory tax reporting thresholds. (C19, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-132" target="_blank" rel="noopener">KAN-132</a>, To Do). Action: None.</li>
   <li>Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-150" target="_blank" rel="noopener">KAN-150</a>, To Do). Action: None.</li>
   <li>The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-173" target="_blank" rel="noopener">KAN-173</a>, To Do). Action: None.</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-finance-module-26-12-release-notes-in-draft-7">
+<summary><h2>Fixed Issues</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal. (C21, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-148" target="_blank" rel="noopener">KAN-148</a>, To Do). Action: None.</li>
   <li>Resolved an issue where 12-month prepaid software subscription schedules left a $0.02 residual balance in the final recognition period. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-164" target="_blank" rel="noopener">KAN-164</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details id="northwind-customer-support-module-26-12-release-notes-in-draft">
-<summary>Northwind Customer Support Module 26.12 Release Notes (In Draft)</summary>
-<h2>What&#x27;s New</h2>
-<ul>
+</div>
+</details>
+<details class="module" id="northwind-customer-support-module-26-12-release-notes-in-draft">
+<summary><span class="mtitle">Northwind Customer Support Module 26.12 Release Notes (In Draft)</span><span class="chip big">34 items</span></summary>
+<div class="mbody">
+<details class="group new" id="northwind-customer-support-module-26-12-release-notes-in-draft-0">
+<summary><h2>What&#x27;s New</h2><span class="chip">9</span></summary>
+<ul class="items">
   <li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-73" target="_blank" rel="noopener">KAN-73</a>)</li>
   <li>Omnichannel Ticket Merge &amp; Split. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-111" target="_blank" rel="noopener">KAN-111</a>)</li>
   <li>During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click. (Support Agents, Knowledge Managers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-116" target="_blank" rel="noopener">KAN-116</a>)</li>
@@ -288,8 +376,10 @@
   <li>Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (Customer Success Managers, Senior Support Agents). Action: Configure health thresholds in Support &gt; Retention Alerts. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-174" target="_blank" rel="noopener">KAN-174</a>)</li>
   <li>Automated Sentiment-Driven Escalation Routing. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-184" target="_blank" rel="noopener">KAN-184</a>)</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-customer-support-module-26-12-release-notes-in-draft-1">
+<summary><h2>Improvements</h2><span class="chip">6</span></summary>
+<ul class="items">
   <li>Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-74" target="_blank" rel="noopener">KAN-74</a>)</li>
   <li>Live SLA Countdown Indicators. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-112" target="_blank" rel="noopener">KAN-112</a>)</li>
   <li>Canned Response Macro Variables. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-113" target="_blank" rel="noopener">KAN-113</a>)</li>
@@ -297,8 +387,10 @@
   <li>Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration. (Support Agents, Supervisors). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-134" target="_blank" rel="noopener">KAN-134</a>)</li>
   <li>Incoming email and chat replies expressing repeated frustration or urgent cancellation intent are now automatically flagged with a high-priority sentiment indicator for rapid supervisor review. (Support Supervisors, Senior Agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-152" target="_blank" rel="noopener">KAN-152</a>)</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-customer-support-module-26-12-release-notes-in-draft-2">
+<summary><h2>Fixed Issues</h2><span class="chip">7</span></summary>
+<ul class="items">
   <li>The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-46" target="_blank" rel="noopener">KAN-46</a>)</li>
   <li>Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session. (Support agents). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-103" target="_blank" rel="noopener">KAN-103</a>)</li>
   <li>CSAT Survey Link Expiration. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-114" target="_blank" rel="noopener">KAN-114</a>)</li>
@@ -307,39 +399,56 @@
   <li>Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-177" target="_blank" rel="noopener">KAN-177</a>)</li>
   <li>Custom SLA Holiday Calendar Override. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-185" target="_blank" rel="noopener">KAN-185</a>)</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-customer-support-module-26-12-release-notes-in-draft-3">
+<summary><h2>Known Issues</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Escalation Tier Routing. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-115" target="_blank" rel="noopener">KAN-115</a>)</li>
   <li>Running a bulk tag-removal macro on more than 500 closed tickets simultaneously leaves up to 10% of records unchanged until the search index refreshes. Workaround: Run bulk tag edits in batches of 200 tickets or fewer. (Support Supervisors). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-166" target="_blank" rel="noopener">KAN-166</a>)</li>
 </ul>
-<h2>Changes in Draft (Jira status: To Do)</h2>
-<h2>What&#x27;s New</h2>
-<ul>
+</details>
+<details class="group neutral" id="northwind-customer-support-module-26-12-release-notes-in-draft-4">
+<summary><h2>Changes in Draft (Jira status: To Do)</h2><span class="chip">0</span></summary>
+
+</details>
+<details class="group new" id="northwind-customer-support-module-26-12-release-notes-in-draft-5">
+<summary><h2>What&#x27;s New</h2><span class="chip">5</span></summary>
+<ul class="items">
   <li>Support agents can now merge duplicate customer inquiries from email, live chat, and social channels into a single chronological thread, or split multi-issue tickets into separate child cases without losing attachment history. (C23, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-133" target="_blank" rel="noopener">KAN-133</a>, To Do). Action: None.</li>
   <li>Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case. (C25, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-151" target="_blank" rel="noopener">KAN-151</a>, To Do). Action: Configure eligible return windows in Support &gt; Self-Service RMA.</li>
   <li>Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (C27, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-153" target="_blank" rel="noopener">KAN-153</a>, To Do). Action: Enable co-browsing permissions in Support &gt; Channel Settings.</li>
   <li>Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (C29, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-165" target="_blank" rel="noopener">KAN-165</a>, To Do). Action: Enable call transcription in Support &gt; Voice Channels.</li>
   <li>Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (C31, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-174" target="_blank" rel="noopener">KAN-174</a>, To Do). Action: Configure health thresholds in Support &gt; Retention Alerts.</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-customer-support-module-26-12-release-notes-in-draft-6">
+<summary><h2>Improvements</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration. (C24, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-134" target="_blank" rel="noopener">KAN-134</a>, To Do). Action: None.</li>
   <li>Incoming email and chat replies expressing repeated frustration or urgent cancellation intent are now automatically flagged with a high-priority sentiment indicator for rapid supervisor review. (C26, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-152" target="_blank" rel="noopener">KAN-152</a>, To Do). Action: None.</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-customer-support-module-26-12-release-notes-in-draft-7">
+<summary><h2>Fixed Issues</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session. (C14, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-103" target="_blank" rel="noopener">KAN-103</a>, To Do). Action: None.</li>
   <li>Resolved an issue where regional public holidays configured in the support schedule were ignored when calculating automated out-of-office email replies. (C28, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-154" target="_blank" rel="noopener">KAN-154</a>, To Do). Action: None.</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-customer-support-module-26-12-release-notes-in-draft-8">
+<summary><h2>Known Issues</h2><span class="chip">1</span></summary>
+<ul class="items">
   <li>Running a bulk tag-removal macro on more than 500 closed tickets simultaneously leaves up to 10% of records unchanged until the search index refreshes. Workaround: Run bulk tag edits in batches of 200 tickets or fewer. (C30, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-166" target="_blank" rel="noopener">KAN-166</a>, To Do). Action: None.</li>
 </ul>
 </details>
-<details id="northwind-supply-chain-module-26-12-release-notes-in-draft">
-<summary>Northwind Supply Chain Module 26.12 Release Notes (In Draft)</summary>
-<h2>What&#x27;s New</h2>
-<ul>
+</div>
+</details>
+<details class="module" id="northwind-supply-chain-module-26-12-release-notes-in-draft">
+<summary><span class="mtitle">Northwind Supply Chain Module 26.12 Release Notes (In Draft)</span><span class="chip big">49 items</span></summary>
+<div class="mbody">
+<details class="group new" id="northwind-supply-chain-module-26-12-release-notes-in-draft-0">
+<summary><h2>What&#x27;s New</h2><span class="chip">15</span></summary>
+<ul class="items">
   <li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours. (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-58" target="_blank" rel="noopener">KAN-58</a>)</li>
   <li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies. (Procurement specialists). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-59" target="_blank" rel="noopener">KAN-59</a>)</li>
   <li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch. (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-60" target="_blank" rel="noopener">KAN-60</a>)</li>
@@ -356,8 +465,10 @@
   <li>Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (Global Logistics Managers, Import Planners). Action: Enable port risk alerts in Transportation &gt; Ocean Visibility. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-175" target="_blank" rel="noopener">KAN-175</a>)</li>
   <li>Automated carrier detention and demurrage fee auditing validates invoiced waiting charges against GPS gate-in and gate-out timestamps before approval. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-186" target="_blank" rel="noopener">KAN-186</a>)</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-supply-chain-module-26-12-release-notes-in-draft-1">
+<summary><h2>Improvements</h2><span class="chip">13</span></summary>
+<ul class="items">
   <li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes. (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-51" target="_blank" rel="noopener">KAN-51</a>)</li>
   <li>Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints. (Logistics coordinators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-53" target="_blank" rel="noopener">KAN-53</a>)</li>
   <li>The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds. (Quality assurance teams). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-61" target="_blank" rel="noopener">KAN-61</a>)</li>
@@ -372,8 +483,10 @@
   <li>Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers. (Warehouse Operators). Action: Update handheld app to v4.2. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-136" target="_blank" rel="noopener">KAN-136</a>)</li>
   <li>Outbound load planning now calculates three-dimensional pallet stacking volume across multi-stop delivery routes to maximize trailer cube utilization and reduce partial truckload shipments. (Transportation Planners, Dispatchers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-158" target="_blank" rel="noopener">KAN-158</a>)</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-supply-chain-module-26-12-release-notes-in-draft-2">
+<summary><h2>Fixed Issues</h2><span class="chip">9</span></summary>
+<ul class="items">
   <li>Resolved EDI 856 parsing failures, due to which you can now have alphanumeric prefixes in supplier tracking numbers. (Supply chain administrators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-55" target="_blank" rel="noopener">KAN-55</a>)</li>
   <li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled. (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-56" target="_blank" rel="noopener">KAN-56</a>)</li>
   <li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule. (Warehouse operators). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-66" target="_blank" rel="noopener">KAN-66</a>)</li>
@@ -384,31 +497,44 @@
   <li>Fixed an issue where canceled purchase orders were inadvertently included in vendor on-time delivery metrics, artificially skewing supplier scorecard lead-time averages. (Procurement Specialists, Buyers). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-156" target="_blank" rel="noopener">KAN-156</a>)</li>
   <li>Fixed a validation bug that allowed receiving clerks to confirm inbound pallet quantities exceeding the open purchase order line tolerance without supervisor override. (Receiving Clerks, Warehouse Supervisors). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-168" target="_blank" rel="noopener">KAN-168</a>)</li>
 </ul>
-<h2>Known Issues</h2>
-<ul>
+</details>
+<details class="group known" id="northwind-supply-chain-module-26-12-release-notes-in-draft-3">
+<summary><h2>Known Issues</h2><span class="chip">4</span></summary>
+<ul class="items">
   <li>Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (Inventory planners). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-71" target="_blank" rel="noopener">KAN-71</a>)</li>
   <li>Backorder Allocation Queue. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-110" target="_blank" rel="noopener">KAN-110</a>)</li>
   <li>When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (None). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-178" target="_blank" rel="noopener">KAN-178</a>)</li>
   <li>Fixed partial pallet label reprint sequences that duplicated master serial shipping container codes (SSCC) when reprinting damaged thermal labels. (None). Action: None. (<a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-187" target="_blank" rel="noopener">KAN-187</a>)</li>
 </ul>
-<h2>Changes in Draft (Jira status: To Do)</h2>
-<h2>What&#x27;s New</h2>
-<ul>
+</details>
+<details class="group neutral" id="northwind-supply-chain-module-26-12-release-notes-in-draft-4">
+<summary><h2>Changes in Draft (Jira status: To Do)</h2><span class="chip">0</span></summary>
+
+</details>
+<details class="group new" id="northwind-supply-chain-module-26-12-release-notes-in-draft-5">
+<summary><h2>What&#x27;s New</h2><span class="chip">4</span></summary>
+<ul class="items">
   <li>The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in Shipping Preferences. (C37, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-135" target="_blank" rel="noopener">KAN-135</a>, To Do). Action: Set carrier priority rules in Shipping Preferences.</li>
   <li>Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock. (C39, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-155" target="_blank" rel="noopener">KAN-155</a>, To Do). Action: Enable FEFO rules on tracked item categories in Inventory &gt; Lot Controls.</li>
   <li>Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores. (C41, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-157" target="_blank" rel="noopener">KAN-157</a>, To Do). Action: Set inspection percentages in Procurement &gt; Vendor Quality.</li>
   <li>Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (C45, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-175" target="_blank" rel="noopener">KAN-175</a>, To Do). Action: Enable port risk alerts in Transportation &gt; Ocean Visibility.</li>
 </ul>
-<h2>Improvements</h2>
-<ul>
+</details>
+<details class="group improve" id="northwind-supply-chain-module-26-12-release-notes-in-draft-6">
+<summary><h2>Improvements</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers. (C38, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-136" target="_blank" rel="noopener">KAN-136</a>, To Do). Action: Update handheld app to v4.2.</li>
   <li>Outbound load planning now calculates three-dimensional pallet stacking volume across multi-stop delivery routes to maximize trailer cube utilization and reduce partial truckload shipments. (C42, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-158" target="_blank" rel="noopener">KAN-158</a>, To Do). Action: None.</li>
 </ul>
-<h2>Fixed Issues</h2>
-<ul>
+</details>
+<details class="group fixed" id="northwind-supply-chain-module-26-12-release-notes-in-draft-7">
+<summary><h2>Fixed Issues</h2><span class="chip">2</span></summary>
+<ul class="items">
   <li>Fixed an issue where canceled purchase orders were inadvertently included in vendor on-time delivery metrics, artificially skewing supplier scorecard lead-time averages. (C40, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-156" target="_blank" rel="noopener">KAN-156</a>, To Do). Action: None.</li>
   <li>Fixed a validation bug that allowed receiving clerks to confirm inbound pallet quantities exceeding the open purchase order line tolerance without supervisor override. (C44, <a href="https://ravi-chandran-iyer.atlassian.net/jira/browse/KAN-168" target="_blank" rel="noopener">KAN-168</a>, To Do). Action: None.</li>
 </ul>
+</details>
+</div>
 </details>
   </div>
   <footer>Northwind ERP App release notes</footer>
@@ -418,11 +544,13 @@ function setAll(open) {
   document.querySelectorAll('details').forEach(d => d.open = open);
 }
 if (new URLSearchParams(location.search).has('print')) setAll(true);
-// Opened from a search result: open that product section and scroll to it.
+// Opened from a search result: open the module and group that hold the item, and scroll to them.
 if (location.hash) {
   const target = document.getElementById(location.hash.slice(1));
-  if (target && target.tagName === 'DETAILS') {
-    target.open = true;
+  if (target) {
+    for (let el = target; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
     target.scrollIntoView();
   }
 }
@@ -432,28 +560,18 @@ const pageCount = document.getElementById('page-count');
 pageSearch.addEventListener('input', () => {
   const words = pageSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const searching = words.length > 0;
-  let total = 0;
-  document.querySelectorAll('details').forEach(section => {
-    let shown = 0;
-    section.querySelectorAll('li').forEach(li => {
-      const text = li.textContent.toLowerCase();
-      const match = words.every(w => text.includes(w));
-      li.classList.toggle('hidden', searching && !match);
-      if (match) shown++;
-    });
-    section.querySelectorAll('h2').forEach(heading => {
-      let el = heading.nextElementSibling;
-      let any = false;
-      while (el && el.tagName !== 'H2') {
-        if (el.tagName === 'UL' && el.querySelector('li:not(.hidden)')) any = true;
-        el = el.nextElementSibling;
-      }
-      heading.classList.toggle('hidden', searching && !any);
-    });
-    section.classList.toggle('hidden', searching && shown === 0);
-    if (searching && shown > 0) section.open = true;
-    total += shown;
+  document.querySelectorAll('li').forEach(li => {
+    const text = li.textContent.toLowerCase();
+    li.classList.toggle('hidden', searching && !words.every(w => text.includes(w)));
   });
+  // Innermost first: a group is judged before the module that holds it. A block with no
+  // matching item is hidden; while searching, the blocks with matches are opened.
+  Array.from(document.querySelectorAll('details')).reverse().forEach(block => {
+    const shown = block.querySelectorAll('li:not(.hidden)').length;
+    block.classList.toggle('hidden', searching && shown === 0);
+    if (searching && shown > 0) block.open = true;
+  });
+  const total = document.querySelectorAll('li:not(.hidden)').length;
   pageCount.textContent = searching ? total + (total === 1 ? ' match' : ' matches') : '';
 });
 </script>

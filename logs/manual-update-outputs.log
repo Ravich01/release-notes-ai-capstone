@@ -995,3 +995,10 @@ smefeedback: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-13T05:53:56Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 1 new
+  sample-3 C11 KAN-29 - Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports.
+review: 0 new
+draft: 0 new
+
