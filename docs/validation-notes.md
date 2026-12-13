@@ -2,7 +2,7 @@
 
 ## Scope
 
-These notes cover the starter pack's pipeline and validator on the two synthetic samples (Northwind App v2.4 and v2.5). They describe what was tested, what was observed, and what the scores do and do not mean. They do not claim that the release notes are factually correct.
+These notes cover the starter pack's pipeline and validator on the two synthetic samples (Northwind ERP App v2.4 and v2.5). They describe what was tested, what was observed, and what the scores do and do not mean. They do not claim that the release notes are factually correct.
 
 ## Method
 

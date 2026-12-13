@@ -973,3 +973,18 @@ smefeedback: 0 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-13T03:46:18Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 2 new
+  sample-1 C11 KAN-88 - Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy.
+  sample-5 C17 KAN-64 - Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs.
+draft: 0 new
+
+=== 2026-12-13T03:53:18Z update-outputs (manual) ===
+completed: 1 new
+  sample-5 C20 KAN-67 - Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD.
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+

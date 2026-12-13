@@ -525,7 +525,7 @@
   "desc_summary": "AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue",
   "desc_type": "feature",
   "heading": "AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue",
-  "desc": "Summary: AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue\n\nRelease change C1 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: feature\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue\n\nRelease change C1 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: feature\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -536,7 +536,7 @@
   "desc_summary": "Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline",
   "desc_type": "feature",
   "heading": "Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline",
-  "desc": "Summary: Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline\n\nRelease change C2 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: feature\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline\n\nRelease change C2 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: feature\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -547,7 +547,7 @@
   "desc_summary": "New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket",
   "desc_type": "feature",
   "heading": "New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket",
-  "desc": "Summary: New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket\n\nRelease change C3 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: feature\n* Audience: Support administrators\n* Action required: Enable the Knowledge Base widget in Portal Settings\n\n"
+  "desc": "Summary: New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket\n\nRelease change C3 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: feature\n* Audience: Support administrators\n* Action required: Enable the Knowledge Base widget in Portal Settings\n\n"
  },
  {
   "sample": "sample-4",
@@ -558,7 +558,7 @@
   "desc_summary": "SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply",
   "desc_type": "improvement",
   "heading": "SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply",
-  "desc": "Summary: SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply\n\nRelease change C4 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply\n\nRelease change C4 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -569,7 +569,7 @@
   "desc_summary": "Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours",
   "desc_type": "improvement",
   "heading": "Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours",
-  "desc": "Summary: Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours\n\nRelease change C5 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours\n\nRelease change C5 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -580,7 +580,7 @@
   "desc_summary": "CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure",
   "desc_type": "improvement",
   "heading": "CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure",
-  "desc": "Summary: CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure\n\nRelease change C6 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support administrators\n* Action required: Configure the CSAT delay timer in Notification Settings\n\n"
+  "desc": "Summary: CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure\n\nRelease change C6 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support administrators\n* Action required: Configure the CSAT delay timer in Notification Settings\n\n"
  },
  {
   "sample": "sample-4",
@@ -591,7 +591,7 @@
   "desc_summary": "Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously",
   "desc_type": "improvement",
   "heading": "Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously",
-  "desc": "Summary: Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously\n\nRelease change C7 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously\n\nRelease change C7 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: improvement\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -602,7 +602,7 @@
   "desc_summary": "Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients",
   "desc_type": "fix",
   "heading": "Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients",
-  "desc": "Summary: Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients\n\nRelease change C8 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: fix\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients\n\nRelease change C8 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: fix\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -613,7 +613,7 @@
   "desc_summary": "Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues",
   "desc_type": "fix",
   "heading": "Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues",
-  "desc": "Summary: Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues\n\nRelease change C9 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: fix\n* Audience: Support administrators\n* Action required: None\n\n"
+  "desc": "Summary: Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues\n\nRelease change C9 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: fix\n* Audience: Support administrators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -624,7 +624,7 @@
   "desc_summary": "Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records",
   "desc_type": "fix",
   "heading": "Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records",
-  "desc": "Summary: Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records\n\nRelease change C10 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: fix\n* Audience: Support agents\n* Action required: None\n\n"
+  "desc": "Summary: Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records\n\nRelease change C10 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: fix\n* Audience: Support agents\n* Action required: None\n\n"
  },
  {
   "sample": "sample-4",
@@ -657,7 +657,7 @@
   "desc_summary": "Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan",
   "desc_type": "feature",
   "heading": "Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan",
-  "desc": "Summary: Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan\n\nRelease change C1 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: feature\n* Audience: Logistics coordinators\n* Action required: None\n\n"
+  "desc": "Summary: Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan\n\nRelease change C1 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: feature\n* Audience: Logistics coordinators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -668,7 +668,7 @@
   "desc_summary": "Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers",
   "desc_type": "feature",
   "heading": "Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers",
-  "desc": "Summary: Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers\n\nRelease change C2 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: feature\n* Audience: Procurement specialists\n* Action required: None\n\n"
+  "desc": "Summary: Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers\n\nRelease change C2 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: feature\n* Audience: Procurement specialists\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -679,7 +679,7 @@
   "desc_summary": "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim",
   "desc_type": "feature",
   "heading": "Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim",
-  "desc": "Summary: Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim\n\nRelease change C3 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: feature\n* Audience: Warehouse operators\n* Action required: Configure default carrier return accounts in Warehouse Settings\n\n"
+  "desc": "Summary: Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim\n\nRelease change C3 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: feature\n* Audience: Warehouse operators\n* Action required: Configure default carrier return accounts in Warehouse Settings\n\n"
  },
  {
   "sample": "sample-5",
@@ -690,7 +690,7 @@
   "desc_summary": "Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs",
   "desc_type": "improvement",
   "heading": "Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs",
-  "desc": "Summary: Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs\n\nRelease change C4 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Warehouse operators\n* Action required: None\n\n"
+  "desc": "Summary: Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs\n\nRelease change C4 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Warehouse operators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -701,7 +701,7 @@
   "desc_summary": "Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes",
   "desc_type": "improvement",
   "heading": "Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes",
-  "desc": "Summary: Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes\n\nRelease change C5 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Inventory planners\n* Action required: Review and update lead-time buffers in Inventory Rules\n\n"
+  "desc": "Summary: Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes\n\nRelease change C5 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Inventory planners\n* Action required: Review and update lead-time buffers in Inventory Rules\n\n"
  },
  {
   "sample": "sample-5",
@@ -712,7 +712,7 @@
   "desc_summary": "Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates",
   "desc_type": "improvement",
   "heading": "Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates",
-  "desc": "Summary: Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates\n\nRelease change C6 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n"
+  "desc": "Summary: Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates\n\nRelease change C6 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -723,7 +723,7 @@
   "desc_summary": "Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints",
   "desc_type": "improvement",
   "heading": "Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints",
-  "desc": "Summary: Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints\n\nRelease change C7 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n"
+  "desc": "Summary: Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints\n\nRelease change C7 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -734,7 +734,7 @@
   "desc_summary": "Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal",
   "desc_type": "fix",
   "heading": "Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal",
-  "desc": "Summary: Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal\n\nRelease change C8 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: fix\n* Audience: Logistics coordinators\n* Action required: None\n\n"
+  "desc": "Summary: Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal\n\nRelease change C8 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: fix\n* Audience: Logistics coordinators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -745,7 +745,7 @@
   "desc_summary": "Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes",
   "desc_type": "fix",
   "heading": "Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes",
-  "desc": "Summary: Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes\n\nRelease change C9 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: fix\n* Audience: Supply chain administrators\n* Action required: None\n\n"
+  "desc": "Summary: Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes\n\nRelease change C9 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: fix\n* Audience: Supply chain administrators\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",
@@ -756,7 +756,7 @@
   "desc_summary": "Fixed inventory allocation locks that remained active after a backordered transfer request was canceled",
   "desc_type": "fix",
   "heading": "Fixed inventory allocation locks that remained active after a backordered transfer request was canceled",
-  "desc": "Summary: Fixed inventory allocation locks that remained active after a backordered transfer request was canceled\n\nRelease change C10 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: fix\n* Audience: Inventory planners\n* Action required: None\n\n"
+  "desc": "Summary: Fixed inventory allocation locks that remained active after a backordered transfer request was canceled\n\nRelease change C10 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: fix\n* Audience: Inventory planners\n* Action required: None\n\n"
  },
  {
   "sample": "sample-5",

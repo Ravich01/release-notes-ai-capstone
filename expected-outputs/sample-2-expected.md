@@ -1,4 +1,4 @@
-# Northwind App 2.5 Release Notes 
+# Northwind ERP App 2.5 Release Notes 
 
 ## Breaking Changes
 - Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.

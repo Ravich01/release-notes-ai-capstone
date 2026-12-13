@@ -577,7 +577,7 @@
   },
   "KAN-37": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue.\n\nRelease change C1 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue.\n\nRelease change C1 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -586,7 +586,7 @@
   },
   "KAN-38": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline.\n\nRelease change C2 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline.\n\nRelease change C2 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -595,7 +595,7 @@
   },
   "KAN-39": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket.\n\nRelease change C3 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support administrators\n* Action required: Enable the Knowledge Base widget in Portal Settings\n\n",
+    "description": "Summary: New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket.\n\nRelease change C3 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support administrators\n* Action required: Enable the Knowledge Base widget in Portal Settings\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -604,7 +604,7 @@
   },
   "KAN-40": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply.\n\nRelease change C4 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply.\n\nRelease change C4 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -613,7 +613,7 @@
   },
   "KAN-41": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours.\n\nRelease change C5 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours.\n\nRelease change C5 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -622,7 +622,7 @@
   },
   "KAN-42": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure.\n\nRelease change C6 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support administrators\n* Action required: Configure the CSAT delay timer in Notification Settings\n\n",
+    "description": "Summary: CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure.\n\nRelease change C6 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support administrators\n* Action required: Configure the CSAT delay timer in Notification Settings\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -631,7 +631,7 @@
   },
   "KAN-43": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously.\n\nRelease change C7 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously.\n\nRelease change C7 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -640,7 +640,7 @@
   },
   "KAN-44": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients.\n\nRelease change C8 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients.\n\nRelease change C8 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -649,7 +649,7 @@
   },
   "KAN-45": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues.\n\nRelease change C9 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support administrators\n* Action required: None\n\n",
+    "description": "Summary: Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues.\n\nRelease change C9 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support administrators\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -658,7 +658,7 @@
   },
   "KAN-46": {
     "updated": "2026-12-11T20:33+0530",
-    "description": "Summary: The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records has been resolved.\n\nRelease change C10 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support agents\n* Action required: None\n\nrephrase=true",
+    "description": "Summary: The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records has been resolved.\n\nRelease change C10 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support agents\n* Action required: None\n\nrephrase=true",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -685,7 +685,7 @@
   },
   "KAN-102": {
     "updated": "2026-12-11T10:45+0530",
-    "description": "Summary: Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion.\n\nRelease change C13 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: Added automated post-call transcript summarization that populates CRM case notes and follow-up action items within 10 seconds of call completion.\n\nRelease change C13 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -694,7 +694,7 @@
   },
   "KAN-103": {
     "updated": "2026-12-11T10:19+0530",
-    "description": "Summary: Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session.\n\nRelease change C14 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support agents\n* Action required: None\n\n",
+    "description": "Summary: Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session.\n\nRelease change C14 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Support agents\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -703,7 +703,7 @@
   },
   "KAN-111": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Omnichannel Ticket Merge & Split.\n\nRelease change C15 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Omnichannel Ticket Merge & Split.\n\nRelease change C15 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: New feature\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -712,7 +712,7 @@
   },
   "KAN-112": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Live SLA Countdown Indicators.\n\nRelease change C16 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Live SLA Countdown Indicators.\n\nRelease change C16 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -721,7 +721,7 @@
   },
   "KAN-113": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Canned Response Macro Variables.\n\nRelease change C17 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Canned Response Macro Variables.\n\nRelease change C17 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Improvement\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -730,7 +730,7 @@
   },
   "KAN-114": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: CSAT Survey Link Expiration.\n\nRelease change C18 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: CSAT Survey Link Expiration.\n\nRelease change C18 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -739,7 +739,7 @@
   },
   "KAN-115": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Escalation Tier Routing.\n\nRelease change C19 (sample-4, Northwind App - Customer Support 8.3.0)\n\n* Type: Known issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Escalation Tier Routing.\n\nRelease change C19 (sample-4, Northwind ERP App - Customer Support 8.3.0)\n\n* Type: Known issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "known_issue",
       "confidence": "high",
@@ -793,7 +793,7 @@
   },
   "KAN-47": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan.\n\nRelease change C1 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Logistics coordinators\n* Action required: None\n\n",
+    "description": "Summary: Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan.\n\nRelease change C1 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Logistics coordinators\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -802,7 +802,7 @@
   },
   "KAN-48": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers.\n\nRelease change C2 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Procurement specialists\n* Action required: None\n\n",
+    "description": "Summary: Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers.\n\nRelease change C2 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Procurement specialists\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -811,7 +811,7 @@
   },
   "KAN-49": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim.\n\nRelease change C3 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Warehouse operators\n* Action required: Configure default carrier return accounts in Warehouse Settings\n\n",
+    "description": "Summary: Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim.\n\nRelease change C3 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Warehouse operators\n* Action required: Configure default carrier return accounts in Warehouse Settings\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -820,7 +820,7 @@
   },
   "KAN-50": {
     "updated": "2026-12-08T16:05+0530",
-    "description": "Summary: Introducing the Purchase order discrepancy resolver to highlight quantity and unit-price mismatches between ASN manifests and warehouse receiving logs.\n\nRelease change C4 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: New Feature\n* Audience: Warehouse operators\n* Action required: None\n\n",
+    "description": "Summary: Introducing the Purchase order discrepancy resolver to highlight quantity and unit-price mismatches between ASN manifests and warehouse receiving logs.\n\nRelease change C4 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: New Feature\n* Audience: Warehouse operators\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -838,7 +838,7 @@
   },
   "KAN-52": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates.\n\nRelease change C6 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n",
+    "description": "Summary: Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates.\n\nRelease change C6 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -847,7 +847,7 @@
   },
   "KAN-53": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints.\n\nRelease change C7 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n",
+    "description": "Summary: Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints.\n\nRelease change C7 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Logistics coordinators\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -856,7 +856,7 @@
   },
   "KAN-54": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal.\n\nRelease change C8 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Logistics coordinators\n* Action required: None\n\n",
+    "description": "Summary: Fixed an issue where split shipments across multiple containers showed partial fulfilment as closed in the vendor portal.\n\nRelease change C8 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Logistics coordinators\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -1027,7 +1027,7 @@
   },
   "KAN-99": {
     "updated": "2026-12-11T10:19+0530",
-    "description": "Summary: Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit.\n\nRelease change C27 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Logistics coordinators\n* Action required: None\n\n",
+    "description": "Summary: Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit.\n\nRelease change C27 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Logistics coordinators\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -1036,7 +1036,7 @@
   },
   "KAN-100": {
     "updated": "2026-12-11T10:19+0530",
-    "description": "Summary: Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance.\n\nRelease change C28 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Procurement specialists\n* Action required: None\n\n",
+    "description": "Summary: Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance.\n\nRelease change C28 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Procurement specialists\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -1045,7 +1045,7 @@
   },
   "KAN-101": {
     "updated": "2026-12-11T10:19+0530",
-    "description": "Summary: Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests.\n\nRelease change C29 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Warehouse operators\n* Action required: None\n\n",
+    "description": "Summary: Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests.\n\nRelease change C29 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Warehouse operators\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -1054,7 +1054,7 @@
   },
   "KAN-106": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Automated Carrier Rate Shopping.\n\nRelease change C30 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Automated Carrier Rate Shopping.\n\nRelease change C30 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -1063,7 +1063,7 @@
   },
   "KAN-107": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Predictive Low-Stock Reorder Alerts.\n\nRelease change C31 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Predictive Low-Stock Reorder Alerts.\n\nRelease change C31 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: New feature\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "feature",
       "confidence": "high",
@@ -1072,7 +1072,7 @@
   },
   "KAN-108": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Warehouse Bin-Location Barcode Scanning.\n\nRelease change C32 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Warehouse Bin-Location Barcode Scanning.\n\nRelease change C32 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Improvement\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "improvement",
       "confidence": "high",
@@ -1081,7 +1081,7 @@
   },
   "KAN-109": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Split-Shipment Customs Invoice Totals.\n\nRelease change C33 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Split-Shipment Customs Invoice Totals.\n\nRelease change C33 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Fixed issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "fix",
       "confidence": "high",
@@ -1090,7 +1090,7 @@
   },
   "KAN-110": {
     "updated": "2026-12-11T16:12+0530",
-    "description": "Summary: Backorder Allocation Queue.\n\nRelease change C34 (sample-5, Northwind App - Supply Chain Support 8.3.0)\n\n* Type: Known issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
+    "description": "Summary: Backorder Allocation Queue.\n\nRelease change C34 (sample-5, Northwind ERP App - Supply Chain Support 8.3.0)\n\n* Type: Known issue\n* Audience: Not given in inputbase\n* Action required: None\n\n",
     "types": {
       "type": "known_issue",
       "confidence": "high",

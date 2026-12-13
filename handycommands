@@ -1,7 +1,9 @@
 
 bash src/update-outputs.sh
-bash src/update-outputs.sh --existing-only
-bash src/update-outputs.sh --new-only
+bash src/update-outputs.sh --existing-only for updating jira tickets
+bash src/update-outputs.sh --new-only for creating new tickets
+
+git push origin docs/readme-use-python:master for pushing livecomplete.html publicly
 
 # Add Confluence items only. Ask Claude: "add confluence items": read page 1310956 (2612rnitems) into rag/confluence-2612rnitems.md, ingest that file, then create Jira tickets for the new changes (release-notes-updater, Apply fixes and Create missing tickets, only those IDs).
 bash src/update-outputs.sh --confluence

@@ -77,8 +77,8 @@ Each release-note item belongs to one product module, and each module maps to on
 | Admin staff | `sample-1` | Northwind Admin staff App | `KAN-4` |
 | Retail | `sample-2` | Northwind Retail App | `KAN-5` |
 | Finance | `sample-3` | Northwind Finance App | `KAN-6` |
-| Customer Support | `sample-4` | Northwind App - Customer Support | `KAN-34` |
-| Supply Chain | `sample-5` | Northwind App - Supply Chain Support | `KAN-36` |
+| Customer Support | `sample-4` | Northwind ERP App - Customer Support | `KAN-34` |
+| Supply Chain | `sample-5` | Northwind ERP App - Supply Chain Support | `KAN-36` |
 
 > **Note:** An item whose module does not match one of these five values is reported and excluded. The application does not guess the module.
 

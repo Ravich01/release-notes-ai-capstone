@@ -216,7 +216,7 @@
       "unmapped": []
     }
   },
-  "lastChecked": "2026-12-12T16:46:02Z",
+  "lastChecked": "2026-12-13T03:42:49Z",
   "missing": [],
   "statuses": {
     "KAN-7": "SMEFeedback",
@@ -273,10 +273,10 @@
     "KAN-61": "Review",
     "KAN-62": "Review",
     "KAN-63": "Review",
-    "KAN-64": "Completed",
+    "KAN-64": "Review",
     "KAN-65": "Review",
     "KAN-66": "Review",
-    "KAN-67": "SMEFeedback",
+    "KAN-67": "Completed",
     "KAN-68": "SMEFeedback",
     "KAN-69": "Review",
     "KAN-70": "SMEFeedback",
@@ -296,7 +296,7 @@
     "KAN-85": "Review",
     "KAN-86": "SMEFeedback",
     "KAN-87": "Review",
-    "KAN-88": "Completed",
+    "KAN-88": "Review",
     "KAN-89": "Review",
     "KAN-90": "Review",
     "KAN-91": "Review",

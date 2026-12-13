@@ -17,7 +17,7 @@ class InputbaseIngestionTests(unittest.TestCase):
     def test_module_matching_rejects_ambiguous_names(self):
         self.assertEqual(ingest.canonical_module("customer supprt"), "Customer Support")
         self.assertEqual(
-            ingest.canonical_module("Northwind App - Supply Chain Support"),
+            ingest.canonical_module("Northwind ERP App - Supply Chain Support"),
             "Supply Chain",
         )
         self.assertIsNone(ingest.canonical_module("Admin and Finance"))

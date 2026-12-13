@@ -261,9 +261,9 @@ add_text(s, 0.6, 6.65, 12.1, 0.5, [("Source: plugins/release-notes/rules/jira-ru
                                     12, False, GREY)])
 notes(s, "Rules are in plugins/release-notes/rules/jira-rules.md. Synthetic data only.")
 
-# ---------- Slide: Northwind App and its modules ----------
+# ---------- Slide: Northwind ERP App and its modules ----------
 s = prs.slides.add_slide(BLANK)
-header(s, "Northwind App and its five modules", "Product")
+header(s, "Northwind ERP App and its five modules", "Product")
 add_text(s, 0.6, 1.8, 12.1, 0.5, [
     ("Release 26.12  •  Release date 28 December 2026  •  Document version 1.0", 16, True, TEAL)])
 
@@ -295,8 +295,8 @@ add_table(s, [
     ("Admin staff", "sample-1", "Northwind Admin staff App", "KAN-4", "2.4"),
     ("Retail", "sample-2", "Northwind Retail App", "KAN-5", "2.5"),
     ("Finance", "sample-3", "Northwind Finance App", "KAN-6", "8.3.0"),
-    ("Customer Support", "sample-4", "Northwind App - Customer Support", "KAN-34", "8.3.0"),
-    ("Supply Chain", "sample-5", "Northwind App - Supply Chain Support", "KAN-36", "8.3.0"),
+    ("Customer Support", "sample-4", "Northwind ERP App - Customer Support", "KAN-34", "8.3.0"),
+    ("Supply Chain", "sample-5", "Northwind ERP App - Supply Chain Support", "KAN-36", "8.3.0"),
 ], [2.6, 1.6, 4.6, 1.8, 1.5], top=2.45)
 add_text(s, 0.6, 5.5, 12.1, 1.5, bullets([
     "Each Jira ticket belongs to one module epic. A Story or Task with no epic is in Draft, listed under “Without Epics” with its status, and moves to Review automatically or manually.",

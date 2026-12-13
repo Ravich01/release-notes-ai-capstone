@@ -46,12 +46,11 @@ None.
 # sample-5 SMEFeedback
 
 ## What's New
-- IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during. (C43, KAN-167). Action: Set temperature thresholds in Warehouse > Telemetry Rules.
+- IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during cold-chain transport. (C43, KAN-167). Action: Set temperature thresholds in Warehouse > Telemetry Rules.
 
 ## Improvements
 - Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes. (C5, KAN-51). Action: Review and update lead-time buffers in Inventory Rules.
 - Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints. (C7, KAN-53). Action: None.
-- Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD. (C20, KAN-67). Action: None.
 - Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map. (C21, KAN-68). Action: None.
 - Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers. (C26, KAN-75). Action: None.
 

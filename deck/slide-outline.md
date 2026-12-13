@@ -1,6 +1,6 @@
 # Day 8 Deck Outline: Release Notes AI Capstone
 
-Deck file: `deck/capstone-3-slides.pdf` (pending). Guidelines Section 3: exactly three slides, no appendix slides during the live run. All data is synthetic ("Northwind App").
+Deck file: `deck/capstone-3-slides.pdf` (pending). Guidelines Section 3: exactly three slides, no appendix slides during the live run. All data is synthetic ("Northwind ERP App").
 
 ---
 

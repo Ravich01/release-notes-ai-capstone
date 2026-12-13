@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render the four consolidated markdown files in outputs/consoli_md/ as themed HTML pages
-with a "Northwind App" header. Writes to outputs/consolid_html/ by default.
+with a "Northwind ERP App" header. Writes to outputs/consolid_html/ by default.
 
 Also writes rnitems.html, the entry page. It has a search box that finds items across all four pages.
 
@@ -19,11 +19,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONSOLI_MD = ROOT / "outputs" / "consoli_md"
-HEADER_TEXT = "Northwind App"
+HEADER_TEXT = "Northwind ERP App"
 # The product version shown on the complete pages. It is the only version on them.
 # The version in each samples/*-changes.json file is not shown.
 PRODUCT_VERSION = "26.12"
-# Release date of the Northwind App release shown on the complete pages (ISO date).
+# Release date of the Northwind ERP App release shown on the complete pages (ISO date).
 RELEASE_DATE = "2026-12-28"
 NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 # Section headings as shown in the HTML. The markdown keeps its own wording.
@@ -183,7 +183,7 @@ def split_sections(md):
 
 
 def slug(text):
-    """A URL-safe id for a product section, e.g. 'Northwind App v2.4' -> 'northwind-app-v2-4'."""
+    """A URL-safe id for a product section, e.g. 'Northwind ERP App v2.4' -> 'northwind-erp-app-v2-4'."""
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
@@ -402,9 +402,6 @@ def release_info_html():
         data = json.loads(path.read_text(encoding="utf-8"))
         sample = path.name[: -len("-changes.json")]
         rows.append((module_label(sample), data.get("date")))
-    labels = [label for label, _ in rows]
-    joined = ", ".join(labels[:-1]) + " and " + labels[-1] if len(labels) > 1 else "".join(labels)
-    count = NUMBER_WORDS[len(rows)] if len(rows) < len(NUMBER_WORDS) else str(len(rows))
     release_date = format_date(RELEASE_DATE)
     history = "\n".join(
         f"      <tr><td>{html.escape(label)}</td>"
@@ -412,7 +409,7 @@ def release_info_html():
         for label, iso in rows
     )
     return f"""<section class="release-info">
-  <p class="intro">Northwind App has {count} modules: {html.escape(joined)}.</p>
+  <p class="intro">Welcome to Northwind ERP App Release Notes! This guide covers the latest features, enhancements, bug fixes, and known issues in this release.</p>
   <div class="stats">
     <div class="stat"><span class="label">Product version</span><span class="value"><b>{html.escape(PRODUCT_VERSION)}</b></span></div>
     <div class="stat"><span class="label">Release date</span><span class="value"><b>{html.escape(release_date)}</b></span></div>
@@ -560,7 +557,7 @@ PAGE_CARDS = {
     "consolidcomplete": ("Complete", "Items finished and ready to publish.", "#2e7d32"),
     "consolidreview": ("In Review", "Items waiting for a writer's decision.", "#ef6c00"),
     "consoliddraft": ("In Draft", "Items in the draft, not started yet.", "#1565c0"),
-    "consolismefeedback": ("SME Feedback", "Items waiting for SME feedback.", "#6a1b9a"),
+    "consolismefeedback": ("SME Feedback", "Items for incorporating SME feedbacks.", "#6a1b9a"),
 }
 
 

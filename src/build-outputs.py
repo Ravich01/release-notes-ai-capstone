@@ -302,8 +302,8 @@ DISPLAY_VERSION = "26.12"
 
 def display_product(name):
     """Module instead of App, and Staff capitalised. The source files keep their names."""
-    # "Northwind App - Customer Support" -> "Northwind Customer Support Module"
-    name = re.sub(r"^Northwind App - (.+)$", r"Northwind \1 Module", name)
+    # "Northwind ERP App - Customer Support" -> "Northwind Customer Support Module"
+    name = re.sub(r"^Northwind ERP App - (.+)$", r"Northwind \1 Module", name)
     name = name.replace("Supply Chain Support Module", "Supply Chain Module")
     name = re.sub(r"\bApp\b", "Module", name)
     return re.sub(r"\bstaff\b", "Staff", name)

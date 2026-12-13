@@ -1,4 +1,4 @@
-# Northwind App 2.4 Release Notes 
+# Northwind ERP App 2.4 Release Notes 
 
 ## What's New
 - Added dark mode option in Settings (All users). Action: None.

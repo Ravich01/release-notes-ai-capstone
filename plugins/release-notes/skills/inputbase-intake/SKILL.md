@@ -34,8 +34,8 @@ Every item belongs to exactly one of five modules. Each module is one sample:
 | Admin staff | `sample-1` | Northwind Admin staff App | KAN-4 |
 | Retail | `sample-2` | Northwind Retail App | KAN-5 |
 | Finance | `sample-3` | Northwind Finance App | KAN-6 |
-| Supply Chain | `sample-5` | Northwind App - Supply Chain Support | KAN-36 |
-| Customer Support | `sample-4` | Northwind App - Customer Support | KAN-34 |
+| Supply Chain | `sample-5` | Northwind ERP App - Supply Chain Support | KAN-36 |
+| Customer Support | `sample-4` | Northwind ERP App - Customer Support | KAN-34 |
 
 - Read the item's `Module:` text and match it to one of these five modules, ignoring case. Accept the full label and the short form in the table: `Supply Chain Support` is `Supply Chain`, and `Admin` or `Admin staff` is `Admin staff`. Also accept a module that matches the product name in the table.
 - The matched module's sample is the item's sample. Its epic is the parent of the new Story.

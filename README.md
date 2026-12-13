@@ -1,4 +1,4 @@
-# Release Notes AI Capstone (Northwind App)
+# Release Notes AI Capstone (Northwind ERP App)
 
 **Track:** Documentation Process Improvements > Release Notes
 
@@ -314,6 +314,6 @@ Other decisions and their rationale are in `docs/decisions.md`. Charter written 
 
 ## Public-safe data
 
-All samples are synthetic ("Northwind App"). Ticket IDs and URLs in the samples are fictional, and the URL domain is a reserved `.example` name. No real names, tickets, or customer data are used.
+All samples are synthetic ("Northwind ERP App"). Ticket IDs and URLs in the samples are fictional, and the URL domain is a reserved `.example` name. No real names, tickets, or customer data are used.
 
 See `docs/validation-notes.md` for details on the limits above.

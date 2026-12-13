@@ -198,7 +198,7 @@
     {
       "id": "C23",
       "type": "known_issue",
-      "summary": "Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without.",
+      "summary": "Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers.",
       "audience": "None",
       "action_required": "Filter the permission matrix by department group before exporting.",
       "module": "Admin staff",

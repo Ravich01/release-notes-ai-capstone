@@ -1,5 +1,5 @@
 {
-  "product": "Northwind App - Supply Chain Support",
+  "product": "Northwind ERP App - Supply Chain Support",
   "version": "8.3.0",
   "date": "2026-12-28",
   "changes": [
@@ -238,7 +238,7 @@
     {
       "id": "C30",
       "type": "feature",
-      "summary": "Automated Carrier Rate Shopping.",
+      "summary": "Automated carrier rate shopping compares real-time LTL and FTL freight quotes across contracted carriers prior to shipment tender.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -249,7 +249,7 @@
     {
       "id": "C31",
       "type": "feature",
-      "summary": "Predictive Low-Stock Reorder Alerts.",
+      "summary": "Predictive low-stock reorder alerts calculate replenishment triggers using rolling 30-day consumption velocity and supplier lead times.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -305,7 +305,7 @@
     {
       "id": "C36",
       "type": "improvement",
-      "summary": "Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs while.",
+      "summary": "Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs.",
       "audience": "Warehouse Supervisors, Dispatchers",
       "action_required": "None",
       "module": "Supply Chain",
@@ -389,7 +389,7 @@
     {
       "id": "C43",
       "type": "feature",
-      "summary": "IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during.",
+      "summary": "IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during cold-chain transport.",
       "audience": "Cold-Chain Logistics, Quality Assurance",
       "action_required": "Set temperature thresholds in Warehouse > Telemetry Rules",
       "module": "Supply Chain",
@@ -437,7 +437,7 @@
     {
       "id": "C47",
       "type": "feature",
-      "summary": "Automated Carrier Detention & Demurrage Fee Auditing.",
+      "summary": "Automated carrier detention and demurrage fee auditing validates invoiced waiting charges against GPS gate-in and gate-out timestamps before approval.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
@@ -449,7 +449,7 @@
     {
       "id": "C48",
       "type": "known_issue",
-      "summary": "Partial Pallet Label Reprint Sequence.",
+      "summary": "Fixed partial pallet label reprint sequences that duplicated master serial shipping container codes (SSCC) when reprinting damaged thermal labels.",
       "audience": "None",
       "action_required": "None",
       "module": "Supply Chain",
