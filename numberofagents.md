@@ -7,7 +7,7 @@ Counted from the files in this repo on 2026-12-13.
 | Item | Count |
 |---|---|
 | Agents (subagents) | 7 |
-| Skills | 22 |
+| Skills | 23 |
 | Slash commands | 6 |
 | MCP servers configured | 2 (project) |
 | MCP servers in the plugin | 1 |
@@ -27,6 +27,45 @@ Located in `plugins/release-notes/agents/`.
 5. `fixer`: applies reviewer fixes without adding facts.
 6. `reviewer`: scores drafts against the checklist.
 7. `release-notes-updater`: syncs Jira and writes `build-tmp/jira-state.json`.
+
+## Skills (23)
+
+Located in `plugins/release-notes/skills/`, one folder each.
+
+1. `classify-orphan-stories`
+2. `customize`
+3. `ensure-jira-summary`
+4. `excluded-tickets`
+5. `inputbase-intake`
+6. `jira-ticket-heading`
+7. `pdf-cleanup`
+8. `rag-search-sme-feedback`
+9. `read-confluence-pages`
+10. `release-note-categories`
+11. `release-notes-checklist`
+12. `release-notes-style`
+13. `resolve-category-reviews`
+14. `review-register`
+15. `smefeed-comments`
+16. `smefeed-confluence-comments`
+17. `smefeed-findings`
+18. `smefeed-highlights`
+19. `smefeed-jira-comments`
+20. `smefeed-pdf-comments`
+21. `smefeed-pdf-update`
+22. `terminology-guard`
+23. `update-release-outputs` (a pointer skill to the one Jira sync)
+
+## Slash commands (6)
+
+Located in `plugins/release-notes/commands/`.
+
+1. `update-outputs`
+2. `update-existing`
+3. `smefeed`
+4. `smefeed-comments`
+5. `smefeed-confluence`
+6. `smefeed-confluence-comment`
 
 ## MCP servers
 
