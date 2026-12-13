@@ -36,13 +36,22 @@
 
 # sample-3 SMEFeedback
 
+## What's New
+- Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing. (C16, KAN-104). Action: None.
+
 ## Fixed
 - Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports. (C11, KAN-29). Action: None.
 
 # sample-4 SMEFeedback
 
+## What's New
+- Omnichannel Ticket Merge & Split. (C15, KAN-111). Action: None.
+
 ## Improvements
 - Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages. (C12, KAN-74). Action: None.
+
+## Fixed
+- Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (C21, KAN-117). Action: None.
 
 # sample-5 SMEFeedback
 
