@@ -12,5 +12,3 @@
 - Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, KAN-95). Action: None.
 - Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, KAN-124). Action: None.
 - Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers. (C23, KAN-125). Action: Filter the permission matrix by department group before exporting.
-- Automated SCIM Group-to-Role Synchronization. (C32, KAN-188). Action: None.
-- Granular Session IP Binding for Privileged Roles. (C33, KAN-181). Action: None.

@@ -216,7 +216,7 @@
       "unmapped": []
     }
   },
-  "lastChecked": "2026-12-13T03:42:49Z",
+  "lastChecked": "2026-12-14T09:29:09Z",
   "missing": [],
   "statuses": {
     "KAN-7": "SMEFeedback",
@@ -234,7 +234,7 @@
     "KAN-19": "Review",
     "KAN-20": "Review",
     "KAN-21": "Completed",
-    "KAN-22": "Review",
+    "KAN-22": "SMEFeedback",
     "KAN-23": "Completed",
     "KAN-24": "Completed",
     "KAN-25": "Review",
@@ -244,7 +244,7 @@
     "KAN-29": "SMEFeedback",
     "KAN-30": "Completed",
     "KAN-31": "Completed",
-    "KAN-32": "Review",
+    "KAN-32": "SMEFeedback",
     "KAN-33": "Review",
     "KAN-37": "Completed",
     "KAN-38": "Completed",
@@ -285,7 +285,7 @@
     "KAN-74": "SMEFeedback",
     "KAN-75": "SMEFeedback",
     "KAN-76": "SMEFeedback",
-    "KAN-77": "Completed",
+    "KAN-77": "SMEFeedback",
     "KAN-78": "SMEFeedback",
     "KAN-79": "Completed",
     "KAN-80": "Completed",
@@ -387,15 +387,15 @@
     "KAN-171": "To Do",
     "KAN-170": "To Do",
     "KAN-169": "To Do",
-    "KAN-181": "Review",
-    "KAN-179": "Review",
-    "KAN-180": "Review",
-    "KAN-182": "Review",
-    "KAN-183": "Review",
-    "KAN-184": "Review",
-    "KAN-185": "Review",
-    "KAN-186": "Review",
-    "KAN-187": "Review",
-    "KAN-188": "Review"
+    "KAN-181": "SMEFeedback",
+    "KAN-179": "SMEFeedback",
+    "KAN-180": "SMEFeedback",
+    "KAN-182": "SMEFeedback",
+    "KAN-183": "SMEFeedback",
+    "KAN-184": "SMEFeedback",
+    "KAN-185": "SMEFeedback",
+    "KAN-186": "SMEFeedback",
+    "KAN-187": "SMEFeedback",
+    "KAN-188": "SMEFeedback"
   }
 }

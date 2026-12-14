@@ -2,6 +2,7 @@
 
 ## What's New
 - IoT pallet telemetry integrations now trigger instant quarantine holds and quality assurance notifications whenever refrigerated transit temperatures breach configured tolerances during cold-chain transport. (C43, KAN-167). Action: Set temperature thresholds in Warehouse > Telemetry Rules.
+- Automated carrier detention and demurrage fee auditing validates invoiced waiting charges against GPS gate-in and gate-out timestamps before approval. (C47, KAN-186). Action: None.
 
 ## Improvements
 - Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes. (C5, KAN-51). Action: Review and update lead-time buffers in Inventory Rules.
@@ -16,3 +17,4 @@
 
 ## Known Issues
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (C24, KAN-71). Action: None.
+- Fixed partial pallet label reprint sequences that duplicated master serial shipping container codes (SSCC) when reprinting damaged thermal labels. (C48, KAN-187). Action: None.

@@ -12,8 +12,6 @@
 - Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, KAN-95). Action: None.
 - Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, KAN-124). Action: None.
 - Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers. (C23, KAN-125). Action: Filter the permission matrix by department group before exporting.
-- Automated SCIM Group-to-Role Synchronization. (C32, KAN-188). Action: None.
-- Granular Session IP Binding for Privileged Roles. (C33, KAN-181). Action: None.
 
 # sample-2 In Review
 
@@ -28,21 +26,15 @@
 - When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. (C22, KAN-130). Action: Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes.
 - When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (C28, KAN-162). Action: None.
 - Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (C30, KAN-176). Action: None.
-- Dynamic Curbside Arrival Geofencing. (C31, KAN-179). Action: None.
-- Real-Time Multi-Store Inventory Lookup at POS. (C32, KAN-180). Action: None.
 
 # sample-3 In Review
 
 ## Changes in Review (Jira status: Review)
 - Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals. (C1, KAN-19). Action: None.
 - Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements. (C2, KAN-20). Action: Connect corporate bank feeds in Treasury Settings.
-- Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations. (C4, KAN-22). Action: None.
 - Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions. (C7, KAN-25). Action: Enable regional e-invoicing templates in Tax Configuration.
 - Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings. (C10, KAN-28). Action: None.
-- Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars. (C14, KAN-32). Action: None.
 - Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (C15, KAN-33). Action: None.
-- Automated Vendor W-9 & Tax Certificate Expiration Tracking. (C28, KAN-182). Action: None.
-- Multi-Currency Credit Memo FX Rate Lock. (C29, KAN-183). Action: None.
 
 # sample-4 In Review
 
@@ -56,8 +48,6 @@
 - During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click. (C20, KAN-116). Action: None.
 - When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (C22, KAN-118). Action: Configure incident triggers in Chat Widget > Status Rules.
 - Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (C32, KAN-177). Action: None.
-- Automated Sentiment-Driven Escalation Routing. (C33, KAN-184). Action: None.
-- Custom SLA Holiday Calendar Override. (C34, KAN-185). Action: None.
 
 # sample-5 In Review
 
@@ -84,5 +74,3 @@
 - Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, KAN-119). Action: Publish dock availability windows in Warehouse Settings > Dock Schedule.
 - Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs. (C36, KAN-120). Action: None.
 - When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, KAN-178). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.
-- Automated carrier detention and demurrage fee auditing validates invoiced waiting charges against GPS gate-in and gate-out timestamps before approval. (C47, KAN-186). Action: None.
-- Fixed partial pallet label reprint sequences that duplicated master serial shipping container codes (SSCC) when reprinting damaged thermal labels. (C48, KAN-187). Action: None.

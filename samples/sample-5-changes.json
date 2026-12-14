@@ -457,6 +457,28 @@
       "incomplete": true,
       "inputbase_category_inferred": false,
       "jira": "KAN-187"
+    },
+    {
+      "id": "C49",
+      "type": "feature",
+      "summary": "Automated Carrier Detention & Demurrage Fee Auditing",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
+    },
+    {
+      "id": "C50",
+      "type": "known_issue",
+      "summary": "Partial Pallet Label Reprint Sequence",
+      "audience": "None",
+      "action_required": "None",
+      "module": "Supply Chain",
+      "inputbase_status": "Review",
+      "incomplete": true,
+      "inputbase_category_inferred": false
     }
   ]
 }
