@@ -12,6 +12,8 @@
 - Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, KAN-95). Action: None.
 - Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, KAN-124). Action: None.
 - Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers. (C23, KAN-125). Action: Filter the permission matrix by department group before exporting.
+- Automated SCIM Group-to-Role Synchronization. (C32, KAN-188). Action: None.
+- Granular Session IP Binding for Privileged Roles. (C33, KAN-181). Action: None.
 
 # sample-2 In Review
 
@@ -21,11 +23,12 @@
 - Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (C15, KAN-96). Action: None.
 - Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (C17, KAN-98). Action: None.
 - When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while. (C19, KAN-127). Action: None.
-- Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during. (C20, KAN-128). Action: None.
 - Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout. (C21, KAN-129). Action: None.
 - When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. (C22, KAN-130). Action: Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes.
 - When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (C28, KAN-162). Action: None.
 - Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (C30, KAN-176). Action: None.
+- Dynamic Curbside Arrival Geofencing. (C31, KAN-179). Action: None.
+- Real-Time Multi-Store Inventory Lookup at POS. (C32, KAN-180). Action: None.
 
 # sample-3 In Review
 
@@ -35,19 +38,25 @@
 - Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions. (C7, KAN-25). Action: Enable regional e-invoicing templates in Tax Configuration.
 - Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings. (C10, KAN-28). Action: None.
 - Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (C15, KAN-33). Action: None.
+- Automated Vendor W-9 & Tax Certificate Expiration Tracking. (C28, KAN-182). Action: None.
+- Multi-Currency Credit Memo FX Rate Lock. (C29, KAN-183). Action: None.
 
 # sample-4 In Review
 
 ## Changes in Review (Jira status: Review)
 - The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (C10, KAN-46). Action: None.
 - Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation. (C11, KAN-73). Action: None.
+- Omnichannel Ticket Merge & Split. (C15, KAN-111). Action: None.
 - Live SLA Countdown Indicators. (C16, KAN-112). Action: None.
 - Canned Response Macro Variables. (C17, KAN-113). Action: None.
 - CSAT Survey Link Expiration. (C18, KAN-114). Action: None.
 - Escalation Tier Routing. (C19, KAN-115). Action: None.
 - During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click. (C20, KAN-116). Action: None.
+- Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (C21, KAN-117). Action: None.
 - When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (C22, KAN-118). Action: Configure incident triggers in Chat Widget > Status Rules.
 - Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (C32, KAN-177). Action: None.
+- Automated Sentiment-Driven Escalation Routing. (C33, KAN-184). Action: None.
+- Custom SLA Holiday Calendar Override. (C34, KAN-185). Action: None.
 
 # sample-5 In Review
 
@@ -62,6 +71,7 @@
 - Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates. (C18, KAN-65). Action: Update ERP webhook mapping if consuming batch metadata.
 - Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule. (C19, KAN-66). Action: None.
 - Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows. (C22, KAN-69). Action: None.
+- Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (C24, KAN-71). Action: None.
 - Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners. (C25, KAN-57). Action: None.
 - Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit. (C27, KAN-99). Action: None.
 - Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance. (C28, KAN-100). Action: None.

@@ -1023,3 +1023,17 @@ smefeedback: 1 new
 review: 0 new
 draft: 0 new
 
+=== 2026-12-17T16:54:07Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 0 new
+review: 0 new
+draft: 0 new
+
+=== 2026-12-17T16:56:03Z update-outputs (manual) ===
+completed: 0 new
+smefeedback: 2 new
+  sample-5 C47 KAN-186 - Automated carrier detention and demurrage fee auditing validates invoiced waiting charges against GPS gate-in and gate-out timestamps before approval.
+  sample-5 C48 KAN-187 - Fixed partial pallet label reprint sequences that duplicated master serial shipping container codes (SSCC) when reprinting damaged thermal labels.
+review: 0 new
+draft: 0 new
+

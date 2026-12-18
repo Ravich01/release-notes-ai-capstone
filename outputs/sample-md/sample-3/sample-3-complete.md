@@ -3,6 +3,7 @@
 ## What's New
 - ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts. (Revenue accountants). Action: None. <!--jira:KAN-21-->
 - Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments. (Financial planners). Action: None. <!--jira:KAN-23-->
+- Launched automated vendor W-9 and tax residency form collection with direct ERP compliance status syncing. (Accounts payable specialists). Action: None. <!--jira:KAN-104-->
 
 ## Improvements
 - Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores. (Accounts receivable specialists). Action: None. <!--jira:KAN-26-->

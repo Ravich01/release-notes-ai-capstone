@@ -467,7 +467,8 @@
       "module": "Supply Chain",
       "inputbase_status": "Review",
       "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-186"
     },
     {
       "id": "C50",
@@ -478,7 +479,8 @@
       "module": "Supply Chain",
       "inputbase_status": "Review",
       "incomplete": true,
-      "inputbase_category_inferred": false
+      "inputbase_category_inferred": false,
+      "jira": "KAN-187"
     }
   ]
 }

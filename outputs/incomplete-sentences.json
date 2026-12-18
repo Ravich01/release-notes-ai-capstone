@@ -5,10 +5,28 @@
       "sample": "sample-2",
       "items": [
         {
-          "key": "KAN-128",
-          "change_id": "C20",
-          "text": "Price updates published in the central merchandising catalog now push to store electronic shelf labels within 5 minutes instead of waiting for overnight batch windows, ensuring promotional tags remain accurate during.",
-          "reason": "cut off after 'during'"
+          "key": "KAN-162",
+          "change_id": "C28",
+          "text": "When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before.",
+          "reason": "cut off after 'before'"
+        }
+      ]
+    },
+    {
+      "module": "Northwind Customer Support Module",
+      "sample": "sample-4",
+      "items": [
+        {
+          "key": "KAN-46",
+          "change_id": "C10",
+          "text": "The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records.",
+          "reason": "no main verb: the sentence is a noun phrase"
+        },
+        {
+          "key": "KAN-118",
+          "change_id": "C22",
+          "text": "When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until.",
+          "reason": "cut off after 'until'"
         }
       ]
     }
