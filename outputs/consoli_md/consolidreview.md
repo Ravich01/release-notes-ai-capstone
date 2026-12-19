@@ -1,86 +1,64 @@
 # sample-1 In Review
 
 ## Changes in Review (Jira status: Review)
-- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes. (C10, KAN-87). Action: Connect HRIS directory sync in Identity Settings.
-- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy. (C11, KAN-88). Action: None.
-- Centralized audit log viewer supports filtering user login events, permission escalations, and configuration edits by IP address and date range. (C12, KAN-89). Action: None.
-- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles. (C13, KAN-90). Action: None.
-- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed. (C14, KAN-91). Action: Set inactivity threshold in License Management.
-- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking. (C15, KAN-92). Action: None.
-- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs. (C16, KAN-93). Action: None.
-- Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes. (C17, KAN-94). Action: None.
-- Fixed custom email notification templates reverting to default branding after system maintenance updates. (C18, KAN-95). Action: None.
-- Resolved a bug causing users on secondary corporate email domains to enter an infinite redirect loop after re-authenticating via SAML single sign-on. (C22, KAN-124). Action: None.
-- Exporting role-based access matrices containing more than 500 custom permission nodes to CSV format truncates column headers past row 200, leaving downstream audit spreadsheets without headers. (C23, KAN-125). Action: Filter the permission matrix by department group before exporting.
-- Automated SCIM Group-to-Role Synchronization. (C32, KAN-188). Action: None.
-- Granular Session IP Binding for Privileged Roles. (C33, KAN-181). Action: None.
+- System administrators can now set mandatory expiration lifespans on service account tokens and trigger automated email reminders to token owners 14 days prior to revocation. (C19, KAN-121). Action: Configure token policies in Security > API Keys.
+- System audit trails now record before-and-after values whenever privileged administrators modify user email addresses, tax IDs, or bank routing fields across master records. (C20, KAN-122). Action: None.
+- HR and IT administrators can now schedule future deactivation timestamps for departing employees and automatically transfer ownership of their saved reports and scheduled workflows to a designated manager. (C21, KAN-123). Action: None.
+- Super administrators can now assign regional branch managers to manage user password resets, device enrollments, and group memberships strictly within their designated regional branch without exposing global tenant settings. (C24, KAN-139). Action: Define regional scopes in Admin > Organizational Units.
+- Outbound system event webhooks now automatically retry failed deliveries using exponential backoff over 24 hours and preserve undelivered payloads in an inspectable dead-letter queue for one-click replay. (C25, KAN-140). Action: None.
+- Administrators can now grant time-bound elevated permissions to support engineers or auditors for up to 4 hours, with automatic privilege revocation and full session transcript logging upon expiration. (C26, KAN-141). Action: Configure approval workflows in Security > Privileged Access.
+- Fixed an issue where nested identity provider groups took up to 30 minutes to propagate newly added members into downstream application role assignments. (C27, KAN-142). Action: None.
+- System administrators now receive automated dashboard warnings and email digests 30 days prior to SAML signing certificate expiration, accompanied by a guided zero-downtime key rollover wizard. (C28, KAN-159). Action: Verify notification recipients in Security > SSO Certificates.
+- The administrative storage console now displays per-department file consumption metrics alongside one-click cleanup filters for orphaned temporary exports. (C29, KAN-160). Action: None.
+- System administrators can now enforce a global 90-day rotation policy on machine-to-machine API credentials, automatically disabling unrotated tokens and notifying technical owners prior to deactivation. (C30, KAN-169). Action: Enable key rotation policies in Security > Service Accounts.
+- Real-time security and configuration audit events can now be streamed directly to external SIEM endpoints with sub-minute latency and built-in JSON schema validation. (C31, KAN-170). Action: None.
 
 # sample-2 In Review
 
 ## Changes in Review (Jira status: Review)
-- Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout. (C12, KAN-83). Action: None.
-- Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages. (C14, KAN-85). Action: None.
-- Added smart fitting room tablets allowing shoppers to request alternate sizes or colors directly from store associates on the sales floor. (C15, KAN-96). Action: None.
-- Fixed tax-exempt checkout overrides failing to apply when processing split cash and credit card transactions. (C17, KAN-98). Action: None.
-- When a requested size or SKU is unavailable on the sales floor, store associates can place an instant ship-to-home order directly from aisle tablets using the customer's existing loyalty profile, which captures lost store demand while. (C19, KAN-127). Action: None.
-- Fixed an issue where Buy-One-Get-One promotional discounts applied unevenly across split-tax apparel items during POS checkout. (C21, KAN-129). Action: None.
-- When a store register processes loyalty redemptions in offline mode for more than 6 consecutive hours, duplicate point deductions occasionally. (C22, KAN-130). Action: Run the Loyalty Sync Reconciliation utility from the back-office terminal once internet connectivity stabilizes.
-- When an associate processes an undamaged in-store return, the POS terminal prints a bin-location restock slip so floor staff can replenish high-demand shelves before. (C28, KAN-162). Action: None.
-- Fixed an issue where customers crossing an annual spend threshold via multi-package online orders did not receive their upgraded VIP loyalty tier badge until 48 hours after final delivery. (C30, KAN-176). Action: None.
-- Dynamic Curbside Arrival Geofencing. (C31, KAN-179). Action: None.
-- Real-Time Multi-Store Inventory Lookup at POS. (C32, KAN-180). Action: None.
+- Store cashiers now submit end-of-shift till counts without viewing expected system totals beforehand, reducing reconciliation bias and automatically flagging variance discrepancies above regional thresholds. (C18, KAN-126). Action: Enable blind close mode in Store Settings > Cash Management.
+- Customers completing in-store checkouts can now scan a terminal QR code to receive an itemized digital receipt and automatically register serialized electronics for manufacturer warranty tracking without sharing personal email addresses at the counter. (C23, KAN-143). Action: Enable QR receipt prompts in POS Terminal Settings > Customer Receipts.
+- Store fulfillment tablets now trigger an audible chime and pin customer order details to the top of the dispatch queue the moment a shopper enters the store parking geofence. (C24, KAN-144). Action: None.
+- Regional merchandisers can now trigger automated inter-branch transfer orders to move slow-moving apparel sizes from overstocked suburban branches to high-velocity flagship locations. (C25, KAN-145). Action: Enable transfer thresholds in Store Inventory > Rebalancing.
+- When a customer pays with two separate physical gift cards in a single transaction, the thermal receipt footer displays the remaining balance for only the second card. Workaround: Verify the first card balance via the POS balance inquiry shortcut. (C26, KAN-146). Action: None.
+- Store associates can now look up customer event registries directly at the POS register and automatically mark purchased items as fulfilled across online and mobile channels. (C27, KAN-161). Action: None.
+- Customers scanning garment tags inside store fitting rooms can request alternate sizes or colors directly to associate wristwatches and aisle tablets without leaving the booth. (C29, KAN-171). Action: Pair fitting room beacons in Store Operations > Floor Devices.
 
 # sample-3 In Review
 
 ## Changes in Review (Jira status: Review)
-- Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals. (C1, KAN-19). Action: None.
-- Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements. (C2, KAN-20). Action: Connect corporate bank feeds in Treasury Settings.
-- Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions. (C7, KAN-25). Action: Enable regional e-invoicing templates in Tax Configuration.
-- Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings. (C10, KAN-28). Action: None.
-- Fixed audit trail export truncating user approval timestamps for journal entries exceeding 200 line items. (C15, KAN-33). Action: None.
-- Automated Vendor W-9 & Tax Certificate Expiration Tracking. (C28, KAN-182). Action: None.
-- Multi-Currency Credit Memo FX Rate Lock. (C29, KAN-183). Action: None.
+- The consolidation engine now detects matching intercompany receivables and payables across subsidiary ledgers and generates draft elimination journal entries at month-end close. (C18, KAN-131). Action: Map intercompany account pairs in Accounting > Consolidation Setup.
+- Capitalized equipment purchases now automatically generate monthly straight-line or declining-balance depreciation journal entries upon asset activation and post directly to designated expense accounts. (C20, KAN-147). Action: Assign default asset class lifespans in Finance > Fixed Assets.
+- Resolved a calculation error where early-payment net-10 discounts were applied to freight and handling surcharges rather than strictly the eligible merchandise subtotal. (C21, KAN-148). Action: None.
+- Employees uploading mobile photos of travel and meal receipts now have merchant names, tax amounts, and transaction dates automatically matched against imported corporate card feed lines. (C22, KAN-149). Action: Enable OCR matching in Expenses > Card Feeds.
+- Treasury teams can now model weekly cash inflows and outflows by combining open accounts receivable aging buckets with scheduled vendor payment runs in an interactive scenario view. (C23, KAN-150). Action: None.
+- The tax compliance engine now tracks cumulative revenue and transaction counts across jurisdictions in real time, alerting tax managers as soon as regional nexus thresholds are approached. (C24, KAN-163). Action: Review jurisdiction alerts in Finance > Tax Compliance.
+- Resolved an issue where 12-month prepaid software subscription schedules left a $0.02 residual balance in the final recognition period. (C25, KAN-164). Action: None.
+- Accounting teams can now tag recurring expense accruals to auto-reverse on the first business day of the subsequent fiscal period without manual journal duplication. (C26, KAN-172). Action: Enable auto-reversal flags in General Ledger > Journal Templates.
+- The treasury module now automatically computes daily accrued interest across internal subsidiary loan agreements using configurable benchmark rates and day-count conventions. (C27, KAN-173). Action: None.
 
 # sample-4 In Review
 
 ## Changes in Review (Jira status: Review)
-- The filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records. (C10, KAN-46). Action: None.
-- Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation. (C11, KAN-73). Action: None.
-- Omnichannel Ticket Merge & Split. (C15, KAN-111). Action: None.
-- Live SLA Countdown Indicators. (C16, KAN-112). Action: None.
-- Canned Response Macro Variables. (C17, KAN-113). Action: None.
-- CSAT Survey Link Expiration. (C18, KAN-114). Action: None.
-- Escalation Tier Routing. (C19, KAN-115). Action: None.
-- During active ticket triage, the agent workspace now surfaces the top three matching help center articles based on customer intent and inserts trackable article links in one click. (C20, KAN-116). Action: None.
-- Fixed an issue where multi-page PDF screenshots uploaded by customers failed to render inline inside the agent ticket timeline. (C21, KAN-117). Action: None.
-- When an active service incident is declared, the customer chat widget automatically displays a localized status notice and suppresses duplicate incident ticket creation until. (C22, KAN-118). Action: Configure incident triggers in Chat Widget > Status Rules.
-- Resolved a bug where private agent whisper notes from a secondary merged ticket temporarily appeared in the public customer portal timeline. (C32, KAN-177). Action: None.
-- Automated Sentiment-Driven Escalation Routing. (C33, KAN-184). Action: None.
-- Custom SLA Holiday Calendar Override. (C34, KAN-185). Action: None.
+- Fixed custom ticket view filters resetting to default queues whenever an agent refreshed their browser session. (C14, KAN-103). Action: None.
+- Support agents can now merge duplicate customer inquiries from email, live chat, and social channels into a single chronological thread, or split multi-issue tickets into separate child cases without losing attachment history. (C23, KAN-133). Action: None.
+- Ticket queues now display color-coded SLA countdown badges that turn amber 30 minutes before breach and red upon expiration. (C24, KAN-134). Action: None.
+- Customers can now initiate self-service warranty exchanges directly from their order history page, generating prepaid return shipping labels and linking the RMA tracking number automatically to a support case. (C25, KAN-151). Action: Configure eligible return windows in Support > Self-Service RMA.
+- Incoming email and chat replies expressing repeated frustration or urgent cancellation intent are now automatically flagged with a high-priority sentiment indicator for rapid supervisor review. (C26, KAN-152). Action: None.
+- Support specialists can now request a one-click browser co-browsing session with sensitive form fields automatically masked, allowing agents to highlight UI controls directly on the customer screen. (C27, KAN-153). Action: Enable co-browsing permissions in Support > Channel Settings.
+- Resolved an issue where regional public holidays configured in the support schedule were ignored when calculating automated out-of-office email replies. (C28, KAN-154). Action: None.
+- Completed phone support calls now automatically attach a structured call transcript summary and extracted follow-up tasks directly to the customer ticket timeline. (C29, KAN-165). Action: Enable call transcription in Support > Voice Channels.
+- Running a bulk tag-removal macro on more than 500 closed tickets simultaneously leaves up to 10% of records unchanged until the search index refreshes. Workaround: Run bulk tag edits in batches of 200 tickets or fewer. (C30, KAN-166). Action: None.
+- Support and account specialists now receive automated 30-day renewal health alerts whenever customer product usage drops by more than 25% month-over-month, paired with guided outreach templates. (C31, KAN-174). Action: Configure health thresholds in Support > Retention Alerts.
 
 # sample-5 In Review
 
 ## Changes in Review (Jira status: Review)
-- Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours. (C11, KAN-58). Action: None.
-- Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies. (C12, KAN-59). Action: None.
-- Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch. (C13, KAN-60). Action: Enable HS Code Pre-Check in Compliance Settings.
-- The Lot Traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds. (C14, KAN-61). Action: None.
-- Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags. (C15, KAN-62). Action: None.
-- Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration. (C16, KAN-63). Action: Configure carrier free-time thresholds in Freight Rules.
-- Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs. (C17, KAN-64). Action: None.
-- Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates. (C18, KAN-65). Action: Update ERP webhook mapping if consuming batch metadata.
-- Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule. (C19, KAN-66). Action: None.
-- Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows. (C22, KAN-69). Action: None.
-- Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations. (C24, KAN-71). Action: None.
-- Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners. (C25, KAN-57). Action: None.
-- Introduced IoT container seal tamper alerts that immediately notify security and logistics teams when unauthorized door openings occur in transit. (C27, KAN-99). Action: None.
-- Enhanced vendor onboarding portals to automatically validate ISO certifications and insurance expiration dates prior to purchase order issuance. (C28, KAN-100). Action: None.
-- Fixed pallet label barcode printing misalignments on thermal printers when generating multi-SKU mixed-load manifests. (C29, KAN-101). Action: None.
-- Automated carrier rate shopping compares real-time LTL and FTL freight quotes across contracted carriers prior to shipment tender. (C30, KAN-106). Action: None.
-- Predictive low-stock reorder alerts calculate replenishment triggers using rolling 30-day consumption velocity and supplier lead times. (C31, KAN-107). Action: None.
-- Warehouse Bin-Location Barcode Scanning. (C32, KAN-108). Action: None.
-- Split-Shipment Customs Invoice Totals. (C33, KAN-109). Action: None.
-- Backorder Allocation Queue. (C34, KAN-110). Action: None.
-- Carriers and freight brokers can now self-book inbound receiving slots through an external portal synced with live warehouse bay capacity and unloading crew shifts. (C35, KAN-119). Action: Publish dock availability windows in Warehouse Settings > Dock Schedule.
-- Incoming Advance Shipping Notices (ASNs) tagged for cross-dock fulfillment now bypass standard putaway rules and route directly to outbound staging lanes, reducing dock-to-stock dwell time across regional hubs. (C36, KAN-120). Action: None.
-- When shipping mixed orders containing both standard items and regulated lithium-battery SKUs, the thermal pack station prints only the primary carrier label and omits the mandatory safety data sheet. (C46, KAN-178). Action: Reprint the hazardous material manifest manually from the Compliance Documents tab.
+- The shipping engine now compares real-time freight quotes across integrated LTL and parcel carriers before generating a bill of lading. Dispatchers can configure preferred transit-time rules or lowest-cost thresholds directly in Shipping Preferences. (C37, KAN-135). Action: Set carrier priority rules in Shipping Preferences.
+- Mobile handheld scanners now validate bin-to-bin transfer scans offline and sync batch movements automatically once Wi-Fi connectivity returns, reducing manual putaway errors across high-volume distribution centers. (C38, KAN-136). Action: Update handheld app to v4.2.
+- Warehouse pick lists for perishable and batch-tracked SKUs now automatically enforce First-Expired, First-Out (FEFO) bin sequencing and block scanner confirmation if an associate scans a newer lot ahead of expiring stock. (C39, KAN-155). Action: Enable FEFO rules on tracked item categories in Inventory > Lot Controls.
+- Fixed an issue where canceled purchase orders were inadvertently included in vendor on-time delivery metrics, artificially skewing supplier scorecard lead-time averages. (C40, KAN-156). Action: None.
+- Receiving clerks are now automatically prompted to divert a configurable percentage of incoming vendor pallets to quarantine inspection lanes based on historical supplier defect scores. (C41, KAN-157). Action: Set inspection percentages in Procurement > Vendor Quality.
+- Outbound load planning now calculates three-dimensional pallet stacking volume across multi-stop delivery routes to maximize trailer cube utilization and reduce partial truckload shipments. (C42, KAN-158). Action: None.
+- Fixed a validation bug that allowed receiving clerks to confirm inbound pallet quantities exceeding the open purchase order line tolerance without supervisor override. (C44, KAN-168). Action: None.
+- Ocean freight tracking feeds now flag inbound container shipments facing multi-day port dwell delays and recommend alternate inland rail transshipment hubs to protect factory production schedules. (C45, KAN-175). Action: Enable port risk alerts in Transportation > Ocean Visibility.
